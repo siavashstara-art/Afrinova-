@@ -1,0 +1,6 @@
+{
+  "name": "آفرینوا",
+  "description": "استودیوی هوشمند و آفلاین ویرایش عکس، پوشش چهره، پوستر تبلیغاتی، ریلز با گوینده و میکس صدا، تغییر صدای ویدیو و مونتاژ هوش مصنوعی — اکوسیستم آفرینش آفرینا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

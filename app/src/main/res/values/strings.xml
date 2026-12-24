@@ -1,0 +1,569 @@
+<resources>
+    <string name="app_name">آفرینوا</string>
+    <string name="app_tagline">استودیوی خلاقیت، مد و حریم خصوصی • Afrinova</string>
+    <string name="ecosystem_banner">اکوسیستم آفرینش آفرینا شهر جدید نیومتاورسی جهان ایبل سیتی (توانا سیتی) د نیوم</string>
+    <string name="privacy_offline_badge">پردازش ۱۰۰٪ آفلاین روی دستگاه</string>
+
+    <!-- Top bar actions -->
+    <string name="action_pick_photo">انتخاب عکس</string>
+    <string name="action_samples">نمونه‌ها</string>
+    <string name="action_undo">واگرد</string>
+    <string name="action_redo">بازگرد</string>
+    <string name="action_compare_hold">مقایسه قبل و بعد</string>
+    <string name="action_split_view">خط مقایسه</string>
+    <string name="action_reset">بازنشانی</string>
+    <string name="action_export">ذخیره و اشتراک</string>
+    <string name="action_save_gallery">ذخیره در گالری</string>
+    <string name="action_share_photo">اشتراک‌گذاری</string>
+    <string name="action_close">بستن</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_apply">تأیید</string>
+
+    <!-- Main tool categories -->
+    <string name="tool_cover">پوشش</string>
+    <string name="tool_reshape">تناسب اندام</string>
+    <string name="tool_skin_tone">رنگ پوست</string>
+    <string name="tool_view">جابجایی</string>
+
+    <!-- Cover / Privacy modes -->
+    <string name="cover_mode_pixelate">شطرنجی</string>
+    <string name="cover_mode_blur">مات‌کننده</string>
+    <string name="cover_mode_solid">پوشش بارز</string>
+    <string name="cover_mode_erase">پاک‌کن ماسک</string>
+
+    <!-- Mask shape modes -->
+    <string name="shape_brush">قلم‌مو</string>
+    <string name="shape_rect">کادر مستطیل</string>
+    <string name="shape_oval">کادر بیضی</string>
+
+    <!-- Cover controls -->
+    <string name="label_brush_size">اندازه قلم</string>
+    <string name="label_pixel_block">درشتی پیکسل</string>
+    <string name="label_blur_strength">شدت ماتی</string>
+    <string name="label_bold_grid">حاشیه بارز پیکسل</string>
+    <string name="label_cover_color">رنگ پوشش</string>
+    <string name="action_clear_cover_layer">پاک کردن پوشش‌ها</string>
+    <string name="action_cover_hint">روی ناحیه مورد نظر بکشید تا شطرنجی یا پوشیده شود</string>
+    <string name="action_shape_hint">برای رسم کادر روی تصویر بکشید و رها کنید</string>
+
+    <!-- Reshape / Liquify modes -->
+    <string name="reshape_expand">چاق‌تر</string>
+    <string name="reshape_shrink">لاغرتر</string>
+    <string name="reshape_elongate">کشیده‌تر</string>
+    <string name="reshape_highlight">برجسته‌تر</string>
+
+    <!-- Reshape axis modes -->
+    <string name="axis_all">همه جهات</string>
+    <string name="axis_horizontal">افقی</string>
+    <string name="axis_vertical">عمودی</string>
+
+    <!-- Reshape controls -->
+    <string name="label_warp_radius">شعاع اثر</string>
+    <string name="label_warp_strength">قدرت تغییر</string>
+    <string name="label_warp_axis">جهت فرم‌دهی</string>
+    <string name="action_reset_warp">بازنشانی فرم</string>
+    <string name="action_reshape_hint">روی اندام مورد نظر بزنید یا به آرامی بکشید</string>
+
+    <!-- Skin tone controls -->
+    <string name="label_tan_lighten">برنزه / روشن</string>
+    <string name="label_warmth">گرمی رنگ</string>
+    <string name="label_saturation">اشباع طبیعی</string>
+    <string name="label_skin_sensitivity">حساسیت تشخیص</string>
+    <string name="skin_scope_auto">تشخیص خودکار</string>
+    <string name="skin_scope_brush">فقط ناحیه قلم</string>
+    <string name="skin_preset_natural">طبیعی</string>
+    <string name="skin_preset_sun_tan">برنزه</string>
+    <string name="skin_preset_deep_bronze">برنز تیره</string>
+    <string name="skin_preset_porcelain">روشن‌تر</string>
+    <string name="skin_preset_soft_light">نورانی</string>
+    <string name="action_clear_skin_mask">پاک کردن قلم پوست</string>
+    <string name="action_skin_reset">بازنشانی رنگ</string>
+    <string name="label_tan_direction">روشنتر</string>
+    <string name="label_tan_direction_end">برنزه‌تر</string>
+    <string name="action_skin_brush_hint">نواحی پوست را با قلم مشخص کنید</string>
+    <string name="action_skin_auto_hint">رنگ پوست به‌صورت هوشمند و خودکار تغییر می‌کند</string>
+
+    <!-- View / Zoom tool -->
+    <string name="action_view_hint">با دو انگشت یا کشیدن، تصویر را بزرگ‌نمایی و جابجا کنید</string>
+    <string name="action_fit_screen">بازگشت به کادر کامل</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="dialog_samples_title">انتخاب عکس نمونه استودیو</string>
+    <string name="dialog_samples_subtitle">برای تست سریع ابزارها یک تصویر انتخاب کنید یا از گالری عکس بیاورید</string>
+    <string name="sample_portrait_title">پرتره استودیو</string>
+    <string name="sample_full_body_title">فول‌بادی استریت‌ویر</string>
+    <string name="dialog_reset_title">بازنشانی تمام ویرایش‌ها؟</string>
+    <string name="dialog_reset_body">تمام پوشش‌ها، تغییرات تناسب اندام و تنظیمات رنگ پوست پاک می‌شود و تصویر اولیه برمی‌گردد.</string>
+    <string name="dialog_export_title">ذخیره و اشتراک‌گذاری</string>
+    <string name="dialog_export_privacy">خروجی بدون فراداده موقعیت و اطلاعات دوربین ذخیره می‌شود.</string>
+    <string name="label_export_format">کیفیت خروجی</string>
+    <string name="export_quality_high">کیفیت عالی (JPEG 95%)</string>
+    <string name="export_quality_png">بدون افت (PNG)</string>
+    <string name="msg_saved_gallery">تصویر با موفقیت در گالری (پوشه Afrinova) ذخیره شد</string>
+    <string name="msg_save_error">خطا در ذخیره تصویر. لطفاً دوباره تلاش کنید.</string>
+    <string name="msg_load_error">امکان باز کردن این تصویر وجود نداشت.</string>
+    <string name="msg_no_photo">ابتدا یک تصویر انتخاب کنید</string>
+    <string name="msg_processing">در حال پردازش…</string>
+    <string name="label_before">قبل</string>
+    <string name="label_after">بعد</string>
+    <string name="label_mask_preview">نمایش محدوده قلم</string>
+    <string name="label_cover_count">پوشش‌های فعال: %1$d</string>
+    <string name="cd_canvas_image">تصویر در حال ویرایش</string>
+    <string name="cd_sample_image">پیش‌نمایش عکس نمونه</string>
+    <string name="cd_color_swatch">انتخاب رنگ پوشش</string>
+    <string name="cd_toggle_mask">نمایش یا مخفی‌سازی محدوده قلم</string>
+    <string name="cd_app_logo">نشان برنامه آفرینوا</string>
+    <string name="share_chooser_title">اشتراک‌گذاری تصویر ویرایش‌شده</string>
+
+    <!-- Main Studio Navigation Tabs -->
+    <string name="tab_photo">عکس</string>
+    <string name="tab_wedding">عروس و داماد</string>
+    <string name="tab_video">ویدیو</string>
+
+    <!-- Extra Photo Cover & Background Replacement -->
+    <string name="cover_mode_rose">گل رز</string>
+    <string name="tool_background">بک‌گراند</string>
+    <string name="label_bg_presets">پیشنهادهای بک‌گراند</string>
+    <string name="label_bg_custom">یا توضیح بک‌گراند دلخواه</string>
+    <string name="hint_bg_custom">مثلاً: استودیو روشن با نور پنجره و پرده کرم…</string>
+    <string name="action_apply_bg">تغییر بک‌گراند با هوش مصنوعی</string>
+    <string name="msg_bg_loading">در حال تغییر بک‌گراند (حدود ۳۰ تا ۶۰ ثانیه)…</string>
+    <string name="msg_bg_success">بک‌گراند با موفقیت تغییر کرد</string>
+    <string name="bg_preset_studio_warm">استودیو گرم</string>
+    <string name="bg_preset_luxury_cafe">کافه لوکس</string>
+    <string name="bg_preset_paris_street">خیابان پاریسی</string>
+    <string name="bg_preset_sunset_nature">طبیعت غروب</string>
+    <string name="bg_preset_dark_editorial">استودیو تیره</string>
+    <string name="bg_preset_garden">باغ عمارت</string>
+    <string name="bg_preset_city_night">شهر شب</string>
+    <string name="bg_preset_wedding_hall">تالار لوکس</string>
+    <string name="action_retry">تلاش مجدد</string>
+    <string name="action_dismiss">بستن</string>
+
+    <!-- Bride & Groom Wedding Montage -->
+    <string name="wedding_title">مونتاژ عروس و داماد</string>
+    <string name="wedding_subtitle">عکس عروس و داماد را انتخاب کنید تا در یک قاب واقعی کنار هم قرار گیرند</string>
+    <string name="label_bride_photo">عکس عروس</string>
+    <string name="label_groom_photo">عکس داماد</string>
+    <string name="action_pick_bride">انتخاب عکس عروس</string>
+    <string name="action_pick_groom">انتخاب عکس داماد</string>
+    <string name="action_change_photo">تغییر عکس</string>
+    <string name="action_swap_photos">جابجایی</string>
+    <string name="label_choose_scene">انتخاب صحنه مونتاژ</string>
+    <string name="scene_car_title">سوار شدن به ماشین عروس</string>
+    <string name="scene_car_desc">کنار ماشین گل‌آرایی‌شده عروس با نور طلایی</string>
+    <string name="scene_entrance_title">ورود به تالار و تشویق حضار</string>
+    <string name="scene_entrance_desc">طاق گل، نورپردازی مجلل و مهمانان در حال دست زدن</string>
+    <string name="scene_dance_title">رقص عاشقانه در تالار</string>
+    <string name="scene_dance_desc">زیر نورافکن رویایی و نورهای بوکه وسط تالار</string>
+    <string name="label_wedding_mood">حال‌وهوای نورپردازی</string>
+    <string name="mood_classic_warm">کلاسیک گرم</string>
+    <string name="mood_cinematic_gold">سینمایی طلایی</string>
+    <string name="mood_modern_bright">روشن مدرن</string>
+    <string name="label_wedding_custom">جزئیات اضافه (اختیاری)</string>
+    <string name="hint_wedding_custom">مثلاً: ماشین بنز سفید، گل‌های رز سفید و قرمز…</string>
+    <string name="action_generate_montage">ساخت مونتاژ واقعی</string>
+    <string name="msg_wedding_loading">در حال ترکیب چهره و ساخت صحنه (۳۰ تا ۶۰ ثانیه)…</string>
+    <string name="msg_wedding_missing_photos">لطفاً هم عکس عروس و هم عکس داماد را انتخاب کنید</string>
+    <string name="action_edit_in_photo_studio">ارسال به ویرایشگر عکس</string>
+
+    <!-- Video Privacy & Background Studio -->
+    <string name="video_title">استودیو ویدیو</string>
+    <string name="video_empty_title">پوشش چهره و تغییر بک‌گراند ویدیو</string>
+    <string name="video_empty_subtitle">یک ویدیو انتخاب کنید تا چهره‌ها را شطرنجی، مات، رنگی یا با گل رز بپوشانید و بک‌گراند آن را تغییر دهید</string>
+    <string name="action_pick_video">انتخاب ویدیو از گالری</string>
+    <string name="action_change_video">تعویض ویدیو</string>
+    <string name="action_detect_faces">تشخیص خودکار چهره‌ها</string>
+    <string name="msg_faces_detected">%1$d چهره شناسایی و پوشانده شد</string>
+    <string name="msg_no_faces_detected">چهره‌ای خودکار پیدا نشد؛ با کشیدن انگشت روی تصویر کادر رسم کنید</string>
+    <string name="label_video_cover_style">نوع پوشش چهره</string>
+    <string name="label_video_masks_count">کادرهای فعال: %1$d</string>
+    <string name="action_clear_video_masks">پاک کردن کادرها</string>
+    <string name="action_video_draw_hint">روی صورت هر فرد در تصویر بکشید تا کادر پوشش اضافه شود</string>
+    <string name="action_video_bg_replace">تغییر بک‌گراند فریم ویدیو</string>
+    <string name="action_save_frame">ذخیره فریم</string>
+    <string name="action_export_video">خروجی ویدیو (MP4)</string>
+    <string name="msg_video_exporting">در حال رندر ویدیو… %1$d%%</string>
+    <string name="msg_video_saved">ویدیو با موفقیت در گالری (Movies/Afrinova) ذخیره شد</string>
+    <string name="msg_video_export_error">خطا در خروجی گرفتن از ویدیو. لطفاً دوباره امتحان کنید.</string>
+    <string name="msg_video_load_error">امکان خواندن این ویدیو وجود نداشت.</string>
+    <string name="label_video_time">%1$s / %2$s</string>
+    <string name="label_video_bg_applied">بک‌گراند هوشمند روی فریم فعلی اعمال شد</string>
+    <string name="action_clear_video_bg">حذف بک‌گراند جدید</string>
+
+    <!-- AI Fashion Avatar, Virtual Try-On & Promo Poster Studio -->
+    <string name="tab_avatar">آواتار مد</string>
+    <string name="avatar_title">آواتار مد و پوستر تبلیغاتی</string>
+    <string name="avatar_subtitle">مدل انسانی هوشمند بسازید، لباس گالری را پرو کنید، اکسسوری اضافه کنید و پوستر بسازید</string>
+    <string name="label_avatar_gender">نوع مدل</string>
+    <string name="avatar_gender_female">مدل خانم</string>
+    <string name="avatar_gender_male">مدل آقا</string>
+    <string name="label_avatar_body">فرم اندام</string>
+    <string name="body_slim">باریک</string>
+    <string name="body_fit">متناسب</string>
+    <string name="body_athletic">ورزشکاری</string>
+    <string name="body_curvy">توپر</string>
+    <string name="label_avatar_skin">رنگ پوست</string>
+    <string name="skin_fair">روشن</string>
+    <string name="skin_wheat">گندمی</string>
+    <string name="skin_tan">برنزه</string>
+    <string name="skin_deep">سبزه</string>
+    <string name="label_garment_photo">لباس از گالری (پرو مجازی)</string>
+    <string name="action_pick_garment">انتخاب عکس لباس</string>
+    <string name="action_clear_garment">حذف لباس</string>
+    <string name="hint_garment_desc">توضیح کوتاه لباس (مثلاً: مانتو مشکی مجلسی، کت کرم)</string>
+    <string name="label_accessories">اکسسوری‌ها</string>
+    <string name="acc_sunglasses">عینک آفتابی</string>
+    <string name="acc_jewelry">جواهرات</string>
+    <string name="acc_shoes">کفش</string>
+    <string name="acc_watch">ساعت</string>
+    <string name="acc_crown">تاج</string>
+    <string name="acc_khaleeji_veil">نقاب خلیجی</string>
+    <string name="acc_masquerade">بالماسکه</string>
+    <string name="label_avatar_face_privacy">حریم خصوصی چهره آواتار</string>
+    <string name="face_privacy_none">طبیعی</string>
+    <string name="face_privacy_pixelate">شطرنجی</string>
+    <string name="face_privacy_blur">محو و مات</string>
+    <string name="face_privacy_rose">گل رز</string>
+    <string name="action_generate_avatar">ساخت آواتار و پرو لباس</string>
+    <string name="msg_avatar_loading">در حال ساخت آواتار و پرو لباس (۳۰ تا ۶۰ ثانیه)…</string>
+    <string name="label_poster_builder">پوستر تبلیغاتی</string>
+    <string name="label_enable_poster">فعال‌سازی قالب پوستر روی تصویر</string>
+    <string name="hint_poster_brand">نام برند یا فروشگاه (مثلاً: مزون آرا)</string>
+    <string name="hint_poster_price">قیمت یا تخفیف (مثلاً: ۱,۸۵۰,۰۰۰ تومان)</string>
+    <string name="hint_poster_tagline">آیدی یا شعار (مثلاً: @maison_ara | ارسال رایگان)</string>
+    <string name="action_share_telegram">ارسال به تلگرام</string>
+    <string name="action_share_instagram_story">استوری اینستاگرام</string>
+    <string name="msg_share_fallback">اپ مقصد پیدا نشد؛ منوی اشتراک‌گذاری باز شد</string>
+    <string name="msg_poster_saved">پوستر در گالری ذخیره شد</string>
+
+    <!-- Luxury Black & Gold Home Screen -->
+    <string name="tab_home">خانه</string>
+    <string name="tab_wedding_short">عروس و داماد</string>
+    <string name="home_badge_studio">استودیوی خلاقانه تصویر</string>
+    <string name="home_hero_title">زیبایی، حریم خصوصی و مونتاژ حرفه‌ای</string>
+    <string name="home_hero_subtitle">شطرنجی‌سازی دقیق، تغییر فرم اندام و رنگ پوست، مونتاژ عروس و داماد، آواتار مد با پرو لباس و پوشش چهره در ویدیو — همه در یک استودیوی یکپارچه.</string>
+    <string name="home_cta_start">شروع ویرایش عکس</string>
+    <string name="home_section_studios">استودیوهای تخصصی</string>
+    <string name="home_card_photo_title">ویرایشگر عکس</string>
+    <string name="home_card_photo_desc">شطرنجی، مات، گل رز، فرم‌دهی، رنگ پوست و تغییر بک‌گراند</string>
+    <string name="home_card_wedding_title">عروس و داماد</string>
+    <string name="home_card_wedding_desc">مونتاژ واقعی در ماشین عروس، ورود به تالار و رقص</string>
+    <string name="home_card_avatar_title">آواتار مد و پوستر</string>
+    <string name="home_card_avatar_desc">پرو لباس گالری، اکسسوری، نقاب خلیجی و پوستر تبلیغاتی</string>
+    <string name="home_card_video_title">استودیو ویدیو</string>
+    <string name="home_card_video_desc">تشخیص چهره، شطرنجی یا گل رز و خروجی MP4</string>
+    <string name="home_footer_privacy">پردازش ویرایش‌های دستی به‌صورت کاملاً آفلاین روی گوشی انجام می‌شود</string>
+    <string name="action_more_options">گزینه‌های بیشتر</string>
+    <string name="msg_video_ai_bg_note">تغییر بک‌گراند هوشمند روی ذخیره فریم اعمال می‌شود و خروجی MP4 پوشش چهره‌ها را در کل ویدیو حفظ می‌کند.</string>
+
+    <!-- Ad Reel, Image Mixer, Voice-Over & Music Studio -->
+    <string name="tab_reel">تیزر و صدا</string>
+    <string name="home_card_reel_title">تیزر تبلیغاتی، صدا و موسیقی</string>
+    <string name="home_card_reel_desc">ادغام چند عکس با افکت، ضبط صدای گوینده و افزودن موسیقی و خروجی MP4</string>
+    <string name="reel_title">ساخت تیزر و صداگذاری</string>
+    <string name="reel_subtitle">چند عکس را ترکیب کنید، صدای خودتان یا موسیقی بگذارید و تیزر ویدیویی MP4 بسازید</string>
+    <string name="label_reel_slides">تصاویر اسلایدشو (%1$d)</string>
+    <string name="action_add_slides">افزودن عکس‌ها</string>
+    <string name="label_slide_duration">مدت هر اسلاید</string>
+    <string name="label_reel_caption">متن تبلیغاتی روی تیزر</string>
+    <string name="hint_reel_headline">تیتر اصلی (مثلاً: کالکشن جدید پاییزه)</string>
+    <string name="hint_reel_cta">قیمت یا راه ارتباطی (مثلاً: سفارش دایرکت | @shop)</string>
+    <string name="label_reel_audio">صداگذاری و موسیقی</string>
+    <string name="action_record_voice">ضبط صدا</string>
+    <string name="action_stop_record">توقف ضبط</string>
+    <string name="action_play_audio">پخش</string>
+    <string name="action_stop_audio">توقف</string>
+    <string name="action_pick_music">انتخاب موسیقی</string>
+    <string name="label_voice_ready">صدای ضبط‌شده آماده است (%1$s)</string>
+    <string name="label_music_ready">موسیقی انتخاب‌شده: %1$s</string>
+    <string name="label_recording_live">در حال ضبط… %1$s</string>
+    <string name="label_audio_source">منبع صدای خروجی</string>
+    <string name="audio_source_voice">صدای گوینده</string>
+    <string name="audio_source_music">موسیقی انتخابی</string>
+    <string name="audio_source_none">بدون صدا</string>
+    <string name="action_export_reel">ساخت تیزر ویدیویی (MP4)</string>
+    <string name="msg_reel_exporting">در حال ادغام تصاویر و صدا… %1$d%%</string>
+    <string name="msg_reel_saved">تیزر تبلیغاتی در گالری (Movies/Afrinova) ذخیره شد</string>
+    <string name="msg_reel_need_slides">ابتدا حداقل یک عکس اضافه کنید</string>
+    <string name="msg_mic_permission_needed">برای ضبط صدای تبلیغ، اجازه دسترسی به میکروفون را بدهید</string>
+    <string name="msg_reel_export_error">خطا در ساخت تیزر ویدیویی. لطفاً دوباره امتحان کنید.</string>
+    <string name="msg_record_error">امکان شروع ضبط صدا وجود نداشت.</string>
+    <string name="action_share_reel">اشتراک‌گذاری تیزر</string>
+    <string name="msg_slide_sec">%1$d ثانیه</string>
+    <string name="label_total_duration">مدت کل: %1$d ثانیه</string>
+    <string name="video_mode_offline_ready">آفلاین • بلر و شطرنجی فعال روی دستگاه</string>
+    <string name="video_mode_online_ready">آنلاین • بلر/شطرنجی + تغییر بک‌گراند هوشمند آماده</string>
+
+    <!-- 6 Approved Dazzling Enhancements -->
+    <string name="action_one_tap_anonymize">پوشش یک‌لمسی چهره</string>
+    <string name="msg_one_tap_applied">%1$d چهره با استایل انتخابی پوشیده شد</string>
+    <string name="msg_one_tap_fallback">چهره با کادر پیش‌فرض پوشیده شد (می‌توانید ویرایش کنید)</string>
+
+    <string name="label_watermark_section">امضا و واترمارک خودکار پیج</string>
+    <string name="hint_watermark_text">مثلاً: @maison_ara</string>
+    <string name="label_watermark_toggle">درج خودکار روی خروجی‌ها</string>
+
+    <string name="action_export_before_after">ویدیوی مقایسه قبل و بعد (MP4)</string>
+    <string name="msg_clip_exporting">در حال ساخت کلیپ قبل و بعد… %1$d%%</string>
+    <string name="msg_clip_saved">کلیپ قبل و بعد در گالری (Movies/Afrinova) ذخیره شد</string>
+    <string name="msg_clip_error">خطا در ساخت کلیپ مقایسه</string>
+    <string name="action_share_clip">اشتراک‌گذاری کلیپ</string>
+
+    <string name="label_poster_template">قالب آماده فروشگاهی</string>
+    <string name="poster_tpl_royal_gold">سیاه‌وطلایی</string>
+    <string name="poster_tpl_minimal_cream">مینیمال کرم</string>
+    <string name="poster_tpl_special_sale">تخفیف ویژه</string>
+    <string name="poster_tpl_boutique_noir">مزون و جواهر</string>
+    <string name="hint_poster_discount">برچسب تخفیف یا سایز (مثلاً: ۳۰٪ تخفیف)</string>
+
+    <string name="audio_source_mixed">گوینده + موسیقی</string>
+    <string name="label_audio_ducking">کاهش خودکار موسیقی هنگام صحبت</string>
+    <string name="hint_reel_subtitles">زیرنویس هر اسلاید (هر خط برای یک عکس)</string>
+    <string name="label_mp3_supported">پشتیبانی خودکار از MP3، M4A و WAV</string>
+
+    <string name="label_video_track_faces">ردیابی هوشمند چهره در ویدیو</string>
+    <string name="label_video_lite_mode">حالت سریع و سبک (مناسب گوشی قدیمی)</string>
+    <string name="label_video_audio_preserved">صدای اصلی ویدیو در خروجی حفظ می‌شود</string>
+    <string name="action_share_video">اشتراک‌گذاری ویدیو</string>
+
+    <string name="label_video_voice_fx">تغییر صدای ویدیو (ناشناس‌سازی)</string>
+    <string name="voice_fx_original">صدای اصلی</string>
+    <string name="voice_fx_robotic">الکترونیکی</string>
+    <string name="voice_fx_computer">کامپیوتری</string>
+    <string name="voice_fx_child">صدای بچه</string>
+    <string name="voice_fx_mute">بی‌صدا</string>
+
+    <!-- Instagram Story Maker (9:16) -->
+    <string name="tab_story">استوری</string>
+    <string name="home_card_story_title">استوری‌ساز اینستاگرام (۹:۱۶)</string>
+    <string name="home_card_story_desc">ساخت سریع استوری فروشگاهی و شخصی با قاب طلایی، قیمت، برچسب تخفیف و ارسال مستقیم</string>
+    <string name="story_title">استوری‌ساز اینستاگرام</string>
+    <string name="story_subtitle">قالب عمودی ۱۰۸۰×۱۹۲۰ • پردازش ۱۰۰٪ آفلاین و آماده انتشار در استوری</string>
+    <string name="story_tpl_luxury">قاب طلایی</string>
+    <string name="story_tpl_sale">فروش ویژه</string>
+    <string name="story_tpl_minimal">مینیمال</string>
+    <string name="story_tpl_neon">استوری شبانه</string>
+    <string name="story_fit_blur">کامل + پس‌زمینه مات</string>
+    <string name="story_fit_fill">پر کردن کادر</string>
+    <string name="story_show_logo">نمایش لوگوی آفرینوا</string>
+    <string name="label_story_templates">انتخاب قالب استوری</string>
+    <string name="label_story_quick_badges">برچسب آماده</string>
+    <string name="story_badge_new">جدید</string>
+    <string name="story_badge_sale">فروش ویژه</string>
+    <string name="story_badge_free_ship">ارسال رایگان</string>
+    <string name="story_badge_limited">موجود محدود</string>
+    <string name="story_badge_today">تخفیف امروز</string>
+    <string name="hint_story_badge">برچسب بالا (مثلاً: ۳۰٪ تخفیف)</string>
+    <string name="hint_story_headline">تیتر اصلی استوری (مثلاً: کالکشن جدید آفرینوا)</string>
+    <string name="hint_story_subtitle">توضیح کوتاه یا هشتگ</string>
+    <string name="hint_story_price">قیمت یا کد تخفیف (مثلاً: ۱,۲۵۰,۰۰۰ تومان)</string>
+    <string name="hint_story_cta">آیدی یا دکمه دعوت (مثلاً: سفارش دایرکت | @afrinova)</string>
+    <string name="action_save_story">ذخیره استوری</string>
+    <string name="action_post_story">ارسال به استوری</string>
+    <string name="msg_story_saved">استوری با کیفیت ۱۰۸۰×۱۹۲۰ در گالری ذخیره شد</string>
+    <string name="msg_story_error">خطا در ساخت استوری. لطفاً دوباره امتحان کنید.</string>
+    <string name="cd_story_preview">پیش‌نمایش استوری اینستاگرام</string>
+    <string name="story_default_headline">کالکشن جدید</string>
+    <string name="story_default_cta">سفارش از دایرکت</string>
+
+    <!-- Account Registration: Gmail & Iran (+98) Phone Auth -->
+    <string name="cd_account_button">حساب کاربری و ورود</string>
+    <string name="cd_guide_button">راهنمای عملی گام‌به‌گام</string>
+    <string name="auth_dialog_title">حساب کاربری آفرینوا</string>
+    <string name="auth_dialog_subtitle">ثبت‌نام اختیاری با جیمیل یا شماره همراه ایران (+۹۸). تمام ابزارهای آفلاین بدون ورود هم فعال هستند.</string>
+    <string name="auth_google_button">ورود / ثبت‌نام سریع با جیمیل (Google)</string>
+    <string name="auth_or_divider">یا ثبت‌نام با شماره ایران</string>
+    <string name="auth_iran_phone_label">شماره همراه ایران</string>
+    <string name="auth_iran_phone_hint">09123456789 یا +989123456789</string>
+    <string name="auth_send_code">ارسال کد تأیید پیامکی</string>
+    <string name="auth_otp_label">کد تأیید ۶ رقمی</string>
+    <string name="auth_otp_hint">کد پیامک‌شده را وارد کنید</string>
+    <string name="auth_verify_code">تأیید و ورود</string>
+    <string name="auth_resend_code">ارسال مجدد کد</string>
+    <string name="auth_change_number">تغییر شماره</string>
+    <string name="auth_signed_in_title">وارد شده‌اید</string>
+    <string name="auth_sign_out">خروج از حساب</string>
+    <string name="auth_msg_google_success">با موفقیت با حساب گوگل وارد شدید</string>
+    <string name="auth_msg_phone_success">شماره همراه ایران با موفقیت تأیید و ثبت شد</string>
+    <string name="auth_msg_code_sent">کد تأیید به شماره %1$s ارسال شد</string>
+    <string name="auth_msg_invalid_phone">لطفاً یک شماره همراه معتبر ایران وارد کنید (مثل 09123456789)</string>
+    <string name="auth_msg_invalid_otp">کد تأیید ۶ رقمی را کامل وارد کنید</string>
+    <string name="auth_msg_signed_out">از حساب کاربری خارج شدید</string>
+    <string name="auth_msg_cancelled">ورود لغو شد. هر زمان مایل بودید دوباره تلاش کنید.</string>
+    <string name="auth_msg_phone_unavailable">سرویس پیامک Firebase در حال حاضر روی این پروژه فعال نیست یا ارسال به اپراتور +۹۸ محدود است. لطفاً از ورود با جیمیل استفاده کنید.</string>
+    <string name="auth_msg_config_missing">تنظیمات ورود گوگل یافت نشد.</string>
+    <string name="auth_msg_error_generic">خطا در احراز هویت: %1$s</string>
+    <string name="auth_phone_note">نکته: ارسال پیامک به ایران نیازمند فعال‌سازی Phone در کنسول Firebase و پشتیبانی اپراتور است.</string>
+    <string name="auth_status_guest">کاربر مهمان</string>
+
+    <!-- In-App Practical Step-by-Step Guide -->
+    <string name="guide_dialog_title">راهنمای عملی گام‌به‌گام</string>
+    <string name="guide_dialog_subtitle">آموزش سریع و کاربردی تمامی ابزارهای استودیو آفرینوا</string>
+    <string name="guide_step1_title">۱. ویرایشگر عکس و پوشش چهره (آفلاین)</string>
+    <string name="guide_step1_body">یک عکس از گالری یا نمونه‌ها انتخاب کنید ← با ابزار «پوشش» روی چهره یا بخش مورد نظر بکشید (شطرنجی، مات، رنگ بارز یا گل رز) یا دکمه «پوشش یک‌لمسی چهره» را بزنید ← در بخش «تناسب اندام» و «رنگ پوست» تنظیمات دلخواه را اعمال کنید ← در پایان با «ذخیره و اشتراک» تصویر JPEG/PNG یا ویدیوی مقایسه قبل و بعد (MP4) بگیرید.</string>
+    <string name="guide_step2_title">۲. استوری‌ساز اینستاگرام ۹:۱۶ (آفلاین)</string>
+    <string name="guide_step2_body">عکس را از گالری بیاورید ← یکی از ۴ قالب (قاب طلایی، فروش ویژه، مینیمال یا شبانه) را بزنید ← اگر عکستان مربعی یا افقی است حالت «کامل + پس‌زمینه مات» را روشن کنید ← تیتر، قیمت، برچسب آماده و آیدی اینستا را بنویسید ← با «ذخیره استوری» فایل ۱۰۸۰×۱۹۲۰ ذخیره می‌شود یا با «ارسال به استوری» مستقیم به اینستاگرام می‌رود.</string>
+    <string name="guide_step3_title">۳. آواتار مد، پرو لباس و پوستر تبلیغاتی</string>
+    <string name="guide_step3_body">جنسیت، فرم اندام، رنگ پوست و اکسسوری (از جمله نقاب خلیجی یا بالماسکه) را انتخاب کنید ← عکس لباس را از گالری بدهید ← دکمه ساخت آواتار را بزنید (اینترنت لازم است) ← قالب پوستر را روشن کنید و نام برند، قیمت، برچسب تخفیف و آیدی پیج را روی پوستر بنویسید و در تلگرام یا استوری به اشتراک بگذارید.</string>
+    <string name="guide_step4_title">۴. استودیو ویدیو و تغییر صدا (آفلاین)</string>
+    <string name="guide_step4_body">ویدیو را انتخاب کنید ← «تشخیص خودکار چهره‌ها» را بزنید یا دستی روی تصویر کادر بکشید ← مدل پوشش (شطرنجی، مات، رنگی یا گل رز) را انتخاب کنید ← برای گوشی‌های قدیمی گزینه «حالت سریع و سبک» را فعال کنید ← در بخش «تغییر صدای ویدیو» می‌توانید صدا را به الکترونیکی، کامپیوتری، صدای بچه یا بی‌صدا تغییر دهید ← خروجی MP4 بگیرید.</string>
+    <string name="guide_step5_title">۵. تیزر تبلیغاتی، گویندگی و موسیقی</string>
+    <string name="guide_step5_body">چند عکس از گالری اضافه کنید ← مدت هر اسلاید، تیتر و زیرنویس هر خط را بنویسید ← با دکمه «ضبط صدا» روی تیزر صحبت کنید و یک فایل MP3/M4A/WAV اضافه کنید ← اگر هر دو را داشته باشید برنامه هوشمندانه حالت «گوینده + موسیقی» را با کاهش خودکار صدا هنگام صحبت فعال می‌کند ← تیزر MP4 بسازید.</string>
+    <string name="guide_step6_title">۶. مونتاژ عروس و داماد (آنلاین)</string>
+    <string name="guide_step6_body">عکس عروس و عکس داماد را جداگانه انتخاب کنید ← صحنه (ماشین عروس، ورود به تالار یا رقص) و نورپردازی را مشخص کنید ← دکمه ساخت مونتاژ را بزنید ← خروجی را ذخیره کنید یا به ویرایشگر عکس بفرستید.</string>
+    <string name="guide_step7_title">۷. امضای پیج و حساب کاربری</string>
+    <string name="guide_step7_body">واترمارک فروشگاه را یک بار در بخش ذخیره/تنظیمات وارد کنید تا خودکار روی عکس، پوستر و استوری بیاید. همچنین از آیکون حساب کاربری بالای صفحه می‌توانید با جیمیل یا شماره همراه ایران وارد شوید (کاملاً اختیاری).</string>
+
+    <!-- AI Ad Director (Scenario, Montage, Voice Script & Poster) -->
+    <string name="tab_director">کارگردان AI</string>
+    <string name="home_card_director_title">کارگردان تبلیغاتی هوشمند (AI)</string>
+    <string name="home_card_director_desc">عکس یا ویدیو بدهید تا سناریوی تبلیغ، زیرنویس، متن گویندگی، پیشنهاد آهنگ، تیزر MP4 و استوری بسازد</string>
+    <string name="director_title">کارگردان تبلیغاتی هوشمند</string>
+    <string name="director_subtitle">تحلیل واقعی عکس و فریم ویدیو با هوش مصنوعی و ارسال مستقیم به تدوین‌گر تیزر و استوری‌ساز</string>
+    <string name="director_pick_photos">افزودن عکس‌ها</string>
+    <string name="director_pick_video">افزودن ویدیو (فریم کلیدی)</string>
+    <string name="director_brief_label">توضیح کوتاه محصول یا هدف تبلیغ (اختیاری)</string>
+    <string name="director_brief_hint">مثلاً: مانتو مجلسی مشکی، تخفیف آخر فصل، ارسال رایگان…</string>
+    <string name="director_generate_btn">نوشتن سناریو و طراحی کمپین</string>
+    <string name="director_generating">در حال تحلیل تصاویر و نگارش سناریوی تبلیغ…</string>
+    <string name="director_need_media">ابتدا حداقل یک عکس یا ویدیو اضافه کنید</string>
+    <string name="director_media_count">رسانه‌های آماده تحلیل: %1$d</string>
+    <string name="director_result_title">پکیج تبلیغاتی آماده</string>
+    <string name="director_label_headline">تیتر اصلی</string>
+    <string name="director_label_badge">برچسب تخفیف/وضعیت</string>
+    <string name="director_label_voiceover">متن گویندگی تبلیغاتی</string>
+    <string name="director_label_subtitles">زیرنویس اسلایدها</string>
+    <string name="director_label_music">پیشنهاد آهنگ و ریتم تدوین</string>
+    <string name="director_label_hashtags">هشتگ‌های پیشنهادی</string>
+    <string name="director_music_pacing">%1$s • هر اسلاید %2$d ثانیه</string>
+    <string name="director_send_reel">تدوین تیزر و صداگذاری (MP4)</string>
+    <string name="director_send_story">ساخت پوستر و استوری ۹:۱۶</string>
+    <string name="director_copy_script">کپی متن گویندگی</string>
+    <string name="director_copied">متن گویندگی و هشتگ‌ها کپی شد</string>
+    <string name="director_error_empty">پاسخ هوش مصنوعی خالی بود. دوباره تلاش کنید.</string>
+    <string name="director_error_timeout">زمان تحلیل تمام شد. لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.</string>
+    <string name="director_error_generic">خطا در هوش مصنوعی: %1$s</string>
+    <string name="director_video_added">فریم کلیدی ویدیو برای تحلیل استخراج شد</string>
+    <string name="director_video_error">استخراج تصویر از این ویدیو ممکن نشد.</string>
+    <string name="director_online_note">این بخش برای تحلیل و سناریونویسی به اینترنت نیاز دارد؛ تدوین نهایی و ساخت استوری کاملاً آفلاین انجام می‌شود.</string>
+    <string name="reel_ai_teleprompter_title">متن گویندگی آماده (هنگام ضبط بخوانید)</string>
+    <string name="action_send_to_story">ارسال به استوری‌ساز اینستاگرام</string>
+
+    <!-- Simple vs Pro Experience Mode -->
+    <string name="mode_simple">حالت ساده</string>
+    <string name="mode_pro">حالت پرو</string>
+    <string name="mode_simple_desc">مسیر سریع و بدون شلوغی برای کارهای روزمره و کاملاً آفلاین</string>
+    <string name="mode_pro_desc">دسترسی کامل به تمام استودیوها و قابلیت‌های هوش مصنوعی</string>
+    <string name="mode_unlock_pro_title">ابزارهای تخصصی حالت پرو</string>
+    <string name="mode_unlock_pro_desc">عروس و داماد، آواتار مد با پرو لباس، پوستر و کارگردان هوشمند (AI)</string>
+    <string name="mode_unlock_pro_cta">فعال‌سازی حالت پرو</string>
+    <string name="badge_offline">آفلاین</string>
+    <string name="badge_online_ai">اینترنتی • AI</string>
+    <string name="badge_hybrid_ai">آفلاین + AI</string>
+    <string name="tab_all_studios">همه</string>
+    <string name="sheet_all_studios_title">تمام استودیوهای آفرینوا (پرو)</string>
+    <string name="sheet_all_studios_subtitle">هر بخش را انتخاب کنید تا مستقیم باز شود</string>
+    <string name="home_section_simple">ابزارهای سریع و روزمره</string>
+    <string name="home_section_pro_ai">ابزارهای پیشرفته و هوش مصنوعی</string>
+    <string name="home_hero_simple_cta">ساخت سریع استوری</string>
+
+    <!-- Visual Trust Before & After Showcase -->
+    <string name="trust_section_title">نتایج واقعی قبل و بعد</string>
+    <string name="trust_section_subtitle">موتور آفلاین آفرینوا همین لحظه روی عکس نمونه استودیو اجرا شد؛ خط طلایی را بکشید</string>
+    <string name="trust_tab_privacy">پوشش چهره</string>
+    <string name="trust_tab_tone">رنگ پوست</string>
+    <string name="trust_tab_story">استوری ۹:۱۶</string>
+    <string name="trust_badge_live">پردازش واقعی روی گوشی</string>
+    <string name="trust_label_before">قبل</string>
+    <string name="trust_label_after">بعد</string>
+    <string name="trust_cta_photo">امتحان در ویرایشگر عکس</string>
+    <string name="trust_cta_story">ساخت استوری مشابه</string>
+    <string name="trust_drag_hint">برای مقایسه، خط طلایی را چپ و راست بکشید</string>
+    <string name="trust_story_sample_badge">جدید</string>
+    <string name="trust_story_sample_headline">استوری لوکس فروشگاهی</string>
+    <string name="trust_story_sample_subtitle">خروجی ۱۰۸۰×۱۹۲۰ آماده اینستاگرام</string>
+    <string name="trust_story_sample_price">۱,۸۵۰,۰۰۰ تومان</string>
+    <string name="trust_story_sample_cta">سفارش دایرکت</string>
+    <string name="cd_trust_slider">خط مقایسه قبل و بعد تصویر</string>
+    <string name="action_quick_blur_photo">بلر فوری عکس</string>
+    <string name="action_quick_blur_video">بلر فوری ویدیو</string>
+
+    <!-- Free Usage Quota & Subscription Paywall -->
+    <string name="quota_paywall_title">پایان سهمیه رایگان این بخش</string>
+    <string name="quota_paywall_subtitle">سهمیه رایگان «%1$s» (%2$d بار) برای کاربر عادی به پایان رسیده است. برای ادامه استفاده باید اشتراک پرو تهیه کنید.</string>
+    <string name="quota_overview_title">سهمیه رایگان و اشتراک پرو</string>
+    <string name="quota_overview_subtitle">هر قابلیت غیر از عروس و داماد ۲ بار رایگان و مونتاژ عروس و داماد ۱ بار رایگان دارد</string>
+    <string name="quota_remaining_fmt">%1$d از %2$d باقی‌مانده</string>
+    <string name="quota_badge_short">%1$d/%2$d رایگان</string>
+    <string name="quota_exhausted_short">پایان سهمیه</string>
+    <string name="quota_badge_locked">نیازمند اشتراک</string>
+    <string name="quota_plan_title">پلن‌های محدود و سودده اشتراک پرو (هیچ پلنی نامحدود نیست)</string>
+    <string name="quota_plan_pricing_iran">ایران (مبنای دلار ۱۰۰ هزار تومان): %1$s</string>
+    <string name="quota_plan_pricing_global">خارج از ایران: %1$s</string>
+    <string name="plan_1m">۱ ماهه</string>
+    <string name="plan_3m">۳ ماهه</string>
+    <string name="plan_6m">۶ ماهه</string>
+    <string name="plan_9m">۹ ماهه</string>
+    <string name="plan_12m">۱ ساله</string>
+    <string name="plan_caps_line">عروس و داماد: %1$d | آواتار مد: %2$d | کارگردان AI: %3$d | هر ابزار آفلاین: %4$d بار</string>
+    <string name="plan_best_value_tag">پیشنهاد طلایی • بیشترین سود</string>
+    <string name="plan_discount_badge">%1$d٪ تخفیف</string>
+    <string name="plan_monthly_equivalent_iran">معادل ماهی فقط %1$s</string>
+    <string name="plan_monthly_equivalent_global">معادل ماهانه %1$s</string>
+    <string name="plan_annual_bonus_note">هدیه خرید یک‌ساله (محدود): +۶ عروس و داماد، +۱۲ آواتار، +۵۰ کارگردان AI و +۱۸۰ خروجی آفلاین</string>
+    <string name="plan_annual_savings_line">صرفه‌جویی قطعی نسبت به خرید ماهانه: ۳,۵۹۰,۰۰۰ تومان (معادل ۴.۵ ماه رایگان!) • خارج: $65.89</string>
+    <string name="plan_six_month_savings_line">صرفه‌جویی نسبت به خرید ماهانه: ۱,۲۹۰,۰۰۰ تومان • خارج: $20.95</string>
+    <string name="plan_other_durations_label">سایر دوره‌ها:</string>
+    <string name="plan_topup_note">بسته اضافه (۱۰ عکس هوش مصنوعی): ۲۹۰,۰۰۰ تومان / $3.99</string>
+    <string name="plan_offline_only_note">نسخه اقتصادی فقط آفلاین (۱ ماهه، سقف ۱۵۰ خروجی): ۱۴۹,۰۰۰ تومان / $2.99</string>
+    <string name="quota_billing_notice">در نسخه انتشار عمومی، پرداخت واقعی از طریق کافه‌بازار / مایکت یا Google Play Billing فعال می‌شود و سهمیه‌ها روی سرور به حساب کاربری متصل می‌گردند. در این نسخه آزمایشی پرداخت غیرواقعی قرار داده نشده است.</string>
+    <string name="cd_quota_button">مشاهده سهمیه رایگان و اشتراک</string>
+
+    <!-- Business Persona Home-Screen Personalization -->
+    <string name="persona_chip_prefix">حرفه من: %1$s</string>
+    <string name="persona_customize_action">شخصی‌سازی</string>
+    <string name="persona_dialog_title">شخصی‌سازی صفحه اول برای کار شما</string>
+    <string name="persona_dialog_subtitle">حرفه خود را انتخاب کنید تا صفحه اول، تیترها و ابزارهای پیشنهادی دقیقاً مطابق نیاز روزمره شما چیدمان شوند</string>
+    <string name="persona_brand_name_label">نام سالن، مزون، آتلیه یا پیج (اختیاری)</string>
+    <string name="persona_brand_name_hint">مثلاً: مزون آرا یا سالن زیبایی رز</string>
+    <string name="persona_brand_watermark_toggle">درج خودکار نام برند روی خروجی‌ها (واترمارک)</string>
+    <string name="persona_greeting_fmt">استودیوی اختصاصی «%1$s»</string>
+    <string name="persona_general_title">عمومی / شخصی</string>
+    <string name="persona_general_desc">چیدمان متعادل برای استفاده روزمره و شخصی</string>
+    <string name="persona_boutique_title">مزون و بوتیک</string>
+    <string name="persona_boutique_desc">تمرکز روی استوری فروشگاهی، پرو لباس، پوستر و تیزر</string>
+    <string name="persona_boutique_hero">فروش بیشتر مزون و بوتیک با استوری و پرو لباس</string>
+    <string name="persona_boutique_hero_sub">عکس لباس بدهید، استوری قیمت‌دار ۹:۱۶ بسازید و با تیزر صداگذاری‌شده مشتری جذب کنید</string>
+    <string name="persona_salon_title">سالن زیبایی</string>
+    <string name="persona_salon_desc">تمرکز روی بلر فوری چهره مشتری، رنگ پوست و تغییر صدا</string>
+    <string name="persona_salon_hero">نمایش حرفه‌ای نمونه‌کار با حفظ کامل حریم خصوصی</string>
+    <string name="persona_salon_hero_sub">چهره مشتری را با یک لمس شطرنجی یا بلر کنید، رنگ پوست را تنظیم کرده و استوری بسازید</string>
+    <string name="persona_atelier_title">آتلیه عروس</string>
+    <string name="persona_atelier_desc">تمرکز روی مونتاژ عروس و داماد، روتوش و تیزر</string>
+    <string name="persona_atelier_hero">مونتاژ رویایی عروس و داماد و کلیپ تبلیغاتی</string>
+    <string name="persona_atelier_hero_sub">صحنه‌های تالار، ماشین عروس و رقص اول را سریع بسازید و خروجی آماده اینستاگرام بگیرید</string>
+    <string name="persona_model_title">سلف‌مدلینگ و مد</string>
+    <string name="persona_model_desc">تمرکز روی آواتار مد، پرو مجازی، تناسب اندام و AI</string>
+    <string name="persona_model_hero">استودیوی سریع سلف‌مدلینگ و کاتالوگ لباس</string>
+    <string name="persona_model_hero_sub">با آواتار مد و ابزارهای تناسب اندام و پوشش چهره، عکس و تیزر فروشگاهی حرفه‌ای بسازید</string>
+    <string name="persona_save_button">اعمال در صفحه اول</string>
+
+    <!-- Media Agent / Representative Activation Code -->
+    <string name="agent_section_title">کد فعال‌سازی نمایندگی / مدیا نماینده</string>
+    <string name="agent_code_label">کد اختصاصی نماینده فروش (مخصوص سالن‌داران و مزون‌ها)</string>
+    <string name="agent_code_hint">مثلاً: AFRI-VIP-2026 یا SALON-PRO-99</string>
+    <string name="agent_activate_action">تأیید و فعال‌سازی ویژه</string>
+    <string name="agent_msg_success">کد نمایندگی با موفقیت تأیید شد! تمام امکانات پرو و شخصی‌سازی برند قفل‌گشایی شد.</string>
+    <string name="agent_msg_invalid">کد واردشده معتبر نیست. لطفاً کد صحیح را از نماینده رسمی آفرینوا دریافت کنید.</string>
+    <string name="agent_badge_active">فعال‌شده توسط نماینده</string>
+    <string name="agent_deactivate">حذف کد نمایندگی</string>
+
+    <!-- Detailed Business Info (Address, Hours, Social) -->
+    <string name="business_address_label">آدرس فیزیکی سالن، مزون یا آتلیه</string>
+    <string name="business_address_hint">مثلاً: تهران، خیابان فرشته، مرکز خرید پلاتین…</string>
+    <string name="business_hours_label">ساعات کاری و روزهای خدمت‌رسانی</string>
+    <string name="business_hours_hint">مثلاً: همه روزه از ۱۰ صبح الی ۸ شب (با تعیین وقت قبلی)</string>
+    <string name="business_social_label">آیدی اینستاگرام / وب‌سایت / کانال</string>
+    <string name="business_social_hint">مثلاً: @maison_ara | www.ara-mezon.com</string>
+</resources>
