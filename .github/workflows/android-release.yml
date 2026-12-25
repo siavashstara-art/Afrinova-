@@ -143,6 +143,29 @@ jobs:
             echo "Applied RECAPTCHA_SITE_KEY secret to firebase_applet_config.xml."
           fi
 
+      - name: Verify Firebase google-services.json for Google Sign-In (default_web_client_id)
+        shell: bash
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "::error::Missing app/google-services.json. Google Sign-In requires Firebase config containing package_name 'com.aistudio.pixelpoosh.krmwqz' and an OAuth web client (client_type: 3) so Gradle generates R.string.default_web_client_id. Supply it via GOOGLE_SERVICES_JSON_BASE64 secret (non-PR builds) or commit non-secret config to the repository."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, sys
+          with open("app/google-services.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          pkg = "com.aistudio.pixelpoosh.krmwqz"
+          matching = [c for c in data.get("client", []) if c.get("client_info", {}).get("android_client_info", {}).get("package_name") == pkg]
+          if not matching:
+              print(f"::error::app/google-services.json has no client matching applicationId '{pkg}'.")
+              sys.exit(1)
+          has_web_client = any(o.get("client_type") == 3 and o.get("client_id") for o in matching[0].get("oauth_client", []))
+          if not has_web_client:
+              print(f"::error::app/google-services.json client '{pkg}' is missing an OAuth web client (client_type: 3), so R.string.default_web_client_id will not be generated.")
+              sys.exit(1)
+          print(f"Verified app/google-services.json for '{pkg}' with OAuth web client (client_type: 3).")
+          PY
+
       - name: Prepare debug keystore (when building debug)
         if: steps.targets.outputs.target == 'debug' || steps.targets.outputs.target == 'both'
         shell: bash
