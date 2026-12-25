@@ -45,20 +45,20 @@ jobs:
       - name: Run automated secret & environment safety check
         run: ./scripts/check-secrets.sh
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
-          packages: 'platforms;android-37'
+          packages: 'platforms;android-35'
 
       - name: Accept all Android SDK licenses non-interactively
-        run: yes | sdkmanager --licenses || true
+        run: yes | sdkmanager --licenses
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
