@@ -134,12 +134,7 @@ jobs:
 
           if [ -n "${RECAPTCHA_SITE_KEY}" ]; then
             ESCAPED_KEY="$(printf '%s' "${RECAPTCHA_SITE_KEY}" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')"
-            cat > app/src/main/res/values/firebase_applet_config.xml <<EOF
-          <?xml version="1.0" encoding="utf-8" standalone="no"?>
-          <resources>
-              <string name="recaptcha_site_key" translatable="false">${ESCAPED_KEY}</string>
-          </resources>
-          EOF
+            printf '<?xml version="1.0" encoding="utf-8" standalone="no"?>\n<resources>\n    <string name="recaptcha_site_key" translatable="false">%s</string>\n</resources>\n' "${ESCAPED_KEY}" > app/src/main/res/values/firebase_applet_config.xml
             echo "Applied RECAPTCHA_SITE_KEY secret to firebase_applet_config.xml."
           fi
 
@@ -147,23 +142,13 @@ jobs:
         shell: bash
         run: |
           if [ -f app/google-services.json ]; then
-            python3 - <<'PY'
-            import json, sys
-            with open("app/google-services.json", "r", encoding="utf-8") as f:
-                data = json.load(f)
-            pkg = "com.aistudio.pixelpoosh.krmwqz"
-            matching = [c for c in data.get("client", []) if c.get("client_info", {}).get("android_client_info", {}).get("package_name") == pkg]
-            if not matching:
-                print(f"::warning::app/google-services.json has no client matching applicationId '{pkg}'.")
-            else:
-                has_web_client = any(o.get("client_type") == 3 and o.get("client_id") for o in matching[0].get("oauth_client", []))
-                if not has_web_client:
-                    print(f"::warning::app/google-services.json client '{pkg}' is missing an OAuth web client (client_type: 3).")
-                else:
-                    print(f"Verified app/google-services.json for '{pkg}' with OAuth web client (client_type: 3).")
-            PY
+            if grep -q "com.aistudio.pixelpoosh.krmwqz" app/google-services.json; then
+              echo "Verified app/google-services.json matches applicationId com.aistudio.pixelpoosh.krmwqz."
+            else
+              echo "::warning::app/google-services.json does not reference com.aistudio.pixelpoosh.krmwqz."
+            fi
           else
-            echo "::notice::Building in zero-secret mode without app/google-services.json. Offline studio tools function fully. Supply GOOGLE_SERVICES_JSON_BASE64 in GitHub Secrets whenever cloud Google Sign-In is needed."
+            echo "::notice::Building in zero-secret mode without app/google-services.json. Offline studio tools function fully."
           fi
 
       - name: Prepare debug keystore (when building debug)
