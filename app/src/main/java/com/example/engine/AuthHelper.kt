@@ -94,8 +94,12 @@ object AfrinovaAuthHelper {
             return
         }
         val clientId = try {
-            context.getString(R.string.default_web_client_id)
+            val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            if (resId != 0) context.getString(resId) else null
         } catch (_: Exception) {
+            null
+        }
+        if (clientId.isNullOrBlank()) {
             onError(context.getString(R.string.auth_msg_config_missing))
             return
         }
