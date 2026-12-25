@@ -482,6 +482,9 @@ enum class StoryTemplate(@StringRes val labelRes: Int) {
     SALE_PROMO(R.string.story_tpl_sale),
     MINIMAL_POLAROID(R.string.story_tpl_minimal),
     NEON_NIGHT(R.string.story_tpl_neon),
+    BEAUTY_SALON_GLAM(R.string.story_tpl_salon),
+    MAISON_CHIC(R.string.story_tpl_maison),
+    AFRINOVA_PROMO(R.string.story_tpl_app_promo),
 }
 
 @Immutable

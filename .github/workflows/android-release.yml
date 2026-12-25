@@ -57,6 +57,9 @@ jobs:
           accept-android-sdk-licenses: true
           packages: 'platforms;android-37'
 
+      - name: Accept all Android SDK licenses non-interactively
+        run: yes | sdkmanager --licenses || true
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 

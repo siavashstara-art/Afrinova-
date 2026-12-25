@@ -1,0 +1,572 @@
+<resources>
+    <string name="app_name">Afrinova</string>
+    <string name="app_tagline">Creative Studio, Fashion &amp; Privacy • Afrinova</string>
+    <string name="ecosystem_banner">Afrinova Metaverse &amp; E-City Creative Ecosystem</string>
+    <string name="privacy_offline_badge">100% On-Device Offline Processing</string>
+
+    <!-- Top bar actions -->
+    <string name="action_pick_photo">Pick Photo</string>
+    <string name="action_samples">Samples</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_compare_hold">Compare Before/After</string>
+    <string name="action_split_view">Split View</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_export">Save &amp; Share</string>
+    <string name="action_save_gallery">Save to Gallery</string>
+    <string name="action_share_photo">Share</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+
+    <!-- Main tool categories -->
+    <string name="tool_cover">Cover</string>
+    <string name="tool_reshape">Reshape</string>
+    <string name="tool_skin_tone">Skin Tone</string>
+    <string name="tool_view">Move/Zoom</string>
+
+    <!-- Cover / Privacy modes -->
+    <string name="cover_mode_pixelate">Pixelate</string>
+    <string name="cover_mode_blur">Blur</string>
+    <string name="cover_mode_solid">Solid Cover</string>
+    <string name="cover_mode_erase">Eraser</string>
+
+    <!-- Mask shape modes -->
+    <string name="shape_brush">Brush</string>
+    <string name="shape_rect">Rectangle</string>
+    <string name="shape_oval">Oval</string>
+
+    <!-- Cover controls -->
+    <string name="label_brush_size">Brush Size</string>
+    <string name="label_pixel_block">Pixel Block Size</string>
+    <string name="label_blur_strength">Blur Strength</string>
+    <string name="label_bold_grid">Bold Pixel Border</string>
+    <string name="label_cover_color">Cover Color</string>
+    <string name="action_clear_cover_layer">Clear Covers</string>
+    <string name="action_cover_hint">Drag over areas to pixelate or cover</string>
+    <string name="action_shape_hint">Drag and release to draw shape frame</string>
+
+    <!-- Reshape / Liquify modes -->
+    <string name="reshape_expand">Expand</string>
+    <string name="reshape_shrink">Shrink</string>
+    <string name="reshape_elongate">Elongate</string>
+    <string name="reshape_highlight">Highlight</string>
+
+    <!-- Reshape axis modes -->
+    <string name="axis_all">All Directions</string>
+    <string name="axis_horizontal">Horizontal</string>
+    <string name="axis_vertical">Vertical</string>
+
+    <!-- Reshape controls -->
+    <string name="label_warp_radius">Warp Radius</string>
+    <string name="label_warp_strength">Warp Strength</string>
+    <string name="label_warp_axis">Warp Axis</string>
+    <string name="action_reset_warp">Reset Warp</string>
+    <string name="action_reshape_hint">Tap or gently drag over body parts</string>
+
+    <!-- Skin tone controls -->
+    <string name="label_tan_lighten">Tan / Lighten</string>
+    <string name="label_warmth">Warmth</string>
+    <string name="label_saturation">Natural Saturation</string>
+    <string name="label_skin_sensitivity">Detection Sensitivity</string>
+    <string name="skin_scope_auto">Auto Detect</string>
+    <string name="skin_scope_brush">Brush Area Only</string>
+    <string name="skin_preset_natural">Natural</string>
+    <string name="skin_preset_sun_tan">Sun Tan</string>
+    <string name="skin_preset_deep_bronze">Deep Bronze</string>
+    <string name="skin_preset_porcelain">Porcelain</string>
+    <string name="skin_preset_soft_light">Soft Light</string>
+    <string name="action_clear_skin_mask">Clear Skin Brush</string>
+    <string name="action_skin_reset">Reset Skin</string>
+    <string name="label_tan_direction">Lighter</string>
+    <string name="label_tan_direction_end">Tanner</string>
+    <string name="action_skin_brush_hint">Mark skin areas with brush</string>
+    <string name="action_skin_auto_hint">Smart auto skin tone adjustment</string>
+
+    <!-- View / Zoom tool -->
+    <string name="action_view_hint">Pinch or drag to zoom and pan</string>
+    <string name="action_fit_screen">Fit Screen</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="dialog_samples_title">Select Studio Sample</string>
+    <string name="dialog_samples_subtitle">Choose a sample image or load from gallery</string>
+    <string name="sample_portrait_title">Studio Portrait</string>
+    <string name="sample_full_body_title">Streetwear Full Body</string>
+    <string name="dialog_reset_title">Reset All Edits?</string>
+    <string name="dialog_reset_body">All covers, body reshapes, and skin tone adjustments will be cleared.</string>
+    <string name="dialog_export_title">Save &amp; Share</string>
+    <string name="dialog_export_privacy">Exported without location GPS and camera metadata.</string>
+    <string name="label_export_format">Export Quality</string>
+    <string name="export_quality_high">High Quality (JPEG 95%)</string>
+    <string name="export_quality_png">Lossless (PNG)</string>
+    <string name="msg_saved_gallery">Image saved successfully to Gallery (Afrinova folder)</string>
+    <string name="msg_save_error">Error saving image. Please try again.</string>
+    <string name="msg_load_error">Could not open this image.</string>
+    <string name="msg_no_photo">Please select an image first</string>
+    <string name="msg_processing">Processing…</string>
+    <string name="label_before">Before</string>
+    <string name="label_after">After</string>
+    <string name="label_mask_preview">Show Brush Mask</string>
+    <string name="label_cover_count">Active Covers: %1$d</string>
+    <string name="cd_canvas_image">Editing Image</string>
+    <string name="cd_sample_image">Sample Image Preview</string>
+    <string name="cd_color_swatch">Cover Color Swatch</string>
+    <string name="cd_toggle_mask">Toggle brush mask preview</string>
+    <string name="cd_app_logo">Afrinova App Logo</string>
+    <string name="share_chooser_title">Share Edited Image</string>
+
+    <!-- Main Studio Navigation Tabs -->
+    <string name="tab_photo">Photo</string>
+    <string name="tab_wedding">Wedding</string>
+    <string name="tab_video">Video</string>
+
+    <!-- Extra Photo Cover & Background Replacement -->
+    <string name="cover_mode_rose">Rose Flower</string>
+    <string name="tool_background">Background</string>
+    <string name="label_bg_presets">Background Presets</string>
+    <string name="label_bg_custom">Or Custom Background Prompt</string>
+    <string name="hint_bg_custom">e.g. Bright studio with window light and cream curtains…</string>
+    <string name="action_apply_bg">AI Background Replacement</string>
+    <string name="msg_bg_loading">Changing background (approx. 30-60s)…</string>
+    <string name="msg_bg_success">Background changed successfully</string>
+    <string name="bg_preset_studio_warm">Warm Studio</string>
+    <string name="bg_preset_luxury_cafe">Luxury Cafe</string>
+    <string name="bg_preset_paris_street">Paris Street</string>
+    <string name="bg_preset_sunset_nature">Sunset Nature</string>
+    <string name="bg_preset_dark_editorial">Dark Editorial</string>
+    <string name="bg_preset_garden">Mansion Garden</string>
+    <string name="bg_preset_city_night">City Night</string>
+    <string name="bg_preset_wedding_hall">Luxury Hall</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+
+    <!-- Bride & Groom Wedding Montage -->
+    <string name="wedding_title">Wedding Montage</string>
+    <string name="wedding_subtitle">Select bride and groom photos to place them together in a real scene</string>
+    <string name="label_bride_photo">Bride Photo</string>
+    <string name="label_groom_photo">Groom Photo</string>
+    <string name="action_pick_bride">Pick Bride Photo</string>
+    <string name="action_pick_groom">Pick Groom Photo</string>
+    <string name="action_change_photo">Change Photo</string>
+    <string name="action_swap_photos">Swap</string>
+    <string name="label_choose_scene">Choose Montage Scene</string>
+    <string name="scene_car_title">Wedding Car Ride</string>
+    <string name="scene_car_desc">Beside the floral decorated wedding car with golden light</string>
+    <string name="scene_entrance_title">Hall Entrance &amp; Applause</string>
+    <string name="scene_entrance_desc">Floral arch, luxury lighting and guests applauding</string>
+    <string name="scene_dance_title">Romantic Hall Dance</string>
+    <string name="scene_dance_desc">Under dream spotlight and bokeh lights in the middle of the hall</string>
+    <string name="label_wedding_mood">Lighting Mood</string>
+    <string name="mood_classic_warm">Classic Warm</string>
+    <string name="mood_cinematic_gold">Cinematic Gold</string>
+    <string name="mood_modern_bright">Modern Bright</string>
+    <string name="label_wedding_custom">Extra Details (Optional)</string>
+    <string name="hint_wedding_custom">e.g. White Benz car, red and white roses…</string>
+    <string name="action_generate_montage">Generate Real Montage</string>
+    <string name="msg_wedding_loading">Blending faces and building scene (30-60s)…</string>
+    <string name="msg_wedding_missing_photos">Please select both bride and groom photos</string>
+    <string name="action_edit_in_photo_studio">Send to Photo Editor</string>
+
+    <!-- Video Privacy & Background Studio -->
+    <string name="video_title">Video Studio</string>
+    <string name="video_empty_title">Video Face Cover &amp; Background Studio</string>
+    <string name="video_empty_subtitle">Select a video to pixelate, blur, color or rose-cover faces and change background</string>
+    <string name="action_pick_video">Pick Video from Gallery</string>
+    <string name="action_change_video">Change Video</string>
+    <string name="action_detect_faces">Auto Detect Faces</string>
+    <string name="msg_faces_detected">%1$d faces detected and covered</string>
+    <string name="msg_no_faces_detected">No auto faces found; draw frames by dragging on video</string>
+    <string name="label_video_cover_style">Face Cover Style</string>
+    <string name="label_video_masks_count">Active Frames: %1$d</string>
+    <string name="action_clear_video_masks">Clear Frames</string>
+    <string name="action_video_draw_hint">Draw over each person\'s face to add cover frame</string>
+    <string name="action_video_bg_replace">Change Video Frame Background</string>
+    <string name="action_save_frame">Save Frame</string>
+    <string name="action_export_video">Export Video (MP4)</string>
+    <string name="msg_video_exporting">Rendering video… %1$d%%</string>
+    <string name="msg_video_saved">Video saved successfully to Gallery (Movies/Afrinova)</string>
+    <string name="msg_video_export_error">Error exporting video. Please try again.</string>
+    <string name="msg_video_load_error">Could not read this video.</string>
+    <string name="label_video_time">%1$s / %2$s</string>
+    <string name="label_video_bg_applied">Smart background applied to current frame</string>
+    <string name="action_clear_video_bg">Remove New Background</string>
+
+    <!-- AI Fashion Avatar, Virtual Try-On & Promo Poster Studio -->
+    <string name="tab_avatar">Fashion Avatar</string>
+    <string name="avatar_title">Fashion Avatar &amp; Promo Poster</string>
+    <string name="avatar_subtitle">Create smart human models, try gallery garments, add accessories &amp; posters</string>
+    <string name="label_avatar_gender">Model Type</string>
+    <string name="avatar_gender_female">Female Model</string>
+    <string name="avatar_gender_male">Male Model</string>
+    <string name="label_avatar_body">Body Shape</string>
+    <string name="body_slim">Slim</string>
+    <string name="body_fit">Fit</string>
+    <string name="body_athletic">Athletic</string>
+    <string name="body_curvy">Curvy</string>
+    <string name="label_avatar_skin">Skin Tone</string>
+    <string name="skin_fair">Fair</string>
+    <string name="skin_wheat">Wheat</string>
+    <string name="skin_tan">Tan</string>
+    <string name="skin_deep">Deep</string>
+    <string name="label_garment_photo">Garment Photo (Virtual Try-On)</string>
+    <string name="action_pick_garment">Pick Garment Photo</string>
+    <string name="action_clear_garment">Remove Garment</string>
+    <string name="hint_garment_desc">Short garment description (e.g. black formal coat, cream dress)</string>
+    <string name="label_accessories">Accessories</string>
+    <string name="acc_sunglasses">Sunglasses</string>
+    <string name="acc_jewelry">Jewelry</string>
+    <string name="acc_shoes">Shoes</string>
+    <string name="acc_watch">Watch</string>
+    <string name="acc_crown">Crown</string>
+    <string name="acc_khaleeji_veil">Khaleeji Veil</string>
+    <string name="acc_masquerade">Masquerade Mask</string>
+    <string name="label_avatar_face_privacy">Avatar Face Privacy</string>
+    <string name="face_privacy_none">Natural</string>
+    <string name="face_privacy_pixelate">Pixelate</string>
+    <string name="face_privacy_blur">Blur</string>
+    <string name="face_privacy_rose">Rose Flower</string>
+    <string name="action_generate_avatar">Generate Avatar &amp; Try-On</string>
+    <string name="msg_avatar_loading">Building avatar &amp; trying on garment (30-60s)…</string>
+    <string name="label_poster_builder">Promo Poster</string>
+    <string name="label_enable_poster">Enable Poster Template on Image</string>
+    <string name="hint_poster_brand">Brand or Shop Name (e.g. Maison Ara)</string>
+    <string name="hint_poster_price">Price or Discount (e.g. $45.00)</string>
+    <string name="hint_poster_tagline">Handle or Tagline (e.g. @maison_ara | Free Shipping)</string>
+    <string name="action_share_telegram">Send to Telegram</string>
+    <string name="action_share_instagram_story">Instagram Story</string>
+    <string name="msg_share_fallback">Target app not found; share menu opened</string>
+    <string name="msg_poster_saved">Poster saved to Gallery</string>
+
+    <!-- Luxury Black & Gold Home Screen -->
+    <string name="tab_home">Home</string>
+    <string name="tab_wedding_short">Wedding</string>
+    <string name="home_badge_studio">Creative Image Studio</string>
+    <string name="home_hero_title">Beauty, Privacy &amp; Professional Montage</string>
+    <string name="home_hero_subtitle">Precise pixelation, body reshape &amp; skin tone, wedding montage, fashion avatar with virtual try-on and video face cover — all in one unified studio.</string>
+    <string name="home_cta_start">Start Photo Editing</string>
+    <string name="home_section_studios">Specialized Studios</string>
+    <string name="home_card_photo_title">Photo Editor</string>
+    <string name="home_card_photo_desc">Pixelate, blur, rose, reshape, skin tone &amp; background change</string>
+    <string name="home_card_wedding_title">Wedding Montage</string>
+    <string name="home_card_wedding_desc">Real montage in wedding car, hall entrance &amp; dance</string>
+    <string name="home_card_avatar_title">Fashion Avatar &amp; Poster</string>
+    <string name="home_card_avatar_desc">Virtual garment try-on, accessories, Khaleeji veil &amp; promo poster</string>
+    <string name="home_card_video_title">Video Studio</string>
+    <string name="home_card_video_desc">Face detection, pixelate or rose, &amp; MP4 export</string>
+    <string name="home_footer_privacy">Manual edits are processed 100% offline on your device</string>
+    <string name="action_more_options">More Options</string>
+    <string name="msg_video_ai_bg_note">Smart background change applies on frame save and MP4 export preserves face covers across the video.</string>
+
+    <!-- Ad Reel, Image Mixer, Voice-Over & Music Studio -->
+    <string name="tab_reel">Reel &amp; Audio</string>
+    <string name="home_card_reel_title">Promo Reel, Audio &amp; Music</string>
+    <string name="home_card_reel_desc">Blend photos with effects, voice-over recording, music &amp; MP4 export</string>
+    <string name="reel_title">Reel &amp; Voice-Over Studio</string>
+    <string name="reel_subtitle">Combine photos, add your voice or music, and create MP4 video reels</string>
+    <string name="label_reel_slides">Slideshow Photos (%1$d)</string>
+    <string name="action_add_slides">Add Photos</string>
+    <string name="label_slide_duration">Slide Duration</string>
+    <string name="label_reel_caption">Reel Promo Text</string>
+    <string name="hint_reel_headline">Main Headline (e.g. New Autumn Collection)</string>
+    <string name="hint_reel_cta">Price or Contact (e.g. DM to Order | @shop)</string>
+    <string name="label_reel_audio">Audio &amp; Music</string>
+    <string name="action_record_voice">Record Voice</string>
+    <string name="action_stop_record">Stop Recording</string>
+    <string name="action_play_audio">Play</string>
+    <string name="action_stop_audio">Stop</string>
+    <string name="action_pick_music">Pick Music</string>
+    <string name="label_voice_ready">Recorded voice ready (%1$s)</string>
+    <string name="label_music_ready">Selected music: %1$s</string>
+    <string name="label_recording_live">Recording… %1$s</string>
+    <string name="label_audio_source">Output Audio Source</string>
+    <string name="audio_source_voice">Voice-Over</string>
+    <string name="audio_source_music">Selected Music</string>
+    <string name="audio_source_none">No Audio</string>
+    <string name="action_export_reel">Create Video Reel (MP4)</string>
+    <string name="msg_reel_exporting">Merging images &amp; audio… %1$d%%</string>
+    <string name="msg_reel_saved">Promo reel saved to Gallery (Movies/Afrinova)</string>
+    <string name="msg_reel_need_slides">Please add at least one photo first</string>
+    <string name="msg_mic_permission_needed">Grant microphone permission to record promo voice</string>
+    <string name="msg_reel_export_error">Error creating video reel. Please try again.</string>
+    <string name="msg_record_error">Could not start voice recording.</string>
+    <string name="action_share_reel">Share Reel</string>
+    <string name="msg_slide_sec">%1$d seconds</string>
+    <string name="label_total_duration">Total Duration: %1$d seconds</string>
+    <string name="video_mode_offline_ready">Offline • Blur &amp; pixelate active on device</string>
+    <string name="video_mode_online_ready">Online • Blur/pixelate + smart background ready</string>
+
+    <!-- 6 Approved Dazzling Enhancements -->
+    <string name="action_one_tap_anonymize">One-Tap Face Cover</string>
+    <string name="msg_one_tap_applied">%1$d faces covered with selected style</string>
+    <string name="msg_one_tap_fallback">Face covered with default frame (you can edit)</string>
+
+    <string name="label_watermark_section">Page Auto Signature &amp; Watermark</string>
+    <string name="hint_watermark_text">e.g. @maison_ara</string>
+    <string name="label_watermark_toggle">Auto-insert on outputs</string>
+
+    <string name="action_export_before_after">Before/After Comparison Video (MP4)</string>
+    <string name="msg_clip_exporting">Creating before/after clip… %1$d%%</string>
+    <string name="msg_clip_saved">Before/after clip saved to Gallery (Movies/Afrinova)</string>
+    <string name="msg_clip_error">Error creating comparison clip</string>
+    <string name="action_share_clip">Share Clip</string>
+
+    <string name="label_poster_template">Shop Poster Template</string>
+    <string name="poster_tpl_royal_gold">Black &amp; Gold</string>
+    <string name="poster_tpl_minimal_cream">Minimal Cream</string>
+    <string name="poster_tpl_special_sale">Special Sale</string>
+    <string name="poster_tpl_boutique_noir">Boutique &amp; Jewelry</string>
+    <string name="hint_poster_discount">Discount or size badge (e.g. 30% OFF)</string>
+
+    <string name="audio_source_mixed">Voice-Over + Music</string>
+    <string name="label_audio_ducking">Auto-duck music when speaking</string>
+    <string name="hint_reel_subtitles">Slide subtitles (one line per photo)</string>
+    <string name="label_mp3_supported">Auto support for MP3, M4A &amp; WAV</string>
+
+    <string name="label_video_track_faces">Smart Video Face Tracking</string>
+    <string name="label_video_lite_mode">Fast &amp; Lite Mode (for older phones)</string>
+    <string name="label_video_audio_preserved">Original video audio preserved in output</string>
+    <string name="action_share_video">Share Video</string>
+
+    <string name="label_video_voice_fx">Video Voice Changer (Anonymize)</string>
+    <string name="voice_fx_original">Original Voice</string>
+    <string name="voice_fx_robotic">Electronic</string>
+    <string name="voice_fx_computer">Computer</string>
+    <string name="voice_fx_child">Child Voice</string>
+    <string name="voice_fx_mute">Mute</string>
+
+    <!-- Instagram Story Maker (9:16) -->
+    <string name="tab_story">Story</string>
+    <string name="home_card_story_title">Instagram Story Maker (9:16)</string>
+    <string name="home_card_story_desc">Fast shop &amp; personal stories with golden frame, price, discount badge &amp; direct post</string>
+    <string name="story_title">Instagram Story Maker</string>
+    <string name="story_subtitle">Vertical 1080×1920 template • 100% offline processing, story ready</string>
+    <string name="story_tpl_luxury">Golden Frame</string>
+    <string name="story_tpl_sale">Special Sale</string>
+    <string name="story_tpl_minimal">Minimal</string>
+    <string name="story_tpl_neon">Night Story</string>
+    <string name="story_tpl_salon">Beauty Salon (Glam)</string>
+    <string name="story_tpl_maison">Maison &amp; Boutique (Chic)</string>
+    <string name="story_tpl_app_promo">Afrinova App Promo</string>
+    <string name="story_fit_blur">Full + Blurred Background</string>
+    <string name="story_fit_fill">Fill Frame</string>
+    <string name="story_show_logo">Show Afrinova Logo</string>
+    <string name="label_story_templates">Select Story Template</string>
+    <string name="label_story_quick_badges">Quick Badge</string>
+    <string name="story_badge_new">NEW</string>
+    <string name="story_badge_sale">SALE</string>
+    <string name="story_badge_free_ship">Free Shipping</string>
+    <string name="story_badge_limited">Limited Stock</string>
+    <string name="story_badge_today">Today Deal</string>
+    <string name="hint_story_badge">Top badge (e.g. 30% OFF)</string>
+    <string name="hint_story_headline">Main story headline (e.g. Afrinova New Collection)</string>
+    <string name="hint_story_subtitle">Short description or hashtag</string>
+    <string name="hint_story_price">Price or discount code (e.g. $49.00)</string>
+    <string name="hint_story_cta">Handle or CTA button (e.g. DM to Order | @afrinova)</string>
+    <string name="action_save_story">Save Story</string>
+    <string name="action_post_story">Post to Story</string>
+    <string name="msg_story_saved">Story saved in 1080×1920 quality to Gallery</string>
+    <string name="msg_story_error">Error creating story. Please try again.</string>
+    <string name="cd_story_preview">Instagram Story Preview</string>
+    <string name="story_default_headline">New Collection</string>
+    <string name="story_default_cta">Order via DM</string>
+
+    <!-- Account Registration: Gmail & Iran (+98) Phone Auth -->
+    <string name="cd_account_button">Account &amp; Sign In</string>
+    <string name="cd_guide_button">Step-by-Step Practical Guide</string>
+    <string name="auth_dialog_title">Afrinova Account</string>
+    <string name="auth_dialog_subtitle">Optional sign-up with Google Gmail or Iran phone (+98). All offline tools work without signing in.</string>
+    <string name="auth_google_button">Quick Sign-In with Google</string>
+    <string name="auth_or_divider">Or Register with Phone</string>
+    <string name="auth_iran_phone_label">Iran Mobile Number</string>
+    <string name="auth_iran_phone_hint">09123456789 or +989123456789</string>
+    <string name="auth_send_code">Send SMS Verification Code</string>
+    <string name="auth_otp_label">6-Digit Verification Code</string>
+    <string name="auth_otp_hint">Enter SMS code received</string>
+    <string name="auth_verify_code">Verify &amp; Sign In</string>
+    <string name="auth_resend_code">Resend Code</string>
+    <string name="auth_change_number">Change Number</string>
+    <string name="auth_signed_in_title">Signed In</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_msg_google_success">Successfully signed in with Google</string>
+    <string name="auth_msg_phone_success">Iran mobile number successfully verified and registered</string>
+    <string name="auth_msg_code_sent">Verification code sent to %1$s</string>
+    <string name="auth_msg_invalid_phone">Please enter a valid Iran mobile number (e.g. 09123456789)</string>
+    <string name="auth_msg_invalid_otp">Enter complete 6-digit verification code</string>
+    <string name="auth_msg_signed_out">Signed out of account</string>
+    <string name="auth_msg_cancelled">Sign-in cancelled. Try again anytime.</string>
+    <string name="auth_msg_phone_unavailable">Firebase SMS service is not active on this project or +98 delivery is restricted. Please use Google Sign-In.</string>
+    <string name="auth_msg_config_missing">Google sign-in configuration not found.</string>
+    <string name="auth_msg_error_generic">Authentication error: %1$s</string>
+    <string name="auth_phone_note">Note: SMS delivery to Iran requires Firebase Console Phone Auth configuration.</string>
+    <string name="auth_status_guest">Guest User</string>
+
+    <!-- In-App Practical Step-by-Step Guide -->
+    <string name="guide_dialog_title">Step-by-Step Practical Guide</string>
+    <string name="guide_dialog_subtitle">Quick and practical tutorial for all Afrinova studio tools</string>
+    <string name="guide_step1_title">1. Photo Editor &amp; Face Cover (Offline)</string>
+    <string name="guide_step1_body">Choose a photo from gallery or samples ← Use Cover tool to drag over faces or areas (pixelate, blur, solid or rose) or tap One-Tap Face Cover ← Apply body reshape and skin tone adjustments in respective tabs ← Save &amp; share JPEG/PNG or comparison video (MP4).</string>
+    <string name="guide_step2_title">2. Instagram Story Maker 9:16 (Offline)</string>
+    <string name="guide_step2_body">Bring photo from gallery ← Pick one of 4 templates (Golden Frame, Sale, Minimal, Night) ← If photo is square or landscape, enable Full + Blurred Background ← Type headline, price, badge and IG handle ← Save or post directly to Instagram.</string>
+    <string name="guide_step3_title">3. Fashion Avatar, Try-On &amp; Poster</string>
+    <string name="guide_step3_body">Select gender, body shape, skin tone and accessories (including Khaleeji veil or masquerade) ← Provide garment photo ← Tap generate avatar (internet required) ← Enable poster template, type brand name, price, discount badge and handle, then share to Telegram or Story.</string>
+    <string name="guide_step4_title">4. Video Studio &amp; Voice Changer (Offline)</string>
+    <string name="guide_step4_body">Select video ← Tap Auto Detect Faces or draw frames manually ← Pick cover style (pixelate, blur, color, rose) ← Enable Fast &amp; Lite Mode for older phones ← Change voice effects (robotic, computer, child, mute) ← Export MP4.</string>
+    <string name="guide_step5_title">5. Promo Reel, Voice-Over &amp; Music</string>
+    <string name="guide_step5_body">Add photos from gallery ← Set slide duration, headlines and subtitles ← Record promo voice or add MP3/M4A/WAV file ← Smart auto-ducking applies when speaking ← Export MP4 video reel.</string>
+    <string name="guide_step6_title">6. Wedding Montage (Online)</string>
+    <string name="guide_step6_body">Select bride and groom photos separately ← Choose scene (wedding car, hall entrance, dance) and lighting mood ← Tap generate montage ← Save output or send to photo editor.</string>
+    <string name="guide_step7_title">7. Page Signature &amp; Account</string>
+    <string name="guide_step7_body">Set store watermark once in export/settings to auto-apply on photos, posters and stories. Sign in via Google or Iran phone from top account icon (optional).</string>
+
+    <!-- AI Ad Director (Scenario, Montage, Voice Script & Poster) -->
+    <string name="tab_director">AI Director</string>
+    <string name="home_card_director_title">Smart Ad Director (AI)</string>
+    <string name="home_card_director_desc">Provide photos or video to generate ad scenario, subtitles, voice script, music ideas, MP4 reel &amp; story</string>
+    <string name="director_title">Smart Ad Director</string>
+    <string name="director_subtitle">Real AI analysis of photos &amp; video frames with direct export to reel editor &amp; story maker</string>
+    <string name="director_pick_photos">Add Photos</string>
+    <string name="director_pick_video">Add Video (Keyframe)</string>
+    <string name="director_brief_label">Short Product Brief or Ad Goal (Optional)</string>
+    <string name="director_brief_hint">e.g. Black formal coat, end-season sale, free shipping…</string>
+    <string name="director_generate_btn">Write Scenario &amp; Design Campaign</string>
+    <string name="director_generating">Analyzing images &amp; writing ad scenario…</string>
+    <string name="director_need_media">Please add at least one photo or video first</string>
+    <string name="director_media_count">Media ready for analysis: %1$d</string>
+    <string name="director_result_title">Ready Ad Package</string>
+    <string name="director_label_headline">Main Headline</string>
+    <string name="director_label_badge">Discount / Status Badge</string>
+    <string name="director_label_voiceover">Ad Voice-Over Script</string>
+    <string name="director_label_subtitles">Slide Subtitles</string>
+    <string name="director_label_music">Music &amp; Editing Pacing</string>
+    <string name="director_label_hashtags">Suggested Hashtags</string>
+    <string name="director_music_pacing">%1$s • %2$ds per slide</string>
+    <string name="director_send_reel">Edit Reel &amp; Audio (MP4)</string>
+    <string name="director_send_story">Create 9:16 Poster &amp; Story</string>
+    <string name="director_copy_script">Copy Voice Script</string>
+    <string name="director_copied">Voice script &amp; hashtags copied</string>
+    <string name="director_error_empty">AI response was empty. Please try again.</string>
+    <string name="director_error_timeout">Analysis timed out. Check internet connection and try again.</string>
+    <string name="director_error_generic">AI Error: %1$s</string>
+    <string name="director_video_added">Video keyframe extracted for analysis</string>
+    <string name="director_video_error">Could not extract image from this video.</string>
+    <string name="director_online_note">This section requires internet for analysis; final editing and story making are 100% offline.</string>
+    <string name="reel_ai_teleprompter_title">Ready Voice Script (Read while recording)</string>
+    <string name="action_send_to_story">Send to Instagram Story Maker</string>
+
+    <!-- Simple vs Pro Experience Mode -->
+    <string name="mode_simple">Simple Mode</string>
+    <string name="mode_pro">Pro Mode</string>
+    <string name="mode_simple_desc">Fast and clutter-free path for everyday and 100% offline tasks</string>
+    <string name="mode_pro_desc">Full access to all studios and AI capabilities</string>
+    <string name="mode_unlock_pro_title">Pro Mode Specialized Tools</string>
+    <string name="mode_unlock_pro_desc">Wedding montage, fashion avatar with try-on, poster &amp; smart AI director</string>
+    <string name="mode_unlock_pro_cta">Activate Pro Mode</string>
+    <string name="badge_offline">Offline</string>
+    <string name="badge_online_ai">Online • AI</string>
+    <string name="badge_hybrid_ai">Offline + AI</string>
+    <string name="tab_all_studios">All</string>
+    <string name="sheet_all_studios_title">All Afrinova Studios (Pro)</string>
+    <string name="sheet_all_studios_subtitle">Select any section to open directly</string>
+    <string name="home_section_simple">Fast &amp; Everyday Tools</string>
+    <string name="home_section_pro_ai">Advanced &amp; AI Tools</string>
+    <string name="home_hero_simple_cta">Fast Story Creator</string>
+
+    <!-- Visual Trust Before & After Showcase -->
+    <string name="trust_section_title">Real Before &amp; After Results</string>
+    <string name="trust_section_subtitle">Afrinova offline engine ran instantly on studio sample photo; drag the golden line</string>
+    <string name="trust_tab_privacy">Face Cover</string>
+    <string name="trust_tab_tone">Skin Tone</string>
+    <string name="trust_tab_story">9:16 Story</string>
+    <string name="trust_badge_live">Real On-Device Processing</string>
+    <string name="trust_label_before">Before</string>
+    <string name="trust_label_after">After</string>
+    <string name="trust_cta_photo">Try in Photo Editor</string>
+    <string name="trust_cta_story">Create Similar Story</string>
+    <string name="trust_drag_hint">Drag golden line left and right to compare</string>
+    <string name="trust_story_sample_badge">NEW</string>
+    <string name="trust_story_sample_headline">Luxury Shop Story</string>
+    <string name="trust_story_sample_subtitle">1080×1920 Instagram Ready Output</string>
+    <string name="trust_story_sample_price">$49.00</string>
+    <string name="trust_story_sample_cta">DM to Order</string>
+    <string name="cd_trust_slider">Before and after image comparison slider</string>
+    <string name="action_quick_blur_photo">Quick Blur Photo</string>
+    <string name="action_quick_blur_video">Quick Blur Video</string>
+
+    <!-- Free Usage Quota & Subscription Paywall -->
+    <string name="quota_paywall_title">Free Quota Ended for This Section</string>
+    <string name="quota_paywall_subtitle">Free quota for \"%1$s\" (%2$d uses) has ended. Get Pro subscription to continue.</string>
+    <string name="quota_overview_title">Free Quota &amp; Pro Subscription</string>
+    <string name="quota_overview_subtitle">All features except wedding have 2 free uses; wedding montage has 1 free use</string>
+    <string name="quota_remaining_fmt">%1$d of %2$d remaining</string>
+    <string name="quota_badge_short">%1$d/%2$d Free</string>
+    <string name="quota_exhausted_short">Quota Ended</string>
+    <string name="quota_badge_locked">Requires Subscription</string>
+    <string name="quota_plan_title">Pro Subscription Plans</string>
+    <string name="quota_plan_pricing_iran">Iran: %1$s</string>
+    <string name="quota_plan_pricing_global">Global: %1$s</string>
+    <string name="plan_1m">1 Month</string>
+    <string name="plan_3m">3 Months</string>
+    <string name="plan_6m">6 Months</string>
+    <string name="plan_9m">9 Months</string>
+    <string name="plan_12m">1 Year</string>
+    <string name="plan_caps_line">Wedding: %1$d | Avatar: %2$d | AI Director: %3$d | Offline tools: %4$d uses</string>
+    <string name="plan_best_value_tag">Best Value • Maximum Savings</string>
+    <string name="plan_discount_badge">%1$d%% OFF</string>
+    <string name="plan_monthly_equivalent_iran">Only %1$s/mo equivalent</string>
+    <string name="plan_monthly_equivalent_global">%1$s/mo equivalent</string>
+    <string name="plan_annual_bonus_note">Annual bonus: +6 weddings, +12 avatars, +50 AI director, +180 offline outputs</string>
+    <string name="plan_annual_savings_line">Savings compared to monthly • Global: $65.89</string>
+    <string name="plan_six_month_savings_line">Savings compared to monthly • Global: $20.95</string>
+    <string name="plan_other_durations_label">Other Plans:</string>
+    <string name="plan_topup_note">Top-up pack (10 AI photos): $3.99</string>
+    <string name="plan_offline_only_note">Offline-only edition (1 month, 150 output cap): $2.99</string>
+    <string name="quota_billing_notice">In public release, real payments via Google Play Billing / CafeBazaar will be enabled.</string>
+    <string name="cd_quota_button">View Free Quota &amp; Subscription</string>
+
+    <!-- Business Persona Home-Screen Personalization -->
+    <string name="persona_chip_prefix">My Profession: %1$s</string>
+    <string name="persona_customize_action">Customize</string>
+    <string name="persona_dialog_title">Customize Home Screen for Your Business</string>
+    <string name="persona_dialog_subtitle">Select your profession to layout home screen, headlines, and suggested tools for your daily needs</string>
+    <string name="persona_brand_name_label">Salon, Maison, Atelier or Page Name (Optional)</string>
+    <string name="persona_brand_name_hint">e.g. Maison Ara or Rose Beauty Salon</string>
+    <string name="persona_brand_watermark_toggle">Auto-insert brand name on outputs (Watermark)</string>
+    <string name="persona_greeting_fmt">Dedicated Studio \"%1$s\"</string>
+    <string name="persona_general_title">General / Personal</string>
+    <string name="persona_general_desc">Balanced layout for everyday and personal use</string>
+    <string name="persona_boutique_title">Maison &amp; Boutique</string>
+    <string name="persona_boutique_desc">Focus on shop stories, garment try-on, posters &amp; reels</string>
+    <string name="persona_boutique_hero">Boost boutique sales with stories &amp; virtual try-on</string>
+    <string name="persona_boutique_hero_sub">Provide garment photos, create priced 9:16 stories and attract customers with voiced reels</string>
+    <string name="persona_salon_title">Beauty Salon</string>
+    <string name="persona_salon_desc">Focus on instant client face blur, skin tone &amp; voice changer</string>
+    <string name="persona_salon_hero">Professional portfolio showcase with full privacy</string>
+    <string name="persona_salon_hero_sub">Pixelate or blur client faces with one tap, adjust skin tone and create stories</string>
+    <string name="persona_atelier_title">Bridal Atelier</string>
+    <string name="persona_atelier_desc">Focus on wedding montage, retouch &amp; reels</string>
+    <string name="persona_atelier_hero">Dreamy bridal montage &amp; promotional clips</string>
+    <string name="persona_atelier_hero_sub">Quickly build hall scenes, wedding car and first dance outputs ready for Instagram</string>
+    <string name="persona_model_title">Self-Modeling &amp; Fashion</string>
+    <string name="persona_model_desc">Focus on fashion avatar, virtual try-on, body shape &amp; AI</string>
+    <string name="persona_model_hero">Fast self-modeling &amp; garment catalog studio</string>
+    <string name="persona_model_hero_sub">Build professional photos and shop reels with fashion avatar and body shape tools</string>
+    <string name="persona_save_button">Apply to Home Screen</string>
+
+    <!-- Media Agent / Representative Activation Code -->
+    <string name="agent_section_title">Media Representative Activation Code</string>
+    <string name="agent_code_label">Sales Representative Code (for salon owners &amp; maisons)</string>
+    <string name="agent_code_hint">e.g. AFRI-VIP-2026 or SALON-PRO-99</string>
+    <string name="agent_activate_action">Verify &amp; Activate Pro</string>
+    <string name="agent_msg_success">Representative code verified! All Pro features and brand customization unlocked.</string>
+    <string name="agent_msg_invalid">Entered code is invalid. Get the correct code from official Afrinova representative.</string>
+    <string name="agent_badge_active">Activated by Representative</string>
+    <string name="agent_deactivate">Remove Agent Code</string>
+
+    <!-- Detailed Business Info (Address, Hours, Social) -->
+    <string name="business_address_label">Physical Address of Salon, Maison or Atelier</string>
+    <string name="business_address_hint">e.g. 5th Avenue, New York…</string>
+    <string name="business_hours_label">Working Hours &amp; Days</string>
+    <string name="business_hours_hint">e.g. Every day from 10 AM to 8 PM (by appointment)</string>
+    <string name="business_social_label">Instagram Handle / Website / Channel</string>
+    <string name="business_social_hint">e.g. @maison_ara | www.ara-mezon.com</string>
+</resources>

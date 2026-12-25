@@ -1,0 +1,572 @@
+<resources>
+    <string name="app_name">أفرينوفا</string>
+    <string name="app_tagline">استوديو الإبداع، الموضة والخصوصية • أفرينوفا</string>
+    <string name="ecosystem_banner">نظام أفرينوفا الميتافيرس والإبداعي</string>
+    <string name="privacy_offline_badge">معالجة محلية 100٪ بدون إنترنت</string>
+
+    <!-- Top bar actions -->
+    <string name="action_pick_photo">اختيار صورة</string>
+    <string name="action_samples">نماذج</string>
+    <string name="action_undo">تراجع</string>
+    <string name="action_redo">إعادة</string>
+    <string name="action_compare_hold">مقارنة قبل وبعد</string>
+    <string name="action_split_view">عرض مقسم</string>
+    <string name="action_reset">إعادة تعيين</string>
+    <string name="action_export">حفظ ومشاركة</string>
+    <string name="action_save_gallery">حفظ في المعرض</string>
+    <string name="action_share_photo">مشاركة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_apply">تأكيد</string>
+
+    <!-- Main tool categories -->
+    <string name="tool_cover">تغطية</string>
+    <string name="tool_reshape">تشكيل</string>
+    <string name="tool_skin_tone">لون البشرة</string>
+    <string name="tool_view">تحريك/تكبير</string>
+
+    <!-- Cover / Privacy modes -->
+    <string name="cover_mode_pixelate">بكسلة</string>
+    <string name="cover_mode_blur">ضبابي</string>
+    <string name="cover_mode_solid">تغطية صلبة</string>
+    <string name="cover_mode_erase">ممتاحة القناع</string>
+
+    <!-- Mask shape modes -->
+    <string name="shape_brush">فرشاة</string>
+    <string name="shape_rect">مستطيل</string>
+    <string name="shape_oval">بيضاوي</string>
+
+    <!-- Cover controls -->
+    <string name="label_brush_size">حجم الفرشاة</string>
+    <string name="label_pixel_block">حجم البكسل</string>
+    <string name="label_blur_strength">شدة التغبيش</string>
+    <string name="label_bold_grid">حدود بكسل بارزة</string>
+    <string name="label_cover_color">لون التغطية</string>
+    <string name="action_clear_cover_layer">مسح التغطيات</string>
+    <string name="action_cover_hint">اسحب فوق المناطق لبكسلتها أو تغطيتها</string>
+    <string name="action_shape_hint">اسحب وأفلت لرسم إطار الشكل</string>
+
+    <!-- Reshape / Liquify modes -->
+    <string name="reshape_expand">توسيع</string>
+    <string name="reshape_shrink">تصغير</string>
+    <string name="reshape_elongate">إطالة</string>
+    <string name="reshape_highlight">إبراز</string>
+
+    <!-- Reshape axis modes -->
+    <string name="axis_all">جميع الاتجاهات</string>
+    <string name="axis_horizontal">أفقي</string>
+    <string name="axis_vertical">عمودي</string>
+
+    <!-- Reshape controls -->
+    <string name="label_warp_radius">نصف قطر التأثير</string>
+    <string name="label_warp_strength">قوة التغيير</string>
+    <string name="label_warp_axis">محور التشكيل</string>
+    <string name="action_reset_warp">إعادة تعيين الشكل</string>
+    <string name="action_reshape_hint">انقر أو اسحب برفق فوق أجزاء الجسم</string>
+
+    <!-- Skin tone controls -->
+    <string name="label_tan_lighten">تسمير / تفتيح</string>
+    <string name="label_warmth">دفء اللون</string>
+    <string name="label_saturation">تشبع طبيعي</string>
+    <string name="label_skin_sensitivity">حساسية الكشف</string>
+    <string name="skin_scope_auto">اكتشاف تلقائي</string>
+    <string name="skin_scope_brush">منطقة الفرشاة فقط</string>
+    <string name="skin_preset_natural">طبيعي</string>
+    <string name="skin_preset_sun_tan">برونزي شمسي</string>
+    <string name="skin_preset_deep_bronze">برونزي عميق</string>
+    <string name="skin_preset_porcelain">بورسلين</string>
+    <string name="skin_preset_soft_light">ضوء ناعم</string>
+    <string name="action_clear_skin_mask">مسح فرشاة البشرة</string>
+    <string name="action_skin_reset">إعادة تعيين لون البشرة</string>
+    <string name="label_tan_direction">أفتح</string>
+    <string name="label_tan_direction_end">أسمر</string>
+    <string name="action_skin_brush_hint">حدد مناطق البشرة بالفرشاة</string>
+    <string name="action_skin_auto_hint">تعديل ذكي تلقائي للون البشرة</string>
+
+    <!-- View / Zoom tool -->
+    <string name="action_view_hint">قرص أو اسحب للتكبير والتنقل</string>
+    <string name="action_fit_screen">ملائمة الشاشة</string>
+
+    <!-- Dialogs & Feedback -->
+    <string name="dialog_samples_title">اختيار نموذج الاستوديو</string>
+    <string name="dialog_samples_subtitle">اختر صورة نموذجية أو حمل من المعرض</string>
+    <string name="sample_portrait_title">بورتريه استوديو</string>
+    <string name="sample_full_body_title">ستريتوير كامل</string>
+    <string name="dialog_reset_title">إعادة تعيين جميع التعديلات؟</string>
+    <string name="dialog_reset_body">سيتم مسح جميع التغطيات وتعديلات الجسم وألوان البشرة.</string>
+    <string name="dialog_export_title">حفظ ومشاركة</string>
+    <string name="dialog_export_privacy">تم التصدير بدون بيانات الموقع الجغرافي والكاميرا.</string>
+    <string name="label_export_format">جودة التصدير</string>
+    <string name="export_quality_high">جودة عالية (JPEG 95%)</string>
+    <string name="export_quality_png">بدون فقدان (PNG)</string>
+    <string name="msg_saved_gallery">تم حفظ الصورة بنجاح في المعرض (مجلد Afrinova)</string>
+    <string name="msg_save_error">خطأ في حفظ الصورة. يجدر المحاولة مرة أخرى.</string>
+    <string name="msg_load_error">تعذر فتح هذه الصورة.</string>
+    <string name="msg_no_photo">يرجى اختيار صورة أولاً</string>
+    <string name="msg_processing">جاري المعالجة…</string>
+    <string name="label_before">قبل</string>
+    <string name="label_after">بعد</string>
+    <string name="label_mask_preview">إظهار قناع الفرشاة</string>
+    <string name="label_cover_count">التغطيات النشطة: %1$d</string>
+    <string name="cd_canvas_image">صورة قيد التعديل</string>
+    <string name="cd_sample_image">معاينة الصورة النموذجية</string>
+    <string name="cd_color_swatch">عينة لون التغطية</string>
+    <string name="cd_toggle_mask">تبديل معاينة قناع الفرشاة</string>
+    <string name="cd_app_logo">شعار تطبيق أفرينوفا</string>
+    <string name="share_chooser_title">مشاركة الصورة المعدلة</string>
+
+    <!-- Main Studio Navigation Tabs -->
+    <string name="tab_photo">صورة</string>
+    <string name="tab_wedding">زفاف</string>
+    <string name="tab_video">فيديو</string>
+
+    <!-- Extra Photo Cover & Background Replacement -->
+    <string name="cover_mode_rose">وردة حمراء</string>
+    <string name="tool_background">الخلفية</string>
+    <string name="label_bg_presets">خلفيات مقترحة</string>
+    <string name="label_bg_custom">أو وصف خلفية مخصصة</string>
+    <string name="hint_bg_custom">مثال: استوديو مضيء مع نافذة وستائر كريمية…</string>
+    <string name="action_apply_bg">تغيير الخلفية بالذكاء الاصطناعي</string>
+    <string name="msg_bg_loading">جاري تغيير الخلفية (حوالي 30-60 ثانية)…</string>
+    <string name="msg_bg_success">تم تغيير الخلفية بنجاح</string>
+    <string name="bg_preset_studio_warm">استوديو دافئ</string>
+    <string name="bg_preset_luxury_cafe">مقهى فاخر</string>
+    <string name="bg_preset_paris_street">شارع باريسي</string>
+    <string name="bg_preset_sunset_nature">طبيعة الغروب</string>
+    <string name="bg_preset_dark_editorial">استوديو داكن</string>
+    <string name="bg_preset_garden">حديقة القصر</string>
+    <string name="bg_preset_city_night">ليلة المدينة</string>
+    <string name="bg_preset_wedding_hall">قاعة فاخرة</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_dismiss">إغلاق</string>
+
+    <!-- Bride & Groom Wedding Montage -->
+    <string name="wedding_title">مونتاج العروسين</string>
+    <string name="wedding_subtitle">اختر صور العروس والعريس لجمعهما معاً في مشهد واقعي</string>
+    <string name="label_bride_photo">صورة العروس</string>
+    <string name="label_groom_photo">صورة العريس</string>
+    <string name="action_pick_bride">اختيار صورة العروس</string>
+    <string name="action_pick_groom">اختيار صورة العريس</string>
+    <string name="action_change_photo">تغيير الصورة</string>
+    <string name="action_swap_photos">تبديل</string>
+    <string name="label_choose_scene">اختر مشهد المونتاج</string>
+    <string name="scene_car_title">ركوب سيارة الزفاف</string>
+    <string name="scene_car_desc">بجانب سيارة الزفاف المزينة بالورود مع إضاءة ذهبية</string>
+    <string name="scene_entrance_title">الزفة ودخول القاعة</string>
+    <string name="scene_entrance_desc">قوس الورد وإضاءة فاخرة وتصفيق الضيوف</string>
+    <string name="scene_dance_title">رقصة رومانسية في القاعة</string>
+    <string name="scene_dance_desc">تحت الأضواء الحالمة والبوكي في وسط القاعة</string>
+    <string name="label_wedding_mood">جو الإضاءة</string>
+    <string name="mood_classic_warm">كلاسيكي دافئ</string>
+    <string name="mood_cinematic_gold">سينمائي ذهبي</string>
+    <string name="mood_modern_bright">حديث مضيء</string>
+    <string name="label_wedding_custom">تفاصيل إضافية (اختياري)</string>
+    <string name="hint_wedding_custom">مثال: سيارة مرسيدس بيضاء، ورود بيضاء وحمراء…</string>
+    <string name="action_generate_montage">إنشاء مونتاج واقعي</string>
+    <string name="msg_wedding_loading">جاري دمج الوجوه وبناء المشهد (30-60 ثانية)…</string>
+    <string name="msg_wedding_missing_photos">يرجى اختيار صور العروس والعريس معاً</string>
+    <string name="action_edit_in_photo_studio">إرسال إلى محرر الصور</string>
+
+    <!-- Video Privacy & Background Studio -->
+    <string name="video_title">استودیو الفيديو</string>
+    <string name="video_empty_title">تغطية وجوه الفيديو وتغيير الخلفية</string>
+    <string name="video_empty_subtitle">اختر فيديو لبكسلة أو تغبيش أو تغطية الوجوه وتغيير الخلفية</string>
+    <string name="action_pick_video">اختر فيديو من المعرض</string>
+    <string name="action_change_video">استبدال الفيديو</string>
+    <string name="action_detect_faces">اكتشاف الوجوه تلقائياً</string>
+    <string name="msg_faces_detected">تم اكتشاف وتغطية %1$d وجه</string>
+    <string name="msg_no_faces_detected">لم يتم العثور على وجوه تلقائياً؛ ارسم إطارات بالسحب على الفيديو</string>
+    <string name="label_video_cover_style">نمط تغطية الوجه</string>
+    <string name="label_video_masks_count">الإطارات النشطة: %1$d</string>
+    <string name="action_clear_video_masks">مسح الإطارات</string>
+    <string name="action_video_draw_hint">ارسم فوق وجه كل شخص لإضافة إطار تغطية</string>
+    <string name="action_video_bg_replace">تغيير خلفية إطار الفيديو</string>
+    <string name="action_save_frame">حفظ الإطار</string>
+    <string name="action_export_video">تصدير الفيديو (MP4)</string>
+    <string name="msg_video_exporting">جاري تصدير الفيديو… %1$d%%</string>
+    <string name="msg_video_saved">تم حفظ الفيديو بنجاح في المعرض (Movies/Afrinova)</string>
+    <string name="msg_video_export_error">خطأ في تصدير الفيديو. حاول مرة أخرى.</string>
+    <string name="msg_video_load_error">تعذر قراءة هذا الفيديو.</string>
+    <string name="label_video_time">%1$s / %2$s</string>
+    <string name="label_video_bg_applied">تم تطبيق الخلفية الذكية على الإطار الحالي</string>
+    <string name="action_clear_video_bg">إزالة الخلفية الجديدة</string>
+
+    <!-- AI Fashion Avatar, Virtual Try-On & Promo Poster Studio -->
+    <string name="tab_avatar">أفاتار الموضة</string>
+    <string name="avatar_title">أفاتار الموضة والبوستر الدعائي</string>
+    <string name="avatar_subtitle">أنشئ عارضين أزياء أذكياء، جرب ملابس المعرض، أضف اكسسوارات وبوسترات</string>
+    <string name="label_avatar_gender">نوع العارض</string>
+    <string name="avatar_gender_female">عارضة أزياء</string>
+    <string name="avatar_gender_male">عارض أزياء</string>
+    <string name="label_avatar_body">شكل الجسم</string>
+    <string name="body_slim">نحيف</string>
+    <string name="body_fit">متناسق</string>
+    <string name="body_athletic">رياضي</string>
+    <string name="body_curvy">ممتلئ</string>
+    <string name="label_avatar_skin">لون البشرة</string>
+    <string name="skin_fair">فاتح</string>
+    <string name="skin_wheat">قمحي</string>
+    <string name="skin_tan">برونزي</string>
+    <string name="skin_deep">داكن</string>
+    <string name="label_garment_photo">صورة اللباس (القياس الافتراضي)</string>
+    <string name="action_pick_garment">اختر صورة اللباس</string>
+    <string name="action_clear_garment">إزالة اللباس</string>
+    <string name="hint_garment_desc">وصف قصير للعباءة أو الفستان (مثال: معطف أسود رسمي، فستان كريمي)</string>
+    <string name="label_accessories">الإكسسوارات</string>
+    <string name="acc_sunglasses">نظارات شمسية</string>
+    <string name="acc_jewelry">مجوهرات</string>
+    <string name="acc_shoes">أحذية</string>
+    <string name="acc_watch">ساعة</string>
+    <string name="acc_crown">تاج</string>
+    <string name="acc_khaleeji_veil">نقاب خليجي</string>
+    <string name="acc_masquerade">قناع التنكر</string>
+    <string name="label_avatar_face_privacy">خصوصية وجه الأفاتار</string>
+    <string name="face_privacy_none">طبيعي</string>
+    <string name="face_privacy_pixelate">بكسلة</string>
+    <string name="face_privacy_blur">ضبابي</string>
+    <string name="face_privacy_rose">وردة</string>
+    <string name="action_generate_avatar">إنشاء الأفاتار والقياس</string>
+    <string name="msg_avatar_loading">جاري بناء الأفاتار وتجربة اللباس (30-60 ثانية)…</string>
+    <string name="label_poster_builder">البوستر الدعائي</string>
+    <string name="label_enable_poster">تفعيل قالب البوستر على الصورة</string>
+    <string name="hint_poster_brand">اسم المتجر أو العلامة (مثال: مزون آرا)</string>
+    <string name="hint_poster_price">السعر أو الخصم (مثال: $45.00)</string>
+    <string name="hint_poster_tagline">المعرف أو الشعار (مثال: @maison_ara | توصيل مجاني)</string>
+    <string name="action_share_telegram">إرسال إلى تلغرام</string>
+    <string name="action_share_instagram_story">ستوري انستغرام</string>
+    <string name="msg_share_fallback">لم يتم العثور على التطبيق؛ فتح قائمة المشاركة</string>
+    <string name="msg_poster_saved">تم حفظ البوستر في المعرض</string>
+
+    <!-- Luxury Black & Gold Home Screen -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_wedding_short">زفاف</string>
+    <string name="home_badge_studio">استوديو الصور الإبداعي</string>
+    <string name="home_hero_title">الجمال، الخصوصية والمونتاج الاحترافي</string>
+    <string name="home_hero_subtitle">بكسلة دقيقة، تعديل الجسم ولون البشرة، مونتاج الزفاف، أفاتار الموضة والقياس الافتراضي وتغطية الوجوه في الفيديو — الكل في استوديو متكامل.</string>
+    <string name="home_cta_start">بدء تعديل الصور</string>
+    <string name="home_section_studios">استوديوهات تخصصية</string>
+    <string name="home_card_photo_title">محرر الصور</string>
+    <string name="home_card_photo_desc">بكسلة، تغبيش، ورد، تشكيل، لون البشرة وتغيير الخلفية</string>
+    <string name="home_card_wedding_title">مونتاج الزفاف</string>
+    <string name="home_card_wedding_desc">مونتاج حقيقي في سيارة الزفاف، دخول القاعة والرقص</string>
+    <string name="home_card_avatar_title">أفاتار الموضة والبوستر</string>
+    <string name="home_card_avatar_desc">القياس الافتراضي، إكسسوارات، نقاب خليجي وبوستر دعائي</string>
+    <string name="home_card_video_title">استوديو الفيديو</string>
+    <string name="home_card_video_desc">اكتشاف الوجوه، بكسلة أو ورد وتصدير MP4</string>
+    <string name="home_footer_privacy">تتم معالجة التعديلات اليدوية 100% بدون إنترنت على جهازك</string>
+    <string name="action_more_options">خيارات إضافية</string>
+    <string name="msg_video_ai_bg_note">يتم تطبيق تغيير الخلفية الذكي عند حفظ الإطار وتصدير MP4 يحافظ على تغطية الوجوه.</string>
+
+    <!-- Ad Reel, Image Mixer, Voice-Over & Music Studio -->
+    <string name="tab_reel">الإعلان والصوت</string>
+    <string name="home_card_reel_title">إعلان فيديو، صوت وموسيقى</string>
+    <string name="home_card_reel_desc">دمج الصور بتأثيرات، تسجيل صوتي، موسيقى وتصدير MP4</string>
+    <string name="reel_title">استوديو الإعلانات الصوتية</string>
+    <string name="reel_subtitle">اجمع الصور، أضف صوتك أو موسيقاك وأنشئ إعلانات فيديو MP4</string>
+    <string name="label_reel_slides">صور العرض (%1$d)</string>
+    <string name="action_add_slides">إضافة صور</string>
+    <string name="label_slide_duration">مدة كل شريحة</string>
+    <string name="label_reel_caption">نص الإعلان على الفيديو</string>
+    <string name="hint_reel_headline">العنوان الرئيسي (مثال: كولكشن الخريف الجديد)</string>
+    <string name="hint_reel_cta">السعر أو التواصل (مثال: اطلب عبر الدايركت | @shop)</string>
+    <string name="label_reel_audio">الصوت والموسيقى</string>
+    <string name="action_record_voice">تسجيل صوت</string>
+    <string name="action_stop_record">إيقاف التسجيل</string>
+    <string name="action_play_audio">تشغيل</string>
+    <string name="action_stop_audio">إيقاف</string>
+    <string name="action_pick_music">اختر موسيقى</string>
+    <string name="label_voice_ready">الصوت المسجل جاهز (%1$s)</string>
+    <string name="label_music_ready">الموسيقى المختارة: %1$s</string>
+    <string name="label_recording_live">جاري التسجيل… %1$s</string>
+    <string name="label_audio_source">مصدر الصوت الناتج</string>
+    <string name="audio_source_voice">التعليق الصوتي</string>
+    <string name="audio_source_music">الموسيقى المختارة</string>
+    <string name="audio_source_none">بدون صوت</string>
+    <string name="action_export_reel">إنشاء فيديو إعلاني (MP4)</string>
+    <string name="msg_reel_exporting">جاري دمج الصور والصوت… %1$d%%</string>
+    <string name="msg_reel_saved">تم حفظ الفيديو الإعلاني في المعرض (Movies/Afrinova)</string>
+    <string name="msg_reel_need_slides">يرجى إضافة صورة واحدة على الأقل أولاً</string>
+    <string name="msg_mic_permission_needed">امنح إذن الميكروفون لتسجيل الصوت الدعائي</string>
+    <string name="msg_reel_export_error">خطأ في إنشاء الفيديو الإعلاني. حاول مرة أخرى.</string>
+    <string name="msg_record_error">تعذر بدء التسجيل الصوتي.</string>
+    <string name="action_share_reel">مشاركة الفيديو</string>
+    <string name="msg_slide_sec">%1$d ثانية</string>
+    <string name="label_total_duration">المدة الكلية: %1$d ثانية</string>
+    <string name="video_mode_offline_ready">بدون إنترنت • التغبيش والبكسلة مفعلة محلياً</string>
+    <string name="video_mode_online_ready">متصل • تغبيش وبكسلة + خلفية ذكية جاهزة</string>
+
+    <!-- 6 Approved Dazzling Enhancements -->
+    <string name="action_one_tap_anonymize">تغطية الوجه بلمسة واحدة</string>
+    <string name="msg_one_tap_applied">تم تغطية %1$d وجوه بالنمط المختار</string>
+    <string name="msg_one_tap_fallback">تم تغطية الوجه بالإطار الافتراضي (يمكنك تعديله)</string>
+
+    <string name="label_watermark_section">توقيع وعلامة مائية تلقائية للصفحة</string>
+    <string name="hint_watermark_text">مثال: @maison_ara</string>
+    <string name="label_watermark_toggle">إدراج تلقائي على المخرجات</string>
+
+    <string name="action_export_before_after">فيديو مقارنة قبل وبعد (MP4)</string>
+    <string name="msg_clip_exporting">جاري إنشاء مقطع المقارنة… %1$d%%</string>
+    <string name="msg_clip_saved">تم حفظ مقطع المقارنة في المعرض (Movies/Afrinova)</string>
+    <string name="msg_clip_error">خطأ في إنشاء مقطع المقارنة</string>
+    <string name="action_share_clip">مشاركة المقطع</string>
+
+    <string name="label_poster_template">قالب بوستر المحل</string>
+    <string name="poster_tpl_royal_gold">أسود وذهبي</string>
+    <string name="poster_tpl_minimal_cream">كريمي مبسط</string>
+    <string name="poster_tpl_special_sale">تخفيضات خاصة</string>
+    <string name="poster_tpl_boutique_noir">بوتيك ومجوهرات</string>
+    <string name="hint_poster_discount">شعار الخصم أو الحجم (مثال: خصم 30%)</string>
+
+    <string name="audio_source_mixed">صوت + موسيقى</string>
+    <string name="label_audio_ducking">خفض الموسيقى تلقائياً عند التحدث</string>
+    <string name="hint_reel_subtitles">ترجمة الشرائح (سطر واحد لكل صورة)</string>
+    <string name="label_mp3_supported">دعم تلقائي لملفات MP3 و M4A و WAV</string>
+
+    <string name="label_video_track_faces">التتبع الذكي لوجوه الفيديو</string>
+    <string name="label_video_lite_mode">الوضع السريع الخفيف (للأجهزة القديمة)</string>
+    <string name="label_video_audio_preserved">الاحتفاظ بصوت الفيديو الأصلي في الناتج</string>
+    <string name="action_share_video">مشاركة الفيديو</string>
+
+    <string name="label_video_voice_fx">مغير صوت الفيديو (إخفاء الهوية)</string>
+    <string name="voice_fx_original">الصوت الأصلي</string>
+    <string name="voice_fx_robotic">إلكتروني</string>
+    <string name="voice_fx_computer">حاسوبي</string>
+    <string name="voice_fx_child">صوت طفل</string>
+    <string name="voice_fx_mute">صامت</string>
+
+    <!-- Instagram Story Maker (9:16) -->
+    <string name="tab_story">ستوري</string>
+    <string name="home_card_story_title">صانع ستوري انستغرام (9:16)</string>
+    <string name="home_card_story_desc">ستوريات سريعة للمتاجر بإطار ذهبي، السعر، شارات الخصم والنشر المباشر</string>
+    <string name="story_title">صانع ستوري انستغرام</string>
+    <string name="story_subtitle">قالب عمودي 1080×1920 • معالجة محلية بدون إنترنت وجاهز للنشر</string>
+    <string name="story_tpl_luxury">إطار ذهبي</string>
+    <string name="story_tpl_sale">تخفيضات خاصة</string>
+    <string name="story_tpl_minimal">بسيط</string>
+    <string name="story_tpl_neon">ستوري ليلي</string>
+    <string name="story_tpl_salon">صالون التجميل (جلام)</string>
+    <string name="story_tpl_maison">ميزون وبوتيك (شيك)</string>
+    <string name="story_tpl_app_promo">تحديث وإعلان أفرينوفا</string>
+    <string name="story_fit_blur">كامل + خلفية مغبشة</string>
+    <string name="story_fit_fill">ملء الإطار</string>
+    <string name="story_show_logo">إظهار شعار أفرينوفا</string>
+    <string name="label_story_templates">اختر قالب الستوري</string>
+    <string name="label_story_quick_badges">شارة سريعة</string>
+    <string name="story_badge_new">جديد</string>
+    <string name="story_badge_sale">تخفيضات</string>
+    <string name="story_badge_free_ship">توصيل مجاني</string>
+    <string name="story_badge_limited">كمية محدودة</string>
+    <string name="story_badge_today">عرض اليوم</string>
+    <string name="hint_story_badge">الشارة العلوية (مثال: خصم 30%)</string>
+    <string name="hint_story_headline">العنوان الرئيسي للستوري (مثال: كولكشن أفرينوفا الجديد)</string>
+    <string name="hint_story_subtitle">وصف قصير أو هاشتاغ</string>
+    <string name="hint_story_price">السعر أو كود الخصم (مثال: $49.00)</string>
+    <string name="hint_story_cta">المعرف أو زر الطلب (مثال: اطلب دايركت | @afrinova)</string>
+    <string name="action_save_story">حفظ الستوري</string>
+    <string name="action_post_story">نشر في الستوري</string>
+    <string name="msg_story_saved">تم حفظ الستوري بجودة 1080×1920 في المعرض</string>
+    <string name="msg_story_error">خطأ في إنشاء الستوري. حاول مرة أخرى.</string>
+    <string name="cd_story_preview">معاينة ستوري انستغرام</string>
+    <string name="story_default_headline">الكولكشن الجديد</string>
+    <string name="story_default_cta">اطلب عبر الدايركت</string>
+
+    <!-- Account Registration: Gmail & Iran (+98) Phone Auth -->
+    <string name="cd_account_button">الحساب وتسجيل الدخول</string>
+    <string name="cd_guide_button">الدليل العملي خطوة بخطوة</string>
+    <string name="auth_dialog_title">حساب أفرينوفا</string>
+    <string name="auth_dialog_subtitle">التسجيل الاختياري بجيميل أو رقم الهاتف. تعمل جميع الأدوات بدون تسجيل دخول.</string>
+    <string name="auth_google_button">تسجيل دخول سريع بجيميل (Google)</string>
+    <string name="auth_or_divider">أو التسجيل برقم الهاتف</string>
+    <string name="auth_iran_phone_label">رقم الهاتف المحمول</string>
+    <string name="auth_iran_phone_hint">09123456789 أو +989123456789</string>
+    <string name="auth_send_code">إرسال كود التحقق برسالة</string>
+    <string name="auth_otp_label">كود التحقق من 6 أرقام</string>
+    <string name="auth_otp_hint">أدخل الكود المرسل برسالة</string>
+    <string name="auth_verify_code">تحقق وتسجيل الدخول</string>
+    <string name="auth_resend_code">إعادة إرسال الكود</string>
+    <string name="auth_change_number">تغيير الرقم</string>
+    <string name="auth_signed_in_title">تم تسجيل الدخول</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+    <string name="auth_msg_google_success">تم تسجيل الدخول بحساب جوجل بنجاح</string>
+    <string name="auth_msg_phone_success">تم التحقق من رقم الهاتف وتسجيله بنجاح</string>
+    <string name="auth_msg_code_sent">تم إرسال كود التحقق إلى %1$s</string>
+    <string name="auth_msg_invalid_phone">يرجى إدخال رقم هاتف صحيح</string>
+    <string name="auth_msg_invalid_otp">أدخل كود التحقق الكامل من 6 أرقام</string>
+    <string name="auth_msg_signed_out">تم تسجيل الخروج من الحساب</string>
+    <string name="auth_msg_cancelled">تم إلغاء تسجيل الدخول. حاول مرة أخرى في أي وقت.</string>
+    <string name="auth_msg_phone_unavailable">خدمة الرسائل غير مفعلة على هذا المشروع. يرجى استخدام تسجيل الدخول بجوجل.</string>
+    <string name="auth_msg_config_missing">لم يتم العثور على إعدادات تسجيل دخول جوجل.</string>
+    <string name="auth_msg_error_generic">خطأ في المصادقة: %1$s</string>
+    <string name="auth_phone_note">ملاحظة: تتطلب رسائل الهاتف إعدادات وحدة تحكم فايربيس.</string>
+    <string name="auth_status_guest">مستخدم ضيف</string>
+
+    <!-- In-App Practical Step-by-Step Guide -->
+    <string name="guide_dialog_title">الدليل العملي خطوة بخطوة</string>
+    <string name="guide_dialog_subtitle">شرح سريع وعملي لجميع أدوات استوديو أفرينوفا</string>
+    <string name="guide_step1_title">1. محرر الصور وتغطية الوجه (بدون إنترنت)</string>
+    <string name="guide_step1_body">اختر صورة من المعرض أو النماذج ← استخدم أداة التغطية للسحب فوق الوجوه (بكسلة، تغبيش، صلب أو ورد) أو انقر تغطية بلمسة واحدة ← طبق تعديلات الجسم ولون البشرة ← احفظ وشارك الناتج بصيغة JPEG/PNG أو فيديو مقارنة (MP4).</string>
+    <string name="guide_step2_title">2. صانع ستوري انستغرام 9:16 (بدون إنترنت)</string>
+    <string name="guide_step2_body">اجلب الصورة من المعرض ← اختر أحد القوالب الأربعة (إطار ذهبي، تخفيضات، بسيط، ليلي) ← إذا كانت الصورة مربعة فعل خلفية مغبشة ← اكتب العنوان، السعر، الششارة ومعرف انستغرام ← احفظ أو انشر مباشرة.</string>
+    <string name="guide_step3_title">3. أفاتار الموضة والقياس الافتراضي والبوستر</string>
+    <string name="guide_step3_body">حدد الجنس، شكل الجسم، لون البشرة والإكسسوارات (بما في ذلك النقاب الخليجي أو قناع التنكر) ← أضف صورة اللباس ← انقر توليد الأفاتار (يتطلب إنترنت) ← فعل قالب البوستر واكتب اسم العلامة والسعر والخصم والمعرف ثم شاركه.</string>
+    <string name="guide_step4_title">4. استودیو الفيديو ومغير الصوت (بدون إنترنت)</string>
+    <string name="guide_step4_body">اختر الفيديو ← انقر اكتشاف الوجوه تلقائياً أو ارسم إطارات يدوياً ← اختر نمط التغطية (بكسلة، تغبيش، ملون، ورد) ← فعل الوضع الخفيف للأجهزة القديمة ← غير تأثيرات الصوت (إلكتروني، حاسوبي، طفل، صامت) ← صدر MP4.</string>
+    <string name="guide_step5_title">5. فيديو إعلاني، تعليق صوتي وموسيقى</string>
+    <string name="guide_step5_body">أضف صوراً من المعرض ← حدد مدة الشرائح، العناوين والترجمة ← سجل صوتك الدعائي أو أضف ملف MP3/M4A/WAV ← يتم خفض الموسيقى تلقائياً عند التحدث ← صدر فيديو إعلاني MP4.</string>
+    <string name="guide_step6_title">6. مونتاج الزفاف (متصل بالإنترنت)</string>
+    <string name="guide_step6_body">اختر صور العروس والعريس بشكل منفصل ← حدد المشهد (سيارة الزفاف، دخول القاعة، الرقص) وجو الإضاءة ← انقر توليد المونتاج ← احفظ الناتج أو أرسله إلى محرر الصور.</string>
+    <string name="guide_step7_title">7. توقيع الصفحة والحساب</string>
+    <string name="guide_step7_body">قم بتعيين العلامة المائية للمتجر مرة واحدة لتطبق تلقائياً على الصور والبوسترات والستوريات. يمكنك تسجيل الدخول عبر جوجل أو الهاتف من أيقونة الحساب (اختياري).</string>
+
+    <!-- AI Ad Director (Scenario, Montage, Voice Script & Poster) -->
+    <string name="tab_director">المخرج الذكي (AI)</string>
+    <string name="home_card_director_title">المخرج الإعلاني الذكي (AI)</string>
+    <string name="home_card_director_desc">أضف صوراً أو فيديو لتوليد سيناريو إعلاني، ترجمة، نص تعليق صوتي، أفكار موسيقية وفيديو إعلاني</string>
+    <string name="director_title">المخرج الإعلاني الذكي</string>
+    <string name="director_subtitle">تحليل حقيقي بالذكاء الاصطناعي للصور وفريمات الفيديو مع تصصدير مباشر لمحرر الإعلانات والستوري</string>
+    <string name="director_pick_photos">إضافة صور</string>
+    <string name="director_pick_video">إضافة فيديو (فريم أساسي)</string>
+    <string name="director_brief_label">نبذة مختصرة عن المنتج أو هدف الإعلان (اختياري)</string>
+    <string name="director_brief_hint">مثال: معطف أسود رسمي، تخفيضات نهاية الموسم، توصيل مجاني…</string>
+    <string name="director_generate_btn">كتابة السيناريو وتصميم الحملة</string>
+    <string name="director_generating">جاري تحليل الصور وكتابة السيناريو الإعلاني…</string>
+    <string name="director_need_media">يرجى إضافة صورة أو فيديو واحد على الأقل أولاً</string>
+    <string name="director_media_count">الوسائط الجاهزة للتحليل: %1$d</string>
+    <string name="director_result_title">الباقة الإعلانية الجاهزة</string>
+    <string name="director_label_headline">العنوان الرئيسي</string>
+    <string name="director_label_badge">شارة الخصم / الحالة</string>
+    <string name="director_label_voiceover">نص التعليق الصوتي للإعلان</string>
+    <string name="director_label_subtitles">ترجمة الشرائح</string>
+    <string name="director_label_music">اقتراح الموسيقى وإيقاع التحرير</string>
+    <string name="director_label_hashtags">الهاشتاغات المقترحة</string>
+    <string name="director_music_pacing">%1$s • %2$d ثانية لكل شريحة</string>
+    <string name="director_send_reel">تحرير الفيديو والصوت (MP4)</string>
+    <string name="director_send_story">إنشاء بوستر وستوري 9:16</string>
+    <string name="director_copy_script">نسخ نص التعليق الصوتي</string>
+    <string name="director_copied">تم نسخ النص والهاشتاغات</string>
+    <string name="director_error_empty">كان رد الذكاء الاصطناعي فارغاً. حاول مرة أخرى.</string>
+    <string name="director_error_timeout">انتهت مهلة التحليل. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.</string>
+    <string name="director_error_generic">خطأ الذكاء الاصطناعي: %1$s</string>
+    <string name="director_video_added">تم استخراج الفريم الأساسي من الفيديو للتحليل</string>
+    <string name="director_video_error">تعذر استخراج صورة من هذا الفيديو.</string>
+    <string name="director_online_note">يتطلب هذا القسم إنترنت للتحليل؛ أما التحرير النهائي وصناعة الستوري فتتم بدون إنترنت تماماً.</string>
+    <string name="reel_ai_teleprompter_title">نص التعليق الجاهز (اقرأ أثناء التسجيل)</string>
+    <string name="action_send_to_story">إرسال إلى صانع ستوري انستغرام</string>
+
+    <!-- Simple vs Pro Experience Mode -->
+    <string name="mode_simple">الوضع البسيط</string>
+    <string name="mode_pro">الوضع الاحترافي</string>
+    <string name="mode_simple_desc">مسار سريع وبسيط للمهام اليومية وبدون إنترنت</string>
+    <string name="mode_pro_desc">وصول كامل لجميع الاستوديوهات وميزات الذكاء الاصطناعي</string>
+    <string name="mode_unlock_pro_title">أدوات الوضع الاحترافي التخصصية</string>
+    <string name="mode_unlock_pro_desc">مونتاج الزفاف، أفاتار الموضة والقياس، البوستر والمخرج الذكي (AI)</string>
+    <string name="mode_unlock_pro_cta">تفعيل الوضع الاحترافي</string>
+    <string name="badge_offline">بدون إنترنت</string>
+    <string name="badge_online_ai">متصل • AI</string>
+    <string name="badge_hybrid_ai">بدون إنترنت + AI</string>
+    <string name="tab_all_studios">الكل</string>
+    <string name="sheet_all_studios_title">جميع استوديوهات أفرينوفا (برو)</string>
+    <string name="sheet_all_studios_subtitle">اختر أي قسم لفتحه مباشرة</string>
+    <string name="home_section_simple">الأدوات السريعة واليومية</string>
+    <string name="home_section_pro_ai">الأدوات المتقدمة والذكاء الاصطناعي</string>
+    <string name="home_hero_simple_cta">صانع الستوري السريع</string>
+
+    <!-- Visual Trust Before & After Showcase -->
+    <string name="trust_section_title">نتائج حقيقية قبل وبعد</string>
+    <string name="trust_section_subtitle">تم تشغيل محرك أفرينوفا المحلي فوراً على صورة الاستوديو؛ اسحب الخط الذهبي</string>
+    <string name="trust_tab_privacy">تغطية الوجه</string>
+    <string name="trust_tab_tone">لون البشرة</string>
+    <string name="trust_tab_story">ستوري 9:16</string>
+    <string name="trust_badge_live">معالجة حقيقية على الهاتف</string>
+    <string name="trust_label_before">قبل</string>
+    <string name="trust_label_after">بعد</string>
+    <string name="trust_cta_photo">جرب في محرر الصور</string>
+    <string name="trust_cta_story">إنشاء ستوري مشابه</string>
+    <string name="trust_drag_hint">اسحب الخط الذهبي يميناً ويساراً للمقارنة</string>
+    <string name="trust_story_sample_badge">جديد</string>
+    <string name="trust_story_sample_headline">ستوري متجر فاخر</string>
+    <string name="trust_story_sample_subtitle">ناتج 1080×1920 جاهز لانستغرام</string>
+    <string name="trust_story_sample_price">$49.00</string>
+    <string name="trust_story_sample_cta">اطلب دايركت</string>
+    <string name="cd_trust_slider">شريط مقارنة الصور قبل وبعد</string>
+    <string name="action_quick_blur_photo">تغبيش سريع للصورة</string>
+    <string name="action_quick_blur_video">تغبيش سريع للفيديو</string>
+
+    <!-- Free Usage Quota & Subscription Paywall -->
+    <string name="quota_paywall_title">انتهت الحصة المجانية لهذا القسم</string>
+    <string name="quota_paywall_subtitle">انتهت الحصة المجانية لـ \"%1$s\" (%2$d استخدامات). احصل على الاشتراك الاحترافي للمتابعة.</string>
+    <string name="quota_overview_title">الحصة المجانية والاشتراك الاحترافي</string>
+    <string name="quota_overview_subtitle">جميع الميزات ما عدا الزفاف لها استخدامان مجانيان؛ ومونتاج الزفاف استخدام واحد مجاني</string>
+    <string name="quota_remaining_fmt">%1$d من %2$d متبقي</string>
+    <string name="quota_badge_short">%1$d/%2$d مجاناً</string>
+    <string name="quota_exhausted_short">انتهت الحصة</string>
+    <string name="quota_badge_locked">يتطلب اشتراك</string>
+    <string name="quota_plan_title">خطط الاشتراكات الاحترافية</string>
+    <string name="quota_plan_pricing_iran">إيران: %1$s</string>
+    <string name="quota_plan_pricing_global">دولي: %1$s</string>
+    <string name="plan_1m">شهر واحد</string>
+    <string name="plan_3m">3 أشهر</string>
+    <string name="plan_6m">6 أشهر</string>
+    <string name="plan_9m">9 أشهر</string>
+    <string name="plan_12m">سنة واحدة</string>
+    <string name="plan_caps_line">الزفاف: %1$d | الأفاتار: %2$d | المخرج الذكي: %3$d | أدوات بدون إنترنت: %4$d</string>
+    <string name="plan_best_value_tag">أفضل قيمة • توفير أقصى</string>
+    <string name="plan_discount_badge">خصم %1$d%%</string>
+    <string name="plan_monthly_equivalent_iran">يعادل فقط %1$s شهرياً</string>
+    <string name="plan_monthly_equivalent_global">يعادل %1$s شهرياً</string>
+    <string name="plan_annual_bonus_note">هدية السنوية: +6 زفاف، +12 أفاتار، +50 مخرج ذكي، +180 مخرج محلي</string>
+    <string name="plan_annual_savings_line">التوفير مقارنة بالشهر • دولي: $65.89</string>
+    <string name="plan_six_month_savings_line">التوفير مقارنة بالشهر • دولي: $20.95</string>
+    <string name="plan_other_durations_label">خطط أخرى:</string>
+    <string name="plan_topup_note">باقة إضافية (10 صور ذكاء اصطناعي): $3.99</string>
+    <string name="plan_offline_only_note">إصدار بدون إنترنت فقط (شهر واحد، حد 150 ناتج): $2.99</string>
+    <string name="quota_billing_notice">في الإصدار العام، سيتم تفعيل المدفوعات الحقيقية عبر Google Play Billing و CafeBazaar.</string>
+    <string name="cd_quota_button">عرض الحصة المجانية والاشتراك</string>
+
+    <!-- Business Persona Home-Screen Personalization -->
+    <string name="persona_chip_prefix">مهنتي: %1$s</string>
+    <string name="persona_customize_action">تخصيص</string>
+    <string name="persona_dialog_title">تخصيص الشاشة الرئيسية لعملك</string>
+    <string name="persona_dialog_subtitle">اختر مهنتك لترتيب الشاشة الرئيسية والعناوين والأدوات المقترحة لاحتياجاتك اليومية</string>
+    <string name="persona_brand_name_label">اسم الصالون، الميزون، الأتيليه أو الصفحة (اختياري)</string>
+    <string name="persona_brand_name_hint">مثال: مزون آرا أو صالون روز للجمال</string>
+    <string name="persona_brand_watermark_toggle">إدراج اسم العلامة تلقائياً على المخرجات (علامة مائية)</string>
+    <string name="persona_greeting_fmt">استوديو حصري «%1$s»</string>
+    <string name="persona_general_title">عام / شخصي</string>
+    <string name="persona_general_desc">تخطيط متوازن للاستخدام اليومي والشخصي</string>
+    <string name="persona_boutique_title">الميزون والبوتيك</string>
+    <string name="persona_boutique_desc">التركيز على ستوريات المتاجر، القياس، البوسترات والفيديوهات</string>
+    <string name="persona_boutique_hero">زيادة مبيعات البوتيك بالستوريات والقياس الافتراضي</string>
+    <string name="persona_boutique_hero_sub">امنح صور الملابس، واصنع ستوريات أسعار 9:16 واجذب العملاء بفيديوهات معلقة</string>
+    <string name="persona_salon_title">صالون التجميل</string>
+    <string name="persona_salon_desc">التركيز على التغبيش الفوري لوجه العميل، لون البشرة ومغير الصوت</string>
+    <string name="persona_salon_hero">عرض احترافي للأعمال مع خصوصية كاملة</string>
+    <string name="persona_salon_hero_sub">بكسلة أو تغبيش وجوه العملاء بلمسة واحدة، تعديل لون البشرة وصنع الستوريات</string>
+    <string name="persona_atelier_title">أتيليه العرائس</string>
+    <string name="persona_atelier_desc">التركيز على مونتاج الزفاف، التجميل والفيديوهات</string>
+    <string name="persona_atelier_hero">مونتاج زفاف حالم ومقاطع ترويجية</string>
+    <string name="persona_atelier_hero_sub">صنع مشاهد القاعة وسيارة الزفاف ورقصة البداية بسرعة للحصول على نتائج جاهزة لانستغرام</string>
+    <string name="persona_model_title">النمذجة الذاتية والموضة</string>
+    <string name="persona_model_desc">التركيز على أفاتار الموضة، القياس الافتراضي، شكل الجسم والذكاء الاصطناعي</string>
+    <string name="persona_model_hero">استوديو سريع للنمذجة الذاتية وكتالوجات الأزياء</string>
+    <string name="persona_model_hero_sub">اصنع صوراً احترافية وفيديوهات للمتاجر بأفاتار الموضة وأدوات الجسم</string>
+    <string name="persona_save_button">تطبيق على الشاشة الرئيسية</string>
+
+    <!-- Media Agent / Representative Activation Code -->
+    <string name="agent_section_title">كود تفعيل ممثل الوسائط</string>
+    <string name="agent_code_label">كود ممثل المبيعات (لأصحاب الصالونات والمتاجر)</string>
+    <string name="agent_code_hint">مثال: AFRI-VIP-2026 أو SALON-PRO-99</string>
+    <string name="agent_activate_action">التحقق وتفعيل الاحترافي</string>
+    <string name="agent_msg_success">تم التحقق من كود الممثل! تم فتح جميع الميزات الاحترافية وتخصيص العلامة.</string>
+    <string name="agent_msg_invalid">الكود المدخل غير صالح. احصل على الكود الصحيح من ممثل أفرينوفا الرسمي.</string>
+    <string name="agent_badge_active">مفعل بواسطة ممثل</string>
+    <string name="agent_deactivate">إزالة كود الممثل</string>
+
+    <!-- Detailed Business Info (Address, Hours, Social) -->
+    <string name="business_address_label">العنوان الفعلي للصالون أو الميزون أو الأتيليه</string>
+    <string name="business_address_hint">مثال: دبي، شارع الشيخ زايد، برج النخبة…</string>
+    <string name="business_hours_label">ساعات وأيام العمل</string>
+    <string name="business_hours_hint">مثال: طوال أيام الأسبوع من 10 صباحاً إلى 8 مساءً</string>
+    <string name="business_social_label">معرف انستغرام / الموقع الإلكتروني</string>
+    <string name="business_social_hint">مثال: @maison_ara | www.ara-mezon.com</string>
+</resources>

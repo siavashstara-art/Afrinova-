@@ -126,6 +126,39 @@ class ReelViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun loadAfrinovaPromoPreset() {
+        viewModelScope.launch {
+            val sampleResIds = listOf(
+                R.drawable.img_sample_studio_1_1798062090117,
+                R.drawable.img_sample_studio_2_1798062090522,
+            )
+            val loaded = withContext(Dispatchers.IO) {
+                sampleResIds.mapNotNull { resId ->
+                    try {
+                        ImageProcessor.decodeSampleBitmap(getApplication(), resId)?.let { bmp ->
+                            ReelSlide(id = System.nanoTime() + resId, bitmap = bmp)
+                        }
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+            }
+            if (loaded.isNotEmpty()) {
+                _uiState.update {
+                    it.copy(
+                        slides = loaded,
+                        headline = "استودیوی خلاقیت و حریم خصوصی آفرینوا • Afrinova",
+                        ctaText = "نصب رایگان و شروع ویرایش | @afrinova",
+                        subtitleScript = "شطرنجی و مات‌سازی چهره آفلاین\nمونتاژ عروس و داماد و آواتار مد\nصنعت استوری‌ساز حرفه‌ای اینستاگرام\nساخت تیزر ویدیویی و صداگذاری",
+                        secondsPerSlide = 5,
+                        exportedVideoUri = null,
+                        statusMessageRes = R.string.msg_bg_success,
+                    )
+                }
+            }
+        }
+    }
+
     fun setSecondsPerSlide(sec: Int) {
         _uiState.update { it.copy(secondsPerSlide = sec.coerceIn(2, 6)) }
     }

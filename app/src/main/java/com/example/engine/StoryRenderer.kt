@@ -60,16 +60,16 @@ object StoryRenderer {
         val hf = h.toFloat()
 
         when (template) {
-            StoryTemplate.LUXURY_FRAME -> drawLuxuryFrameTemplate(
+            StoryTemplate.LUXURY_FRAME, StoryTemplate.BEAUTY_SALON_GLAM -> drawLuxuryFrameTemplate(
                 canvas, source, w, h, fitWithBlurredBg,
             )
-            StoryTemplate.SALE_PROMO -> drawSalePromoTemplate(
+            StoryTemplate.SALE_PROMO, StoryTemplate.MAISON_CHIC -> drawSalePromoTemplate(
                 canvas, source, w, h, fitWithBlurredBg,
             )
             StoryTemplate.MINIMAL_POLAROID -> drawMinimalPolaroidTemplate(
                 canvas, source, w, h, fitWithBlurredBg,
             )
-            StoryTemplate.NEON_NIGHT -> drawNeonNightTemplate(
+            StoryTemplate.NEON_NIGHT, StoryTemplate.AFRINOVA_PROMO -> drawNeonNightTemplate(
                 canvas, source, w, h, fitWithBlurredBg,
             )
         }
@@ -495,7 +495,9 @@ object StoryRenderer {
                 StoryTemplate.SALE_PROMO -> Color.rgb(206, 44, 58)
                 StoryTemplate.NEON_NIGHT -> Color.rgb(202, 174, 255)
                 StoryTemplate.MINIMAL_POLAROID -> Color.rgb(44, 34, 24)
-                StoryTemplate.LUXURY_FRAME -> Color.rgb(226, 180, 122)
+                StoryTemplate.LUXURY_FRAME, StoryTemplate.BEAUTY_SALON_GLAM -> Color.rgb(226, 180, 122)
+                StoryTemplate.MAISON_CHIC -> Color.rgb(210, 160, 100)
+                StoryTemplate.AFRINOVA_PROMO -> Color.rgb(180, 130, 240)
             }
         }
         if (template == StoryTemplate.MINIMAL_POLAROID) paint.color = Color.rgb(248, 240, 224)
@@ -522,7 +524,9 @@ object StoryRenderer {
             StoryTemplate.SALE_PROMO -> Color.rgb(232, 178, 72)
             StoryTemplate.NEON_NIGHT -> Color.rgb(168, 128, 255)
             StoryTemplate.MINIMAL_POLAROID -> Color.rgb(42, 32, 22)
-            StoryTemplate.LUXURY_FRAME -> Color.rgb(226, 180, 122)
+            StoryTemplate.LUXURY_FRAME, StoryTemplate.BEAUTY_SALON_GLAM -> Color.rgb(226, 180, 122)
+            StoryTemplate.MAISON_CHIC -> Color.rgb(210, 160, 100)
+            StoryTemplate.AFRINOVA_PROMO -> Color.rgb(180, 130, 240)
         }
         val priceTextColor = when (template) {
             StoryTemplate.MINIMAL_POLAROID -> Color.rgb(248, 241, 228)
@@ -532,7 +536,9 @@ object StoryRenderer {
             StoryTemplate.MINIMAL_POLAROID -> Color.rgb(226, 180, 122)
             StoryTemplate.SALE_PROMO -> Color.argb(230, 206, 44, 58)
             StoryTemplate.NEON_NIGHT -> Color.argb(215, 28, 24, 58)
-            StoryTemplate.LUXURY_FRAME -> Color.argb(210, 24, 22, 28)
+            StoryTemplate.LUXURY_FRAME, StoryTemplate.BEAUTY_SALON_GLAM -> Color.argb(210, 24, 22, 28)
+            StoryTemplate.MAISON_CHIC -> Color.argb(210, 40, 30, 20)
+            StoryTemplate.AFRINOVA_PROMO -> Color.argb(215, 40, 20, 70)
         }
         val ctaTextColor = when (template) {
             StoryTemplate.MINIMAL_POLAROID -> Color.rgb(22, 18, 12)

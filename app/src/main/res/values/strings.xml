@@ -344,6 +344,9 @@
     <string name="story_tpl_sale">فروش ویژه</string>
     <string name="story_tpl_minimal">مینیمال</string>
     <string name="story_tpl_neon">استوری شبانه</string>
+    <string name="story_tpl_salon">سالن زیبایی (گل‌سرخ)</string>
+    <string name="story_tpl_maison">مزون و بوتیک (شیک)</string>
+    <string name="story_tpl_app_promo">معرفی برنامه (آفرینوا)</string>
     <string name="story_fit_blur">کامل + پس‌زمینه مات</string>
     <string name="story_fit_fill">پر کردن کادر</string>
     <string name="story_show_logo">نمایش لوگوی آفرینوا</string>

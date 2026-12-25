@@ -139,6 +139,26 @@ fun ReelStudioScreen(
                 Text(stringResource(R.string.reel_subtitle), style = MaterialTheme.typography.bodySmall, color = StoneMuted)
             }
 
+            Button(
+                onClick = { viewModel.loadAfrinovaPromoPreset() },
+                colors = ButtonDefaults.buttonColors(containerColor = ChampagneGold),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("btn_load_afrinova_promo"),
+            ) {
+                Icon(
+                    imageVector = androidx.compose.material.icons.Icons.Rounded.MovieCreation,
+                    contentDescription = null,
+                    tint = ObsidianCanvas,
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "ساخت تیزر رسمی معرفی آفرینوا (استاندارد آپارات)",
+                    color = ObsidianCanvas,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                )
+            }
+
             // Slides Mixer Card
             Surface(
                 color = CharcoalSurface,
