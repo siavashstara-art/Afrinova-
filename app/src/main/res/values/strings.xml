@@ -551,6 +551,45 @@
     <string name="persona_model_hero">استودیوی سریع سلف‌مدلینگ و کاتالوگ لباس</string>
     <string name="persona_model_hero_sub">با آواتار مد و ابزارهای تناسب اندام و پوشش چهره، عکس و تیزر فروشگاهی حرفه‌ای بسازید</string>
     <string name="persona_save_button">اعمال در صفحه اول</string>
+    <string name="persona_save_and_enter">ذخیره و ورود به استودیو</string>
+
+    <!-- Persona Live Preview Strings -->
+    <string name="persona_preview_section_title">پیش‌نمایش استودیوی اختصاصی</string>
+    <string name="persona_preview_primary_studio">استودیوی اصلی: %1$s</string>
+    <string name="persona_preview_purpose_label">هدف تخصصی و کاربرد:</string>
+    <string name="persona_preview_tools_label">ابزارها و قابلیت‌های واقعی فعال:</string>
+    <string name="persona_preview_templates_label">قالب‌های آماده اختصاصی:</string>
+    <string name="persona_preview_no_dedicated_templates">تمرکز روی ابزارهای ادیت سریع و حفظ حریم خصوصی (بدون نیاز به قالب)</string>
+    <string name="persona_preview_next_action_label">پیشنهاد بعدی برای تست و ارائه:</string>
+
+    <string name="persona_action_boutique">ورود مستقیم به استودیوی استوری و ساخت استوری ۹:۱۶ با قالب شیک مزون و قیمت</string>
+    <string name="persona_action_salon">ورود مستقیم به استودیوی عکس جهت تست بلر فوری چهره و روتوش پوست روی نمونه</string>
+    <string name="persona_action_atelier">ورود مستقیم به استودیوی عروس و مونتاژ چهره در صحنه تالار و ماشین عروس</string>
+    <string name="persona_action_model">ورود مستقیم به استودیوی آواتار و تست پرو مجازی لباس با نقاب خلیجی و تناسب اندام</string>
+    <string name="persona_action_general">ورود مستقیم به استودیوی استوری و شروع ساخت محتوای روزمره</string>
+
+    <string name="persona_tool_boutique_1">قالب‌های استوری ۹:۱۶</string>
+    <string name="persona_tool_boutique_2">برچسب قیمت و تخفیف</string>
+    <string name="persona_tool_boutique_3">پرو مجازی لباس</string>
+    <string name="persona_tool_boutique_4">تیزر ویدیویی ریلز</string>
+
+    <string name="persona_tool_salon_1">بلر و شطرنجی فوری چهره</string>
+    <string name="persona_tool_salon_2">استیکر رز حریم خصوصی</string>
+    <string name="persona_tool_salon_3">تنظیم رنگ و روتوش پوست</string>
+    <string name="persona_tool_salon_4">تغییر صدای ویدیو (ربات، چیپمانک)</string>
+
+    <string name="persona_tool_atelier_1">مونتاژ چهره عروس و داماد</string>
+    <string name="persona_tool_atelier_2">صحنه ورود باشکوه به تالار</string>
+    <string name="persona_tool_atelier_3">صحنه ماشین لوکس عروس</string>
+    <string name="persona_tool_atelier_4">صحنه رقص رمانتیک اول</string>
+
+    <string name="persona_tool_model_1">آواتار هوشمند مد</string>
+    <string name="persona_tool_model_2">پرو مجازی روی مانکن</string>
+    <string name="persona_tool_model_3">نقاب خلیجی و ماسک لوکس</string>
+    <string name="persona_tool_model_4">تنظیم فرم اندام و رنگ پوست</string>
+
+    <string name="persona_tool_general_1">ادیتور کامل عکس و ویدیو</string>
+    <string name="persona_tool_general_2">استوری‌ساز چندمنظوره</string>
 
     <!-- Media Agent / Representative Activation Code -->
     <string name="agent_section_title">کد فعال‌سازی نمایندگی / مدیا نماینده</string>
@@ -569,4 +608,89 @@
     <string name="business_hours_hint">مثلاً: همه روزه از ۱۰ صبح الی ۸ شب (با تعیین وقت قبلی)</string>
     <string name="business_social_label">آیدی اینستاگرام / وب‌سایت / کانال</string>
     <string name="business_social_hint">مثلاً: @maison_ara | www.ara-mezon.com</string>
+
+    <!-- Visual Step-by-Step Practical Guide Strings -->
+    <string name="visual_guide_dialog_title">راهنمای عملی و تصویری گام‌به‌گام</string>
+    <string name="visual_guide_dialog_subtitle">همراهی گام‌به‌گام شما از انتخاب عکس تا خروجی نهایی استودیو</string>
+    <string name="visual_guide_launch_studio_btn">همراهی تا نتیجه: ورود به %1$s و شروع</string>
+    <string name="visual_guide_step_prefix">گام %1$d</string>
+    <string name="visual_guide_pro_tip">نکته طلایی و حرفه‌ای:</string>
+    <string name="home_visual_guide_card_title">راهنمای تصویری و همراه گام‌به‌گام</string>
+    <string name="home_visual_guide_card_desc">آموزش سریع و عملی استودیوها با امکان ورود مستقیم به هر بخش جهت تست سریع</string>
+    <string name="home_visual_guide_card_action">مشاهده و شروع</string>
+
+    <!-- Boutique Workflow Steps -->
+    <string name="guide_wf_boutique_title">مزون و بوتیک (استوری ۹:۱۶)</string>
+    <string name="guide_wf_boutique_s1_title">انتخاب عکس لباس یا مانکن</string>
+    <string name="guide_wf_boutique_s1_body">عکس لباس مورد نظر خود را از گالری انتخاب کنید. نیازی نیست عکس حتماً عمودی باشد؛ برنامه از کادربندی هوشمند استفاده می‌کند.</string>
+    <string name="guide_wf_boutique_s1_tip">اگر عکس افقی است، تیک «کامل + پس‌زمینه مات» را روشن بگذارید تا بدون برش در نسبت ۹:۱۶ جا بگیرد.</string>
+    <string name="guide_wf_boutique_s2_title">انتخاب قالب مزون یا فروش ویژه</string>
+    <string name="guide_wf_boutique_s2_body">از میان قالب‌های آماده، قالب «مزون شیک (Chic)» یا «فروش ویژه» را انتخاب کنید تا کادر لوکس طلایی و تایپوگرافی شکیل روی عکس قرار گیرد.</string>
+    <string name="guide_wf_boutique_s2_tip">برای حراج‌های فصلی، قالب «فروش ویژه» با برچسب درصد تخفیف بالاترین بازدهی را دارد.</string>
+    <string name="guide_wf_boutique_s3_title">درج قیمت، تخفیف و آیدی پیج</string>
+    <string name="guide_wf_boutique_s3_body">قیمت تومان، متن پیشنهاد (مثلاً «ارسال رایگان») و آیدی اینستاگرام خود را وارد کنید تا برچسب‌های زیبا روی تصویر بشینند.</string>
+    <string name="guide_wf_boutique_s3_tip">واترمارک برند شما در صورت فعال بودن خودکار در پایین کادر حک می‌شود.</string>
+    <string name="guide_wf_boutique_s4_title">خروجی باکیفیت و اشتراک مستقیم در اینستاگرام</string>
+    <string name="guide_wf_boutique_s4_body">دکمه «ذخیره استوری» را بزنید تا فایل با رزولوشن ۱۰۸۰×۱۹۲۰ در گالری ذخیره شود، یا با دکمه «اشتراک» مستقیماً در استوری اینستاگرام باز شود.</string>
+    <string name="guide_wf_boutique_s4_tip">تمام مراحل بدون اینترنت و با سرعت فوق‌العاده در گوشی شما رندر می‌شود.</string>
+
+    <!-- Beauty Salon Workflow Steps -->
+    <string name="guide_wf_salon_title">سالن زیبایی (حفظ حریم خصوصی)</string>
+    <string name="guide_wf_salon_s1_title">بارگذاری عکس مشتری یا نمونه‌کار</string>
+    <string name="guide_wf_salon_s1_body">عکس قبل و بعد میکاپ، شینیون، رنگ مو یا مژه را وارد استودیو کنید.</string>
+    <string name="guide_wf_salon_s1_tip">کیفیت اصلی تصویر کاملاً دست‌نخورده باقی می‌ماند.</string>
+    <string name="guide_wf_salon_s2_title">یک لمس برای بلر یا شطرنجی چهره</string>
+    <string name="guide_wf_salon_s2_body">دکمه «پوشش چهره» را بزنید یا قلم‌مو را روی صورت بکشید تا چهره فوراً مات، شطرنجی یا با استیکر گل رز پوشانده شود.</string>
+    <string name="guide_wf_salon_s2_tip">استیکر گل رز ظاهری بسیار شیک و هنرمندانه به پیج زیبایی شما می‌بخشد.</string>
+    <string name="guide_wf_salon_s3_title">تنظیم رنگ و نرمی پوست</string>
+    <string name="guide_wf_salon_s3_body">با ابزار «رنگ پوست»، تناژ گندمی، برنزه یا روشن را انتخاب کرده و یکدستی بافت پوست را افزایش دهید.</string>
+    <string name="guide_wf_salon_s3_tip">این پردازش کاملاً آفلاین انجام می‌شود و هیچ عکسی به سرور ارسال نخواهد شد.</string>
+    <string name="guide_wf_salon_s4_title">استخراج تصویر و ویدیوی قبل و بعد</string>
+    <string name="guide_wf_salon_s4_body">عکس خروجی را با واترمارک سالن ذخیره کنید یا با دکمه مقایسه، کلیپ مقایسه‌ای متحرک قبل/بعد بسازید.</string>
+    <string name="guide_wf_salon_s4_tip">امنیت حریم خصوصی مشتری تضمین ۱۰۰٪ آفلاین دارد.</string>
+
+    <!-- Wedding Atelier Workflow Steps -->
+    <string name="guide_wf_wedding_title">آتلیه عروس (مونتاژ رویایی)</string>
+    <string name="guide_wf_wedding_s1_title">انتخاب عکس عروس و داماد</string>
+    <string name="guide_wf_wedding_s1_body">یک عکس باکیفیت و روبرو از چهره عروس و یک عکس از چهره داماد انتخاب کنید.</string>
+    <string name="guide_wf_wedding_s1_tip">عکس‌هایی با نور یکنواخت طبیعی بهترین تطابق چهره را می‌دهند.</string>
+    <string name="guide_wf_wedding_s2_title">انتخاب صحنه رویایی</string>
+    <string name="guide_wf_wedding_s2_body">از بین ۳ صحنه مجلل: «ورود به تالار با تشویق حضار»، «سوار شدن به ماشین عروس لوکس» یا «رقص عاشقانه اول» انتخاب کنید.</string>
+    <string name="guide_wf_wedding_s2_tip">صحنه ورود به تالار بیشترین درخشش و جلب توجه را در تیزرهای تبلیغاتی دارد.</string>
+    <string name="guide_wf_wedding_s3_title">تولید هوشمند با نورپردازی متناسب</string>
+    <string name="guide_wf_wedding_s3_body">دکمه «ساخت مونتاژ عروس و داماد» را بزنید تا هوش مصنوعی چهره‌ها را با لباس و نورپردازی سالن پیوند دهد.</string>
+    <string name="guide_wf_wedding_s3_tip">این پردازش به اینترنت نیاز دارد و نتیجه‌ای سینمایی خلق می‌کند.</string>
+    <string name="guide_wf_wedding_s4_title">ارسال به استوری یا ویرایشگر</string>
+    <string name="guide_wf_wedding_s4_body">خروجی را مستقیماً با کیفیت بالا ذخیره کرده یا به استوری‌ساز بفرستید تا تاریخ مراسم و نام زوج اضافه شود.</string>
+    <string name="guide_wf_wedding_s4_tip">یک نمونه شگفت‌انگیز برای متقاعدسازی مشتریان در همان جلسه اول مشاوره آتلیه!</string>
+
+    <!-- Fashion & Avatar Steps -->
+    <string name="guide_wf_avatar_title">سلف‌مدلینگ و پرو مجازی</string>
+    <string name="guide_wf_avatar_s1_title">تعیین مشخصات مانکن و اکسسوری</string>
+    <string name="guide_wf_avatar_s1_body">جنسیت، فرم اندام (متناسب، لاغر یا پلاس سایز)، رنگ پوست و اکسسوری مد (نقاب خلیجی، عینک، جواهرات) را مشخص کنید.</string>
+    <string name="guide_wf_avatar_s1_tip">نقاب خلیجی برای مزون‌های باحجاب انتخابی بی‌نظیر و ترند است.</string>
+    <string name="guide_wf_avatar_s2_title">بارگذاری عکس لباس</string>
+    <string name="guide_wf_avatar_s2_body">عکس لباس مجلسی، مانتو یا پوشاک را به تن مانکن ساده یا روی آویز بارگذاری کنید.</string>
+    <string name="guide_wf_avatar_s2_tip">نور سفید ملایم بهترین خروجی تفکیک پارچه را می‌دهد.</string>
+    <string name="guide_wf_avatar_s3_title">تولید آواتار با ژست فشن</string>
+    <string name="guide_wf_avatar_s3_body">دکمه «ساخت آواتار مد» را بزنید تا لباس به تن مدل واقعی در استودیوی مد درآید.</string>
+    <string name="guide_wf_avatar_s3_tip">امکان حفظ حریم خصوصی چهره آواتار نیز با شطرنجی یا رز وجود دارد.</string>
+    <string name="guide_wf_avatar_s4_title">تبدیل به پوستر فروشگاهی و انتشار</string>
+    <string name="guide_wf_avatar_s4_body">قالب پوستر «سیاه‌وطلایی» یا «مینیمال» را فعال کنید، قیمت را بنویسید و خروجی را ذخیره کنید.</string>
+    <string name="guide_wf_avatar_s4_tip">صرفه‌جویی میلیونی در هزینه‌های عکاسی و استخدام مدل واقعی!</string>
+
+    <!-- Video & Reel Steps -->
+    <string name="guide_wf_reel_title">تیزر ویدیویی ریلز و صداگذاری</string>
+    <string name="guide_wf_reel_s1_title">افزودن اسلایدهای محصول</string>
+    <string name="guide_wf_reel_s1_body">چند عکس از زوایای مختلف لباس یا سالن به تایم‌لاین اضافه کنید.</string>
+    <string name="guide_wf_reel_s1_tip">۳ تا ۵ عکس انتخابی ایده‌آل برای یک ریلز ۱۵ تا ۳۰ ثانیه‌ای است.</string>
+    <string name="guide_wf_reel_s2_title">تایپ تیتر و زیرنویس هر اسلاید</string>
+    <string name="guide_wf_reel_s2_body">برای هر عکس تیتر و توضیحات مشخص بنویسید تا روی تصویر تایپ شود.</string>
+    <string name="guide_wf_reel_s2_tip">بینندگان ریلز ۸۰٪ مواقع ویدیوها را بدون صدا تماشا می‌کنند؛ زیرنویس حیاتی است.</string>
+    <string name="guide_wf_reel_s3_title">افزودن موزیک و صدای گوینده</string>
+    <string name="guide_wf_reel_s3_body">موزیک دلخواه را اضافه کنید؛ اگر با دکمه میکروفون صحبت کنید، صدای موزیک خودکار حین صحبت کم می‌شود (Ducking).</string>
+    <string name="guide_wf_reel_s3_tip">در بخش ویدیو می‌توانید از افکت‌های تغییر صدا (ربات، چیپمانک) نیز برای ناشناس ماندن استفاده کنید.</string>
+    <string name="guide_wf_reel_s4_title">رندر سریع ویدیوی MP4</string>
+    <string name="guide_wf_reel_s4_body">دکمه ساخت تیزر را بزنید تا ویدیوی بهینه‌شده برای اکسپلور اینستاگرام تولید و تحویل شود.</string>
+    <string name="guide_wf_reel_s4_tip">رندرینگ ویدیو کاملاً بومی و بدون وابستگی به اینترنت کار می‌کند.</string>
 </resources>

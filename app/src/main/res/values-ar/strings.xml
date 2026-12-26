@@ -551,6 +551,45 @@
     <string name="persona_model_hero">استوديو سريع للنمذجة الذاتية وكتالوجات الأزياء</string>
     <string name="persona_model_hero_sub">اصنع صوراً احترافية وفيديوهات للمتاجر بأفاتار الموضة وأدوات الجسم</string>
     <string name="persona_save_button">تطبيق على الشاشة الرئيسية</string>
+    <string name="persona_save_and_enter">حفظ والدخول إلى الاستوديو</string>
+
+    <!-- Persona Live Preview Strings -->
+    <string name="persona_preview_section_title">معاينة حية للاستوديو المخصص</string>
+    <string name="persona_preview_primary_studio">الاستوديو الأساسي: %1$s</string>
+    <string name="persona_preview_purpose_label">الهدف التخصصي والاستخدام:</string>
+    <string name="persona_preview_tools_label">الأدوات والميزات النشطة:</string>
+    <string name="persona_preview_templates_label">القوالب الجاهزة المخصصة:</string>
+    <string name="persona_preview_no_dedicated_templates">التركيز على أدوات التعديل السريع وحماية الخصوصية (بدون الحاجة إلى قالب)</string>
+    <string name="persona_preview_next_action_label">الخطوة المقترحة للتجربة والعرض:</string>
+
+    <string name="persona_action_boutique">ادخل مباشرة إلى استوديو الستوري واصنع ستوريات 9:16 بقالب الميزون مع السعر</string>
+    <string name="persona_action_salon">ادخل مباشرة إلى استوديو الصور لتجربة التغبيش الفوري للوجه وتعديل البشرة على نموذج</string>
+    <string name="persona_action_atelier">ادخل مباشرة إلى استوديو الأعراس لصنع مونتاج الوجه في مشهد القاعة وسيارة الزفاف</string>
+    <string name="persona_action_model">ادخل مباشرة إلى استوديو الأفاتار لتجربة القياس الافتراضي مع النقاب الخليجي وتنسيق القوام</string>
+    <string name="persona_action_general">ادخل مباشرة إلى استوديو الستوري والبدء بصناعة المحتوى اليومي</string>
+
+    <string name="persona_tool_boutique_1">قوالب ستوري 9:16</string>
+    <string name="persona_tool_boutique_2">ملصق السعر والخصم</string>
+    <string name="persona_tool_boutique_3">القياس الافتراضي للملابس</string>
+    <string name="persona_tool_boutique_4">فيديوهات ريلز ترويجية</string>
+
+    <string name="persona_tool_salon_1">تغبيش وبكسلة فورية للوجه</string>
+    <string name="persona_tool_salon_2">ملصق الورد للخصوصية</string>
+    <string name="persona_tool_salon_3">تعديل لون البشرة والروتوش</string>
+    <string name="persona_tool_salon_4">تغيير صوت الفيديو</string>
+
+    <string name="persona_tool_atelier_1">مونتاج وجه العروس والعريس</string>
+    <string name="persona_tool_atelier_2">مشهد الدخول الفخم للقاعة</string>
+    <string name="persona_tool_atelier_3">مشهد سيارة الزفاف الفخمة</string>
+    <string name="persona_tool_atelier_4">مشهد الرقصة الأولى الرومانسية</string>
+
+    <string name="persona_tool_model_1">أفاتار الموضة بالذكاء الاصطناعي</string>
+    <string name="persona_tool_model_2">القياس الافتراضي على المانيكان</string>
+    <string name="persona_tool_model_3">النقاب الخليجي والقناع الفاخر</string>
+    <string name="persona_tool_model_4">تعديل قوام الجسم ولون البشرة</string>
+
+    <string name="persona_tool_general_1">محرر صور وفيديو شامل</string>
+    <string name="persona_tool_general_2">صانع ستوري متعدد الأغراض</string>
 
     <!-- Media Agent / Representative Activation Code -->
     <string name="agent_section_title">كود تفعيل ممثل الوسائط</string>
@@ -569,4 +608,89 @@
     <string name="business_hours_hint">مثال: طوال أيام الأسبوع من 10 صباحاً إلى 8 مساءً</string>
     <string name="business_social_label">معرف انستغرام / الموقع الإلكتروني</string>
     <string name="business_social_hint">مثال: @maison_ara | www.ara-mezon.com</string>
+
+    <!-- Visual Step-by-Step Practical Guide Strings -->
+    <string name="visual_guide_dialog_title">دليل عملي ومصور خطوة بخطوة</string>
+    <string name="visual_guide_dialog_subtitle">مرافقتك خطوة بخطوة من اختيار الصورة حتى التصدير النهائي</string>
+    <string name="visual_guide_launch_studio_btn">مرافقة حتى النتيجة: فتح %1$s والبدء</string>
+    <string name="visual_guide_step_prefix">الخطوة %1$d</string>
+    <string name="visual_guide_pro_tip">نصيحة ذهبية واحترافية:</string>
+    <string name="home_visual_guide_card_title">دليل مصور ومرافق خطوة بخطوة</string>
+    <string name="home_visual_guide_card_desc">شرح عملي وسريع للاستوديوهات مع إمكانية الدخول المباشر للتجربة الفورية</string>
+    <string name="home_visual_guide_card_action">عرض والبدء</string>
+
+    <!-- Boutique Workflow Steps -->
+    <string name="guide_wf_boutique_title">الميزون والبوتيك (ستوري 9:16)</string>
+    <string name="guide_wf_boutique_s1_title">اختيار صورة الملابس أو المانيكان</string>
+    <string name="guide_wf_boutique_s1_body">اختر صورة الملابس من المعرض. يتم ضبط الصور الأفقية تلقائياً دون قص.</string>
+    <string name="guide_wf_boutique_s1_tip">احتفظ بخيار «كامل + خلفية ضبابية» مفعلاً لعرض الصورة الأفقية كاملة بنسبة 9:16.</string>
+    <string name="guide_wf_boutique_s2_title">اختيار قالب الميزون أو التخفيضات</string>
+    <string name="guide_wf_boutique_s2_body">اختر قالب «ميزون شيك» أو «تخفيضات خاصة» لتطبيق إطار ذهبي فخم وخطوط متجر أنيقة.</string>
+    <string name="guide_wf_boutique_s2_tip">للتخفيضات الموسمية، قالب «تخفيضات خاصة» مع ملصق الخصم يحقق أعلى تفاعل.</string>
+    <string name="guide_wf_boutique_s3_title">إدخال السعر والخصم ومعرف الصفحة</string>
+    <string name="guide_wf_boutique_s3_body">اكتب السعر، العرض الخاص (مثل «شحن مجاني»)، ومعرف انستغرام ليظهر بشكل أنيق.</string>
+    <string name="guide_wf_boutique_s3_tip">تظهر علامتك المائية تلقائياً في الأسفل عند تفعيلها.</string>
+    <string name="guide_wf_boutique_s4_title">تصدير بدقة 1080x1920 أو نشر مباشر</string>
+    <string name="guide_wf_boutique_s4_body">اضغط «حفظ الستوري» للتصدير بدقة 1080x1920 للمعرض أو شارك مباشرة على ستوري انستغرام.</string>
+    <string name="guide_wf_boutique_s4_tip">جميع العمليات تتم بدون إنترنت وبسرعة هاتفية فائقة.</string>
+
+    <!-- Beauty Salon Workflow Steps -->
+    <string name="guide_wf_salon_title">صالون التجميل (حماية الخصوصية)</string>
+    <string name="guide_wf_salon_s1_title">تحميل صورة العميل أو نموذج العمل</string>
+    <string name="guide_wf_salon_s1_body">استورد صور قبل/بعد المكياج وتصفيف الشعر في استوديو الصور.</string>
+    <string name="guide_wf_salon_s1_tip">يتم الحفاظ على دقة وجودة الصورة الأصلية بالكامل.</string>
+    <string name="guide_wf_salon_s2_title">لمسة واحدة لتغبيش الوجه أو ملصق الورد</string>
+    <string name="guide_wf_salon_s2_body">اضغط «تغطية الوجه» أو اسحب الفرشاة لتغبيش الوجه أو وضع ملصق وردة أنيقة.</string>
+    <string name="guide_wf_salon_s2_tip">ملصق الوردة الحمراء يمنح صفحة التجميل لمسة فنية وراقية.</string>
+    <string name="guide_wf_salon_s3_title">تعديل لون ونعومة البشرة</string>
+    <string name="guide_wf_salon_s3_body">استخدم أداة «لون البشرة» لاختيار درجة حنطية، برونزية أو فاتحة وتوحيد نضارة البشرة.</string>
+    <string name="guide_wf_salon_s3_tip">تتم المعالجة محلياً 100% على جهازك ولا تُرسل أي صورة لخوادم خارجية.</string>
+    <string name="guide_wf_salon_s4_title">تصدير الصورة وفيديو المقارنة</string>
+    <string name="guide_wf_salon_s4_body">احفظ الصورة مع علامة الصالون المائية، أو اصنع مقطع فيديو متحركاً للمقارنة بين قبل وبعد.</string>
+    <string name="guide_wf_salon_s4_tip">حماية خصوصية العميل تضمن ثقة مطلقة في علامتك.</string>
+
+    <!-- Wedding Atelier Workflow Steps -->
+    <string name="guide_wf_wedding_title">أتيليه العرائس (مونتاج رومانسي)</string>
+    <string name="guide_wf_wedding_s1_title">اختيار صور العروس والعريس</string>
+    <string name="guide_wf_wedding_s1_body">اختر صورة واضحة ومباشرة لوجه العروس وأخرى لوجه العريس.</string>
+    <string name="guide_wf_wedding_s1_tip">الصور ذات الإضاءة الطبيعية المنتظمة تمنح أفضل دمج للوجهين.</string>
+    <string name="guide_wf_wedding_s2_title">اختيار مشهد فخم</string>
+    <string name="guide_wf_wedding_s2_body">اختر بين «الزفة ودخول القاعة»، «ركوب سيارة الزفاف»، أو «رقصة رومانسية في القاعة».</string>
+    <string name="guide_wf_wedding_s2_tip">مشهد الزفة ودخول القاعة هو الأكثر جذباً وتأثيراً في المقاطع الدعائية.</string>
+    <string name="guide_wf_wedding_s3_title">إنشاء المونتاج بالذكاء الاصطناعي</string>
+    <string name="guide_wf_wedding_s3_body">اضغط «صنع مونتاج الزفاف» لدمج الوجوه بسلاسة مع الأزياء وإضاءة القاعة الملكية.</string>
+    <string name="guide_wf_wedding_s3_tip">يتطلب اتصالاً بالإنترنت ويمنح نتائج سينمائية ساحرة.</string>
+    <string name="guide_wf_wedding_s4_title">إرسال إلى الستوري أو المحرر</string>
+    <string name="guide_wf_wedding_s4_body">احفظ المونتاج عالي الدقة أو أرسله مباشرة لصانع الستوري لإضافة تاريخ الحفل وأسماء العروسين.</string>
+    <string name="guide_wf_wedding_s4_tip">أداة مذهلة لعرض نماذج مبهرة للعملاء في الجلسة الاستشارية الأولى!</string>
+
+    <!-- Fashion & Avatar Steps -->
+    <string name="guide_wf_avatar_title">النمذجة الذاتية والقياس الافتراضي</string>
+    <string name="guide_wf_avatar_s1_title">تحديد مواصفات المانيكان والإكسسوارات</string>
+    <string name="guide_wf_avatar_s1_body">حدد شكل الجسم (رشيق، نحيف، ممتلئ)، لون البشرة، وإكسسوارات الموضة كالنقاب الخليجي.</string>
+    <string name="guide_wf_avatar_s1_tip">النقاب الخليجي المطرز خيار رائج للمتاجر الراقية ذات الطابع المحتشم.</string>
+    <string name="guide_wf_avatar_s2_title">تحميل صورة الملابس</string>
+    <string name="guide_wf_avatar_s2_body">حمّل صورة الفستان أو الزي على علاقة ملابس بسيطة أو مانيكان عادي.</string>
+    <string name="guide_wf_avatar_s2_tip">الإضاءة البيضاء الناعمة تضمن دقة نقل تفاصيل ونقوش القماش.</string>
+    <string name="guide_wf_avatar_s3_title">توليد أفاتار الموضة بوضعية احترافية</string>
+    <string name="guide_wf_avatar_s3_body">اضغط «صنع أفاتار الموضة» لارتداء الزي على موديل حقيقي في استوديو تصوير فخم.</string>
+    <string name="guide_wf_avatar_s3_tip">يمكنك أيضاً حماية خصوصية وجه الأفاتار بالتغبيش أو ملصق الورد.</string>
+    <string name="guide_wf_avatar_s4_title">تحويل إلى بوستر متجر ونشر</string>
+    <string name="guide_wf_avatar_s4_body">فعّل قالب البوستر «أسود وذهبي» واكتب السعر وملصق الخصم ثم احفظ النتيجة.</string>
+    <string name="guide_wf_avatar_s4_tip">يوفر ملايين النفقات على استئجار العارضات وجلسات التصوير!</string>
+
+    <!-- Video & Reel Steps -->
+    <string name="guide_wf_reel_title">فيديوهات ريلز ترويجية وتغيير الصوت</string>
+    <string name="guide_wf_reel_s1_title">إضافة صور شرائح المنتج</string>
+    <string name="guide_wf_reel_s1_body">أضف صوراً من زوايا متعددة للملابس أو الصالون إلى الشريط الزمني.</string>
+    <string name="guide_wf_reel_s1_tip">من 3 إلى 5 صور هي المدة المثالية لفيديو ريلز مدته 15-30 ثانية.</string>
+    <string name="guide_wf_reel_s2_title">كتابة العنوان والترجمة لكل شريحة</string>
+    <string name="guide_wf_reel_s2_body">اكتب عنواناً وشروحات لكل صورة لتظهر مكتوبة على الفيديو.</string>
+    <string name="guide_wf_reel_s2_tip">80% من مشاهدي الريلز يشاهدون بدون صوت؛ العناوين المكتوبة جوهرية.</string>
+    <string name="guide_wf_reel_s3_title">إضافة الموسيقى والتعليق الصوتي</string>
+    <string name="guide_wf_reel_s3_body">سجل صوتك؛ تنخفض الموسيقى الخلفية تلقائياً أثناء حديثك (Ducking).</string>
+    <string name="guide_wf_reel_s3_tip">تأثيرات الصوت (الروبوت، السنجاب) تمنح خصوصية تامة لصوتك.</string>
+    <string name="guide_wf_reel_s4_title">تصدير سريع لفيديو MP4</string>
+    <string name="guide_wf_reel_s4_body">اضغط بناء لإنتاج فيديو عالي الجودة جاهز لإكسبلور انستغرام.</string>
+    <string name="guide_wf_reel_s4_tip">يعمل تصدير الفيديو محلياً 100% دون الحاجة إلى إنترنت.</string>
 </resources>

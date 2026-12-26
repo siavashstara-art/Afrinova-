@@ -1,7 +1,9 @@
 package com.example.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,15 +17,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.FaceRetouchingNatural
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.MovieFilter
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -56,6 +62,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.engine.BrandPrefs
 import com.example.model.BusinessPersona
+import com.example.model.StudioTab
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
 import com.example.ui.theme.ChampagneGoldDim
@@ -74,6 +81,305 @@ private fun BusinessPersona.icon(): ImageVector = when (this) {
     BusinessPersona.SELF_MODELING -> Icons.Rounded.Checkroom
 }
 
+private fun StudioTab.icon(): ImageVector = when (this) {
+    StudioTab.HOME -> Icons.Rounded.Storefront
+    StudioTab.PHOTO -> Icons.Rounded.CameraAlt
+    StudioTab.WEDDING -> Icons.Rounded.Favorite
+    StudioTab.AVATAR -> Icons.Rounded.Checkroom
+    StudioTab.VIDEO -> Icons.Rounded.Videocam
+    StudioTab.REEL -> Icons.Rounded.MovieFilter
+    StudioTab.STORY -> Icons.Rounded.AutoStories
+    StudioTab.DIRECTOR -> Icons.Rounded.AutoAwesome
+}
+
+private data class PersonaPreviewData(
+    val primaryTab: StudioTab,
+    @StringRes val nextActionRes: Int,
+    val realToolsRes: List<Int>,
+    val dedicatedTemplatesRes: List<Int>?,
+)
+
+private fun getPersonaPreviewData(persona: BusinessPersona): PersonaPreviewData = when (persona) {
+    BusinessPersona.BOUTIQUE -> PersonaPreviewData(
+        primaryTab = StudioTab.STORY,
+        nextActionRes = R.string.persona_action_boutique,
+        realToolsRes = listOf(
+            R.string.persona_tool_boutique_1,
+            R.string.persona_tool_boutique_2,
+            R.string.persona_tool_boutique_3,
+            R.string.persona_tool_boutique_4,
+        ),
+        dedicatedTemplatesRes = listOf(
+            R.string.story_tpl_maison,
+            R.string.story_tpl_sale,
+            R.string.story_tpl_luxury,
+            R.string.story_tpl_app_promo,
+        ),
+    )
+    BusinessPersona.BEAUTY_SALON -> PersonaPreviewData(
+        primaryTab = StudioTab.PHOTO,
+        nextActionRes = R.string.persona_action_salon,
+        realToolsRes = listOf(
+            R.string.persona_tool_salon_1,
+            R.string.persona_tool_salon_2,
+            R.string.persona_tool_salon_3,
+            R.string.persona_tool_salon_4,
+        ),
+        dedicatedTemplatesRes = listOf(
+            R.string.story_tpl_salon,
+        ),
+    )
+    BusinessPersona.WEDDING_ATELIER -> PersonaPreviewData(
+        primaryTab = StudioTab.WEDDING,
+        nextActionRes = R.string.persona_action_atelier,
+        realToolsRes = listOf(
+            R.string.persona_tool_atelier_1,
+            R.string.persona_tool_atelier_2,
+            R.string.persona_tool_atelier_3,
+            R.string.persona_tool_atelier_4,
+        ),
+        dedicatedTemplatesRes = listOf(
+            R.string.scene_entrance_title,
+            R.string.scene_car_title,
+            R.string.scene_dance_title,
+        ),
+    )
+    BusinessPersona.SELF_MODELING -> PersonaPreviewData(
+        primaryTab = StudioTab.AVATAR,
+        nextActionRes = R.string.persona_action_model,
+        realToolsRes = listOf(
+            R.string.persona_tool_model_1,
+            R.string.persona_tool_model_2,
+            R.string.persona_tool_model_3,
+            R.string.persona_tool_model_4,
+        ),
+        dedicatedTemplatesRes = listOf(
+            R.string.poster_tpl_royal_gold,
+            R.string.poster_tpl_minimal_cream,
+            R.string.poster_tpl_boutique_noir,
+        ),
+    )
+    BusinessPersona.GENERAL -> PersonaPreviewData(
+        primaryTab = StudioTab.STORY,
+        nextActionRes = R.string.persona_action_general,
+        realToolsRes = listOf(
+            R.string.persona_tool_general_1,
+            R.string.persona_tool_general_2,
+        ),
+        dedicatedTemplatesRes = null,
+    )
+}
+
+@Composable
+private fun PersonaLivePreviewCard(
+    persona: BusinessPersona,
+    modifier: Modifier = Modifier,
+) {
+    val previewData = remember(persona) { getPersonaPreviewData(persona) }
+
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = Color(0xFF16151B),
+        border = BorderStroke(1.dp, ChampagneGoldBright.copy(alpha = 0.5f)),
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("persona_live_preview_card"),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            // Header with title and Primary Studio Tab Badge
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.AutoAwesome,
+                        contentDescription = null,
+                        tint = ChampagneGoldBright,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.persona_preview_section_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = ChampagneGoldBright,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = ChampagneGoldDim.copy(alpha = 0.85f),
+                    border = BorderStroke(0.8.dp, ChampagneGold),
+                    modifier = Modifier.testTag("persona_preview_primary_studio_badge"),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Icon(
+                            imageVector = previewData.primaryTab.icon(),
+                            contentDescription = null,
+                            tint = ChampagneGoldBright,
+                            modifier = Modifier.size(14.dp),
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.persona_preview_primary_studio,
+                                stringResource(previewData.primaryTab.labelRes),
+                            ),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ChampagneGoldBright,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
+
+            // Purpose & Focus
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.persona_preview_purpose_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = StoneMuted,
+                    fontWeight = FontWeight.Medium,
+                )
+                Text(
+                    text = stringResource(persona.heroTitleRes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = IvoryText,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.testTag("persona_preview_purpose_title"),
+                )
+                Text(
+                    text = stringResource(persona.heroSubtitleRes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = StoneMuted,
+                    modifier = Modifier.testTag("persona_preview_purpose_subtitle"),
+                )
+            }
+
+            // Active Real Tools & Capabilities
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.persona_preview_tools_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ChampagneGoldBright,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .testTag("persona_preview_tools_row"),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    previewData.realToolsRes.forEach { toolRes ->
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = Color(0xFF222028),
+                            border = BorderStroke(0.6.dp, HairlineBorder),
+                        ) {
+                            Text(
+                                text = stringResource(toolRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = IvoryText,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Dedicated Templates vs Fast Tools
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.persona_preview_templates_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ChampagneGoldBright,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                if (!previewData.dedicatedTemplatesRes.isNullOrEmpty()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .testTag("persona_preview_templates_row"),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        previewData.dedicatedTemplatesRes.forEach { tplRes ->
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = Color(0xFF2C2417),
+                                border = BorderStroke(0.6.dp, ChampagneGold.copy(alpha = 0.5f)),
+                            ) {
+                                Text(
+                                    text = stringResource(tplRes),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = ChampagneGoldBright,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    Text(
+                        text = stringResource(R.string.persona_preview_no_dedicated_templates),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = StoneMuted,
+                        modifier = Modifier.testTag("persona_preview_no_templates_text"),
+                    )
+                }
+            }
+
+            // Recommended Next Action for Demonstrator / Shop Owner
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = Color(0xFF0F1A15),
+                border = BorderStroke(0.8.dp, PrivacyMint.copy(alpha = 0.6f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("persona_preview_next_action"),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Verified,
+                        contentDescription = null,
+                        tint = PrivacyMint,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = stringResource(R.string.persona_preview_next_action_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = PrivacyMint,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = stringResource(previewData.nextActionRes),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = IvoryText,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun PersonaSettingsDialog(
     initialPersona: BusinessPersona,
@@ -83,9 +389,9 @@ fun PersonaSettingsDialog(
     onSave: (persona: BusinessPersona, brandName: String, watermarkEnabled: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var selectedPersona by remember { mutableStateOf(initialPersona) }
-    var brandName by remember { mutableStateOf(initialBrandName) }
-    var watermarkEnabled by remember { mutableStateOf(initialWatermarkEnabled) }
+    var selectedPersona by remember(initialPersona) { mutableStateOf(initialPersona) }
+    var brandName by remember(initialBrandName) { mutableStateOf(initialBrandName) }
+    var watermarkEnabled by remember(initialWatermarkEnabled) { mutableStateOf(initialWatermarkEnabled) }
     var agentCodeInput by remember { mutableStateOf(BrandPrefs.getAgentCodeUsed(context)) }
     var isAgentActive by remember { mutableStateOf(BrandPrefs.isAgentActivated(context)) }
     var agentMessage by remember { mutableStateOf<String?>(null) }
@@ -217,6 +523,9 @@ fun PersonaSettingsDialog(
                         }
                     }
                 }
+
+                // Live Persona Studio Preview (Updates immediately on selection change)
+                PersonaLivePreviewCard(persona = selectedPersona)
 
                 // Shop / Salon / Atelier Brand Name synced directly to BrandPrefs watermark
                 OutlinedTextField(
@@ -446,7 +755,22 @@ fun PersonaSettingsDialog(
 
                 Button(
                     onClick = {
-                        BrandPrefs.setBusinessDetails(context, businessAddress, businessHours, businessSocial)
+                        // 1. Persist the selected BusinessPersona
+                        BrandPrefs.setBusinessPersona(context, selectedPersona)
+                        // 2. Persist brand name and watermark settings
+                        BrandPrefs.setWatermark(
+                            context,
+                            watermarkEnabled && brandName.isNotBlank(),
+                            brandName.trim(),
+                        )
+                        // 3. Persist business address, working hours and social media information
+                        BrandPrefs.setBusinessDetails(
+                            context,
+                            businessAddress,
+                            businessHours,
+                            businessSocial,
+                        )
+                        // 4. Update active persona in HomeScreen, apply experience mode rules and navigate
                         onSave(selectedPersona, brandName.trim(), watermarkEnabled && brandName.isNotBlank())
                     },
                     shape = RoundedCornerShape(14.dp),
@@ -459,11 +783,22 @@ fun PersonaSettingsDialog(
                         .height(48.dp)
                         .testTag("persona_save_button"),
                 ) {
-                    Text(
-                        text = stringResource(R.string.persona_save_button),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = selectedPersona.icon(),
+                            contentDescription = null,
+                            tint = Color(0xFF0A0A0D),
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.persona_save_and_enter),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }

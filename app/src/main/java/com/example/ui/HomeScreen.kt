@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
@@ -92,6 +93,7 @@ import com.example.ui.theme.CharcoalSurface
 import com.example.ui.theme.IvoryText
 import com.example.ui.theme.ObsidianCanvas
 import com.example.ui.theme.PrivacyMint
+import com.example.ui.theme.SlateCard
 import com.example.ui.theme.StoneMuted
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
@@ -801,6 +803,66 @@ fun StudioHomeScreen(
                 }
             }
 
+            // Practical Visual Step-by-Step Guide Card (Accompanies user to results)
+            Surface(
+                onClick = { showGuideDialog = true },
+                color = SlateCard,
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, ChampagneGoldDim),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("home_visual_guide_banner"),
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(Brush.linearGradient(listOf(ChampagneGoldBright, ChampagneGold))),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                            contentDescription = null,
+                            tint = Color(0xFF0A0A0D),
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(
+                            text = stringResource(R.string.home_visual_guide_card_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = ChampagneGoldBright,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = stringResource(R.string.home_visual_guide_card_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StoneMuted,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = ChampagneGoldDim,
+                        border = BorderStroke(0.8.dp, ChampagneGold),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.home_visual_guide_card_action),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ChampagneGoldBright,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                        )
+                    }
+                }
+            }
+
             // Live Visual Trust Showcase (Before & After processed by real engines)
             VisualTrustShowcase(onOpenTab = onOpenTab)
 
@@ -840,13 +902,14 @@ fun StudioHomeScreen(
                 initialWatermarkEnabled = watermarkEnabled,
                 context = context,
                 onSave = { persona, newBrand, wmOn ->
+                    // 1 & 2. Persist selected BusinessPersona and watermark settings
+                    BrandPrefs.setBusinessPersona(context, persona)
+                    BrandPrefs.setWatermark(context, wmOn, newBrand)
+                    // 4. Update the active persona in HomeScreen
                     activePersona = persona
                     brandName = newBrand
                     watermarkEnabled = wmOn
-                    BrandPrefs.setBusinessPersona(context, persona)
-                    BrandPrefs.setWatermark(context, wmOn, newBrand)
-                    // Save address, hours, social if entered
-                    // (They are persisted inside PersonaSettingsDialog via BrandPrefs.setBusinessDetails)
+                    // 5. Apply the existing experience-mode rules without breaking user settings
                     if (persona in setOf(
                             BusinessPersona.WEDDING_ATELIER,
                             BusinessPersona.SELF_MODELING,
@@ -855,13 +918,26 @@ fun StudioHomeScreen(
                     ) {
                         onModeChange(AppExperienceMode.PRO)
                     }
+                    // 6. Close the dialog
                     showPersonaDialog = false
+                    // 7. Navigate directly to the selected persona's primary StudioTab
+                    onOpenTab(persona.primaryTab)
                 },
                 onDismiss = { showPersonaDialog = false },
             )
         }
         if (showGuideDialog) {
-            PracticalGuideDialog(onDismiss = { showGuideDialog = false })
+            PracticalGuideDialog(
+                initialTab = activePersona.primaryTab,
+                onNavigateToStudio = { tab ->
+                    showGuideDialog = false
+                    if (tab in setOf(StudioTab.WEDDING, StudioTab.AVATAR, StudioTab.DIRECTOR) && experienceMode == AppExperienceMode.SIMPLE) {
+                        onModeChange(AppExperienceMode.PRO)
+                    }
+                    onOpenTab(tab)
+                },
+                onDismiss = { showGuideDialog = false },
+            )
         }
         if (showAuthDialog) {
             AccountAuthDialog(

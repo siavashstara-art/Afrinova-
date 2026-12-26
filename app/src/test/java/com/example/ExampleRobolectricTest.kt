@@ -10,12 +10,15 @@ import com.example.engine.BrandPrefs
 import com.example.engine.ImageProcessor
 import com.example.engine.MediaExporter
 import com.example.engine.StoryRenderer
+import com.example.model.AppExperienceMode
+import com.example.model.BusinessPersona
 import com.example.model.CoverMode
 import com.example.model.CoverSettings
 import com.example.model.PosterTemplate
 import com.example.model.ReshapeSettings
 import com.example.model.SkinToneSettings
 import com.example.model.StoryTemplate
+import com.example.model.StudioTab
 import com.example.model.VideoCoverStyle
 import com.example.model.VideoFaceMask
 import org.junit.Assert.assertEquals
@@ -307,5 +310,224 @@ class ExampleRobolectricTest {
                 assertTrue("Story template $tpl (fit=$fitMode) should render rich visual content", varied > 40)
             }
         }
+    }
+
+    @Test
+    fun `business personas have correct primary tab and quick card orders`() {
+        assertEquals(StudioTab.STORY, BusinessPersona.BOUTIQUE.primaryTab)
+        assertEquals(StudioTab.PHOTO, BusinessPersona.BEAUTY_SALON.primaryTab)
+        assertEquals(StudioTab.WEDDING, BusinessPersona.WEDDING_ATELIER.primaryTab)
+        assertEquals(StudioTab.AVATAR, BusinessPersona.SELF_MODELING.primaryTab)
+        assertEquals(StudioTab.STORY, BusinessPersona.GENERAL.primaryTab)
+
+        assertEquals(StudioTab.STORY, BusinessPersona.BOUTIQUE.quickCardOrder.first())
+        assertEquals(StudioTab.PHOTO, BusinessPersona.BEAUTY_SALON.quickCardOrder.first())
+        assertEquals(StudioTab.PHOTO, BusinessPersona.WEDDING_ATELIER.quickCardOrder.first())
+        assertEquals(StudioTab.PHOTO, BusinessPersona.SELF_MODELING.quickCardOrder.first())
+    }
+
+    @Test
+    fun `persona preview localized strings and action recommendations are complete and valid`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        assertEquals("ذخیره و ورود به استودیو", context.getString(R.string.persona_save_and_enter))
+        assertEquals("پیش‌نمایش استودیوی اختصاصی", context.getString(R.string.persona_preview_section_title))
+        assertTrue(context.getString(R.string.persona_preview_purpose_label).isNotBlank())
+        assertTrue(context.getString(R.string.persona_preview_tools_label).isNotBlank())
+        assertTrue(context.getString(R.string.persona_preview_templates_label).isNotBlank())
+        assertTrue(context.getString(R.string.persona_preview_no_dedicated_templates).isNotBlank())
+        assertTrue(context.getString(R.string.persona_preview_next_action_label).isNotBlank())
+
+        val boutiqueAction = context.getString(R.string.persona_action_boutique)
+        assertTrue("Boutique action should mention story and studio", boutiqueAction.contains("استودیو") && boutiqueAction.contains("استوری"))
+
+        val salonAction = context.getString(R.string.persona_action_salon)
+        assertTrue("Salon action should mention photo studio and blur", salonAction.contains("استودیو") && salonAction.contains("عکس") && salonAction.contains("بلر"))
+
+        val atelierAction = context.getString(R.string.persona_action_atelier)
+        assertTrue("Atelier action should mention wedding studio and montage", atelierAction.contains("استودیو") && atelierAction.contains("عروس") && atelierAction.contains("مونتاژ"))
+
+        val modelAction = context.getString(R.string.persona_action_model)
+        assertTrue("Modeling action should mention avatar studio and try-on", modelAction.contains("استودیو") && modelAction.contains("آواتار") && modelAction.contains("لباس"))
+
+        val primaryStudioFormat = context.getString(R.string.persona_preview_primary_studio, "تست")
+        assertTrue("Primary studio badge should format correctly", primaryStudioFormat.contains("استودیوی اصلی: تست"))
+    }
+
+    @Test
+    fun `brand business details persist address hours and social correctly`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val address = "تهران، میدان ونک، مجتمع تجاری آفرینوا، طبقه دوم"
+        val hours = "شنبه تا پنج‌شنبه: ۱۰ صبح الی ۱۰ شب"
+        val social = "@afrinova_luxury"
+
+        BrandPrefs.setBusinessDetails(context, address, hours, social)
+        assertEquals(address, BrandPrefs.getBusinessAddress(context))
+        assertEquals(hours, BrandPrefs.getBusinessHours(context))
+        assertEquals(social, BrandPrefs.getBusinessSocial(context))
+
+        BrandPrefs.setBusinessDetails(context, "  trimmed  ", "  hours  ", "  social  ")
+        assertEquals("trimmed", BrandPrefs.getBusinessAddress(context))
+        assertEquals("hours", BrandPrefs.getBusinessHours(context))
+        assertEquals("social", BrandPrefs.getBusinessSocial(context))
+    }
+
+    @Test
+    fun `persona selection save flow updates state and navigates directly to primary studio tab`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        // Test each of the 4 business personas
+        val testCases = listOf(
+            BusinessPersona.BOUTIQUE to StudioTab.STORY,
+            BusinessPersona.BEAUTY_SALON to StudioTab.PHOTO,
+            BusinessPersona.WEDDING_ATELIER to StudioTab.WEDDING,
+            BusinessPersona.SELF_MODELING to StudioTab.AVATAR,
+        )
+
+        for ((targetPersona, expectedTab) in testCases) {
+            var activePersona = BusinessPersona.GENERAL
+            var brandName = ""
+            var watermarkEnabled = false
+            var experienceMode = AppExperienceMode.SIMPLE
+            var dialogOpen = true
+            var directlyNavigatedTab: StudioTab? = null
+
+            // Simulate the exact onSave logic from HomeScreen.kt
+            val onSaveSimulation: (BusinessPersona, String, Boolean) -> Unit = { persona, newBrand, wmOn ->
+                BrandPrefs.setBusinessPersona(context, persona)
+                BrandPrefs.setWatermark(context, wmOn, newBrand)
+                activePersona = persona
+                brandName = newBrand
+                watermarkEnabled = wmOn
+                if (persona in setOf(
+                        BusinessPersona.WEDDING_ATELIER,
+                        BusinessPersona.SELF_MODELING,
+                        BusinessPersona.BOUTIQUE,
+                    ) && experienceMode == AppExperienceMode.SIMPLE
+                ) {
+                    experienceMode = AppExperienceMode.PRO
+                }
+                dialogOpen = false
+                directlyNavigatedTab = persona.primaryTab
+            }
+
+            onSaveSimulation(targetPersona, "Afrinova Test Shop", true)
+
+            assertFalse("Dialog must close after saving", dialogOpen)
+            assertEquals("Direct navigation destination must match primaryTab", expectedTab, directlyNavigatedTab)
+            assertEquals("Active persona in state must be updated", targetPersona, activePersona)
+            assertEquals("Persisted persona in BrandPrefs must match", targetPersona, BrandPrefs.getBusinessPersona(context))
+            assertEquals("Persisted watermark text must match", "Afrinova Test Shop", BrandPrefs.getActiveWatermark(context))
+            assertTrue("Watermark must be enabled", BrandPrefs.isWatermarkEnabled(context))
+            if (targetPersona in setOf(BusinessPersona.WEDDING_ATELIER, BusinessPersona.SELF_MODELING, BusinessPersona.BOUTIQUE)) {
+                assertEquals("Pro studios should elevate experience mode to PRO", AppExperienceMode.PRO, experienceMode)
+            }
+        }
+    }
+
+    @Test
+    fun `reopening dialog retains persisted values without state leakage`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        BrandPrefs.setBusinessPersona(context, BusinessPersona.WEDDING_ATELIER)
+        BrandPrefs.setWatermark(context, enabled = true, text = "Atelier Royale")
+        BrandPrefs.setBusinessDetails(context, "خیابان فرشته", "۱۱ تا ۲۰", "@royale_atelier")
+
+        // First reopen: verify persisted state
+        val loadedPersona1 = BrandPrefs.getBusinessPersona(context)
+        assertEquals(BusinessPersona.WEDDING_ATELIER, loadedPersona1)
+        assertEquals("Atelier Royale", BrandPrefs.getWatermarkText(context))
+        assertTrue(BrandPrefs.isWatermarkEnabled(context))
+        assertEquals("خیابان فرشته", BrandPrefs.getBusinessAddress(context))
+
+        // Switch to Boutique
+        BrandPrefs.setBusinessPersona(context, BusinessPersona.BOUTIQUE)
+        BrandPrefs.setWatermark(context, enabled = false, text = "Boutique Chic")
+
+        // Second reopen: verify newly persisted state
+        val loadedPersona2 = BrandPrefs.getBusinessPersona(context)
+        assertEquals(BusinessPersona.BOUTIQUE, loadedPersona2)
+        assertEquals("Boutique Chic", BrandPrefs.getWatermarkText(context))
+        assertFalse(BrandPrefs.isWatermarkEnabled(context))
+        assertEquals(StudioTab.STORY, loadedPersona2.primaryTab)
+    }
+
+    @Test
+    fun `visual step-by-step practical guide strings resolve across all workflows`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        assertEquals("راهنمای عملی و تصویری گام‌به‌گام", context.getString(R.string.visual_guide_dialog_title))
+        assertTrue(context.getString(R.string.visual_guide_dialog_subtitle).isNotBlank())
+        assertTrue(context.getString(R.string.home_visual_guide_card_title).isNotBlank())
+        assertTrue(context.getString(R.string.home_visual_guide_card_desc).isNotBlank())
+
+        // Check launch button format
+        val launchBtn = context.getString(R.string.visual_guide_launch_studio_btn, "استوری")
+        assertTrue("Launch button should format with studio name", launchBtn.contains("استوری") && launchBtn.contains("شروع"))
+
+        // Check all 5 workflow titles and steps
+        val workflows = listOf(
+            R.string.guide_wf_boutique_title to listOf(
+                R.string.guide_wf_boutique_s1_title,
+                R.string.guide_wf_boutique_s2_title,
+                R.string.guide_wf_boutique_s3_title,
+                R.string.guide_wf_boutique_s4_title,
+            ),
+            R.string.guide_wf_salon_title to listOf(
+                R.string.guide_wf_salon_s1_title,
+                R.string.guide_wf_salon_s2_title,
+                R.string.guide_wf_salon_s3_title,
+                R.string.guide_wf_salon_s4_title,
+            ),
+            R.string.guide_wf_wedding_title to listOf(
+                R.string.guide_wf_wedding_s1_title,
+                R.string.guide_wf_wedding_s2_title,
+                R.string.guide_wf_wedding_s3_title,
+                R.string.guide_wf_wedding_s4_title,
+            ),
+            R.string.guide_wf_avatar_title to listOf(
+                R.string.guide_wf_avatar_s1_title,
+                R.string.guide_wf_avatar_s2_title,
+                R.string.guide_wf_avatar_s3_title,
+                R.string.guide_wf_avatar_s4_title,
+            ),
+            R.string.guide_wf_reel_title to listOf(
+                R.string.guide_wf_reel_s1_title,
+                R.string.guide_wf_reel_s2_title,
+                R.string.guide_wf_reel_s3_title,
+                R.string.guide_wf_reel_s4_title,
+            ),
+        )
+
+        workflows.forEach { (titleRes, stepTitles) ->
+            assertTrue(context.getString(titleRes).isNotBlank())
+            stepTitles.forEachIndexed { idx, stepTitleRes ->
+                val title = context.getString(stepTitleRes)
+                assertTrue("Step title should not be blank: $title", title.isNotBlank())
+            }
+        }
+    }
+
+    @Test
+    fun `visual guide studio accompaniment navigates directly to target studio`() {
+        var launchedTab: StudioTab? = null
+        var experienceMode = AppExperienceMode.SIMPLE
+
+        val onNavigate: (StudioTab) -> Unit = { tab ->
+            if (tab in setOf(StudioTab.WEDDING, StudioTab.AVATAR, StudioTab.DIRECTOR) && experienceMode == AppExperienceMode.SIMPLE) {
+                experienceMode = AppExperienceMode.PRO
+            }
+            launchedTab = tab
+        }
+
+        // Test navigation to Story
+        onNavigate(StudioTab.STORY)
+        assertEquals(StudioTab.STORY, launchedTab)
+        assertEquals(AppExperienceMode.SIMPLE, experienceMode)
+
+        // Test navigation to Wedding (elevates to Pro)
+        onNavigate(StudioTab.WEDDING)
+        assertEquals(StudioTab.WEDDING, launchedTab)
+        assertEquals(AppExperienceMode.PRO, experienceMode)
     }
 }

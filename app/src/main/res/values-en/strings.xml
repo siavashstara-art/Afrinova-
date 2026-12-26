@@ -551,6 +551,45 @@
     <string name="persona_model_hero">Fast self-modeling &amp; garment catalog studio</string>
     <string name="persona_model_hero_sub">Build professional photos and shop reels with fashion avatar and body shape tools</string>
     <string name="persona_save_button">Apply to Home Screen</string>
+    <string name="persona_save_and_enter">Save &amp; Enter Studio</string>
+
+    <!-- Persona Live Preview Strings -->
+    <string name="persona_preview_section_title">Industry Studio Live Preview</string>
+    <string name="persona_preview_primary_studio">Primary Studio: %1$s</string>
+    <string name="persona_preview_purpose_label">Business Purpose &amp; Focus:</string>
+    <string name="persona_preview_tools_label">Active Tools &amp; Features:</string>
+    <string name="persona_preview_templates_label">Dedicated Templates:</string>
+    <string name="persona_preview_no_dedicated_templates">Focuses on fast editing &amp; privacy tools (no template required)</string>
+    <string name="persona_preview_next_action_label">Recommended Next Action:</string>
+
+    <string name="persona_action_boutique">Enter Story Studio and build 9:16 shop stories with Maison templates &amp; price</string>
+    <string name="persona_action_salon">Enter Photo Studio to test instant face blur &amp; skin retouch on client sample</string>
+    <string name="persona_action_atelier">Enter Wedding Studio to create bride &amp; groom montage in Hall &amp; Car scenes</string>
+    <string name="persona_action_model">Enter Avatar Studio to test garment try-on with Khaleeji veil &amp; body shape</string>
+    <string name="persona_action_general">Enter Story Studio and start creating everyday content</string>
+
+    <string name="persona_tool_boutique_1">9:16 Story Templates</string>
+    <string name="persona_tool_boutique_2">Price &amp; Discount Badge</string>
+    <string name="persona_tool_boutique_3">Virtual Garment Try-On</string>
+    <string name="persona_tool_boutique_4">Reel Video Teasers</string>
+
+    <string name="persona_tool_salon_1">Instant Face Blur &amp; Pixelate</string>
+    <string name="persona_tool_salon_2">Rose Privacy Sticker</string>
+    <string name="persona_tool_salon_3">Skin Tone Retouch</string>
+    <string name="persona_tool_salon_4">Video Voice Changer</string>
+
+    <string name="persona_tool_atelier_1">Bride &amp; Groom Dual Montage</string>
+    <string name="persona_tool_atelier_2">Grand Hall Entrance Scene</string>
+    <string name="persona_tool_atelier_3">Luxury Wedding Car Scene</string>
+    <string name="persona_tool_atelier_4">Romantic First Dance Scene</string>
+
+    <string name="persona_tool_model_1">Smart AI Fashion Avatar</string>
+    <string name="persona_tool_model_2">Virtual Try-On on Mannequin</string>
+    <string name="persona_tool_model_3">Khaleeji Veil &amp; Masquerade</string>
+    <string name="persona_tool_model_4">Body Reshape &amp; Skin Tone</string>
+
+    <string name="persona_tool_general_1">Full Photo &amp; Video Editor</string>
+    <string name="persona_tool_general_2">Multi-purpose Story Maker</string>
 
     <!-- Media Agent / Representative Activation Code -->
     <string name="agent_section_title">Media Representative Activation Code</string>
@@ -569,4 +608,89 @@
     <string name="business_hours_hint">e.g. Every day from 10 AM to 8 PM (by appointment)</string>
     <string name="business_social_label">Instagram Handle / Website / Channel</string>
     <string name="business_social_hint">e.g. @maison_ara | www.ara-mezon.com</string>
+
+    <!-- Visual Step-by-Step Practical Guide Strings -->
+    <string name="visual_guide_dialog_title">Visual Step-by-Step Practical Guide</string>
+    <string name="visual_guide_dialog_subtitle">Your step-by-step companion from photo selection to final studio output</string>
+    <string name="visual_guide_launch_studio_btn">Accompany to Result: Open %1$s &amp; Start</string>
+    <string name="visual_guide_step_prefix">Step %1$d</string>
+    <string name="visual_guide_pro_tip">Pro Tip:</string>
+    <string name="home_visual_guide_card_title">Visual Step-by-Step Guide</string>
+    <string name="home_visual_guide_card_desc">Fast practical tutorials with one-tap studio launch to accompany you until results</string>
+    <string name="home_visual_guide_card_action">View &amp; Start</string>
+
+    <!-- Boutique Workflow Steps -->
+    <string name="guide_wf_boutique_title">Maison &amp; Boutique (9:16 Story)</string>
+    <string name="guide_wf_boutique_s1_title">Pick Garment or Mannequin Photo</string>
+    <string name="guide_wf_boutique_s1_body">Select garment photo from gallery. Horizontal photos are automatically framed without cropping.</string>
+    <string name="guide_wf_boutique_s1_tip">Keep \"Fit with Blurred BG\" enabled to preserve the full horizontal photo in 9:16 vertical ratio.</string>
+    <string name="guide_wf_boutique_s2_title">Select Maison or Special Sale Template</string>
+    <string name="guide_wf_boutique_s2_body">Pick \"Maison Chic\" or \"Special Sale\" template to apply a golden frame and luxury shop typography.</string>
+    <string name="guide_wf_boutique_s2_tip">For seasonal discounts, \"Special Sale\" with a discount badge drives the highest engagement.</string>
+    <string name="guide_wf_boutique_s3_title">Enter Price, Discount &amp; Page Handle</string>
+    <string name="guide_wf_boutique_s3_body">Fill in price, custom call to action (e.g. \"Free Delivery\"), and your Instagram page handle.</string>
+    <string name="guide_wf_boutique_s3_tip">Your brand watermark automatically attaches to the bottom when enabled.</string>
+    <string name="guide_wf_boutique_s4_title">Export 1080x1920 or Direct Share</string>
+    <string name="guide_wf_boutique_s4_body">Tap \"Save Story\" to export crisp 1080x1920 image to gallery or share directly to Instagram Stories.</string>
+    <string name="guide_wf_boutique_s4_tip">All rendering happens 100% offline at ultra-fast native device speed.</string>
+
+    <!-- Beauty Salon Workflow Steps -->
+    <string name="guide_wf_salon_title">Beauty Salon (Privacy Protection)</string>
+    <string name="guide_wf_salon_s1_title">Load Client or Portfolio Photo</string>
+    <string name="guide_wf_salon_s1_body">Import before/after makeup, hair styling, or beauty portfolio photos into the photo studio.</string>
+    <string name="guide_wf_salon_s1_tip">Full original photo quality and resolution are strictly preserved.</string>
+    <string name="guide_wf_salon_s2_title">One-Tap Face Cover or Rose Sticker</string>
+    <string name="guide_wf_salon_s2_body">Tap \"Quick Cover\" or brush over the face to instantly blur, pixelate, or cover with an artistic rose sticker.</string>
+    <string name="guide_wf_salon_s2_tip">Red rose privacy sticker creates an elegant, artistic aesthetic for your beauty page.</string>
+    <string name="guide_wf_salon_s3_title">Adjust Skin Tone &amp; Retouch</string>
+    <string name="guide_wf_salon_s3_body">Use the \"Skin Tone\" tool to select wheat, tan, or glowing fair skin tone and smooth skin texture.</string>
+    <string name="guide_wf_salon_s3_tip">Processes 100% locally on-device; client photos never leave your phone.</string>
+    <string name="guide_wf_salon_s4_title">Export Image &amp; Before/After Video</string>
+    <string name="guide_wf_salon_s4_body">Save output with your salon watermark, or export an animated before/after comparison video.</string>
+    <string name="guide_wf_salon_s4_tip">Guaranteed privacy compliance builds deep trust with your clients.</string>
+
+    <!-- Wedding Atelier Workflow Steps -->
+    <string name="guide_wf_wedding_title">Bridal Atelier (Dreamy Montage)</string>
+    <string name="guide_wf_wedding_s1_title">Pick Bride and Groom Photos</string>
+    <string name="guide_wf_wedding_s1_body">Choose clear, front-facing photos for bride and groom.</string>
+    <string name="guide_wf_wedding_s1_tip">Photos with clean natural lighting provide the finest facial blend.</string>
+    <string name="guide_wf_wedding_s2_title">Select Opulent Scene</string>
+    <string name="guide_wf_wedding_s2_body">Choose among \"Grand Hall Entrance\", \"Luxury Wedding Car\", or \"Romantic First Dance\".</string>
+    <string name="guide_wf_wedding_s2_tip">\"Grand Hall Entrance\" creates the highest excitement for promotional video clips.</string>
+    <string name="guide_wf_wedding_s3_title">AI Montage Generation</string>
+    <string name="guide_wf_wedding_s3_body">Tap \"Generate Bridal Montage\" to seamlessly composite faces with gowns and banquet hall lighting.</string>
+    <string name="guide_wf_wedding_s3_tip">Requires internet connection and yields cinematic results.</string>
+    <string name="guide_wf_wedding_s4_title">Send to Story or Photo Studio</string>
+    <string name="guide_wf_wedding_s4_body">Export high-resolution montage or send directly to Story Maker to add wedding date &amp; couple names.</string>
+    <string name="guide_wf_wedding_s4_tip">A stunning demonstration tool to close couples during initial salon consultations!</string>
+
+    <!-- Fashion & Avatar Steps -->
+    <string name="guide_wf_avatar_title">Self-Modeling &amp; Virtual Try-On</string>
+    <string name="guide_wf_avatar_s1_title">Configure Mannequin &amp; Accessories</string>
+    <string name="guide_wf_avatar_s1_body">Select body shape (fit, slim, plus-size), skin tone, and modest fashion accessories like Khaleeji veil.</string>
+    <string name="guide_wf_avatar_s1_tip">Khaleeji embroidered veil is trending for modest fashion boutiques.</string>
+    <string name="guide_wf_avatar_s2_title">Upload Garment Photo</string>
+    <string name="guide_wf_avatar_s2_body">Provide a photo of the dress or garment on a simple hanger or flat lay.</string>
+    <string name="guide_wf_avatar_s2_tip">Soft, even lighting ensures sharp fabric texture transfer.</string>
+    <string name="guide_wf_avatar_s3_title">Generate Fashion Model Avatar</string>
+    <string name="guide_wf_avatar_s3_body">Tap \"Generate Avatar\" to drape the garment onto a photorealistic model in an editorial studio pose.</string>
+    <string name="guide_wf_avatar_s3_tip">Face privacy options (blur or rose) can also be applied to avatar outputs.</string>
+    <string name="guide_wf_avatar_s4_title">Create Poster &amp; Share</string>
+    <string name="guide_wf_avatar_s4_body">Enable \"Black &amp; Gold\" poster mode, write price and discount tag, then export ready for Instagram.</string>
+    <string name="guide_wf_avatar_s4_tip">Saves millions on model hiring and studio photography sessions!</string>
+
+    <!-- Video & Reel Steps -->
+    <string name="guide_wf_reel_title">Reel Video Teasers &amp; Voice</string>
+    <string name="guide_wf_reel_s1_title">Add Product Slide Photos</string>
+    <string name="guide_wf_reel_s1_body">Add photos of garments or salon work to the video timeline.</string>
+    <string name="guide_wf_reel_s1_tip">3 to 5 photos are the ideal duration for a 15-30 second viral reel.</string>
+    <string name="guide_wf_reel_s2_title">Type Headline &amp; Slide Subtitles</string>
+    <string name="guide_wf_reel_s2_body">Enter custom headline and per-slide captions to display on the video.</string>
+    <string name="guide_wf_reel_s2_tip">80% of Instagram reels are watched on mute; subtitles are essential.</string>
+    <string name="guide_wf_reel_s3_title">Add Music &amp; Voiceover with Ducking</string>
+    <string name="guide_wf_reel_s3_body">Record your voice; background music automatically ducks lower while you speak.</string>
+    <string name="guide_wf_reel_s3_tip">Voice effects (robot, chipmunk) in Video Studio allow full voice privacy.</string>
+    <string name="guide_wf_reel_s4_title">Fast MP4 Render &amp; Publish</string>
+    <string name="guide_wf_reel_s4_body">Tap build to export high-quality MP4 video ready for Instagram Explore.</string>
+    <string name="guide_wf_reel_s4_tip">Video rendering works 100% on-device with zero internet dependency.</string>
 </resources>

@@ -1,7 +1,9 @@
 package com.example.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,9 +24,25 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AddPhotoAlternate
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FaceRetouchingNatural
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.MovieFilter
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Storefront
+import androidx.compose.material.icons.rounded.Subtitles
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -59,6 +78,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.engine.AfrinovaAuthHelper
 import com.example.engine.IranPhoneUtils
+import com.example.model.StudioTab
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
 import com.example.ui.theme.ChampagneGoldDim
@@ -499,19 +519,212 @@ fun AccountAuthDialog(
     }
 }
 
+private data class VisualGuideStep(
+    @StringRes val titleRes: Int,
+    @StringRes val bodyRes: Int,
+    @StringRes val tipRes: Int,
+    val icon: ImageVector,
+    val badgeLabel: String,
+)
+
+private data class VisualWorkflow(
+    val tab: StudioTab,
+    @StringRes val titleRes: Int,
+    val icon: ImageVector,
+    val steps: List<VisualGuideStep>,
+)
+
 @Composable
 fun PracticalGuideDialog(
+    initialTab: StudioTab = StudioTab.STORY,
+    onNavigateToStudio: ((StudioTab) -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
-    val steps = listOf(
-        R.string.guide_step1_title to R.string.guide_step1_body,
-        R.string.guide_step2_title to R.string.guide_step2_body,
-        R.string.guide_step3_title to R.string.guide_step3_body,
-        R.string.guide_step4_title to R.string.guide_step4_body,
-        R.string.guide_step5_title to R.string.guide_step5_body,
-        R.string.guide_step6_title to R.string.guide_step6_body,
-        R.string.guide_step7_title to R.string.guide_step7_body,
-    )
+    val workflows = remember {
+        listOf(
+            VisualWorkflow(
+                tab = StudioTab.STORY,
+                titleRes = R.string.guide_wf_boutique_title,
+                icon = Icons.Rounded.AutoStories,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_boutique_s1_title,
+                        bodyRes = R.string.guide_wf_boutique_s1_body,
+                        tipRes = R.string.guide_wf_boutique_s1_tip,
+                        icon = Icons.Rounded.AddPhotoAlternate,
+                        badgeLabel = "عکس محصول",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_boutique_s2_title,
+                        bodyRes = R.string.guide_wf_boutique_s2_body,
+                        tipRes = R.string.guide_wf_boutique_s2_tip,
+                        icon = Icons.Rounded.AutoAwesome,
+                        badgeLabel = "قالب مزون",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_boutique_s3_title,
+                        bodyRes = R.string.guide_wf_boutique_s3_body,
+                        tipRes = R.string.guide_wf_boutique_s3_tip,
+                        icon = Icons.Rounded.Tune,
+                        badgeLabel = "قیمت و آیدی",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_boutique_s4_title,
+                        bodyRes = R.string.guide_wf_boutique_s4_body,
+                        tipRes = R.string.guide_wf_boutique_s4_tip,
+                        icon = Icons.Rounded.Share,
+                        badgeLabel = "استوری اینستاگرام",
+                    ),
+                ),
+            ),
+            VisualWorkflow(
+                tab = StudioTab.PHOTO,
+                titleRes = R.string.guide_wf_salon_title,
+                icon = Icons.Rounded.FaceRetouchingNatural,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_salon_s1_title,
+                        bodyRes = R.string.guide_wf_salon_s1_body,
+                        tipRes = R.string.guide_wf_salon_s1_tip,
+                        icon = Icons.Rounded.AddPhotoAlternate,
+                        badgeLabel = "عکس نمونه‌کار",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_salon_s2_title,
+                        bodyRes = R.string.guide_wf_salon_s2_body,
+                        tipRes = R.string.guide_wf_salon_s2_tip,
+                        icon = Icons.Rounded.VisibilityOff,
+                        badgeLabel = "بلر یا گل رز",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_salon_s3_title,
+                        bodyRes = R.string.guide_wf_salon_s3_body,
+                        tipRes = R.string.guide_wf_salon_s3_tip,
+                        icon = Icons.Rounded.AutoAwesome,
+                        badgeLabel = "روتوش پوست",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_salon_s4_title,
+                        bodyRes = R.string.guide_wf_salon_s4_body,
+                        tipRes = R.string.guide_wf_salon_s4_tip,
+                        icon = Icons.Rounded.CompareArrows,
+                        badgeLabel = "قبل و بعد",
+                    ),
+                ),
+            ),
+            VisualWorkflow(
+                tab = StudioTab.WEDDING,
+                titleRes = R.string.guide_wf_wedding_title,
+                icon = Icons.Rounded.Favorite,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_wedding_s1_title,
+                        bodyRes = R.string.guide_wf_wedding_s1_body,
+                        tipRes = R.string.guide_wf_wedding_s1_tip,
+                        icon = Icons.Rounded.AddPhotoAlternate,
+                        badgeLabel = "عکس عروس و داماد",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_wedding_s2_title,
+                        bodyRes = R.string.guide_wf_wedding_s2_body,
+                        tipRes = R.string.guide_wf_wedding_s2_tip,
+                        icon = Icons.Rounded.Storefront,
+                        badgeLabel = "صحنه تالار و ماشین",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_wedding_s3_title,
+                        bodyRes = R.string.guide_wf_wedding_s3_body,
+                        tipRes = R.string.guide_wf_wedding_s3_tip,
+                        icon = Icons.Rounded.AutoAwesome,
+                        badgeLabel = "مونتاژ سینمایی",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_wedding_s4_title,
+                        bodyRes = R.string.guide_wf_wedding_s4_body,
+                        tipRes = R.string.guide_wf_wedding_s4_tip,
+                        icon = Icons.Rounded.Share,
+                        badgeLabel = "ارسال به استوری",
+                    ),
+                ),
+            ),
+            VisualWorkflow(
+                tab = StudioTab.AVATAR,
+                titleRes = R.string.guide_wf_avatar_title,
+                icon = Icons.Rounded.Checkroom,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_avatar_s1_title,
+                        bodyRes = R.string.guide_wf_avatar_s1_body,
+                        tipRes = R.string.guide_wf_avatar_s1_tip,
+                        icon = Icons.Rounded.Tune,
+                        badgeLabel = "مانکن و نقاب خلیجی",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_avatar_s2_title,
+                        bodyRes = R.string.guide_wf_avatar_s2_body,
+                        tipRes = R.string.guide_wf_avatar_s2_tip,
+                        icon = Icons.Rounded.AddPhotoAlternate,
+                        badgeLabel = "عکس لباس",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_avatar_s3_title,
+                        bodyRes = R.string.guide_wf_avatar_s3_body,
+                        tipRes = R.string.guide_wf_avatar_s3_tip,
+                        icon = Icons.Rounded.AutoAwesome,
+                        badgeLabel = "تولید آواتار مد",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_avatar_s4_title,
+                        bodyRes = R.string.guide_wf_avatar_s4_body,
+                        tipRes = R.string.guide_wf_avatar_s4_tip,
+                        icon = Icons.Rounded.Share,
+                        badgeLabel = "پوستر فروشگاهی",
+                    ),
+                ),
+            ),
+            VisualWorkflow(
+                tab = StudioTab.REEL,
+                titleRes = R.string.guide_wf_reel_title,
+                icon = Icons.Rounded.MovieFilter,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_reel_s1_title,
+                        bodyRes = R.string.guide_wf_reel_s1_body,
+                        tipRes = R.string.guide_wf_reel_s1_tip,
+                        icon = Icons.Rounded.AddPhotoAlternate,
+                        badgeLabel = "اسلایدهای عکس",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_reel_s2_title,
+                        bodyRes = R.string.guide_wf_reel_s2_body,
+                        tipRes = R.string.guide_wf_reel_s2_tip,
+                        icon = Icons.Rounded.Subtitles,
+                        badgeLabel = "تیتر و زیرنویس",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_reel_s3_title,
+                        bodyRes = R.string.guide_wf_reel_s3_body,
+                        tipRes = R.string.guide_wf_reel_s3_tip,
+                        icon = Icons.Rounded.Mic,
+                        badgeLabel = "موزیک و گویندگی",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_reel_s4_title,
+                        bodyRes = R.string.guide_wf_reel_s4_body,
+                        tipRes = R.string.guide_wf_reel_s4_tip,
+                        icon = Icons.Rounded.Download,
+                        badgeLabel = "خروجی MP4",
+                    ),
+                ),
+            ),
+        )
+    }
+
+    var selectedTabIndex by remember {
+        val initialIndex = workflows.indexOfFirst { it.tab == initialTab }
+        mutableStateOf(if (initialIndex >= 0) initialIndex else 0)
+    }
+    val currentWf = workflows[selectedTabIndex]
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -520,18 +733,19 @@ fun PracticalGuideDialog(
         Surface(
             color = CharcoalSurface,
             shape = RoundedCornerShape(24.dp),
-            border = BorderStroke(1.dp, ChampagneGold.copy(alpha = 0.55f)),
+            border = BorderStroke(1.2.dp, ChampagneGold.copy(alpha = 0.6f)),
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 24.dp),
+                .fillMaxWidth(0.94f)
+                .testTag("practical_guide_dialog"),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 660.dp)
+                    .heightIn(max = 680.dp)
                     .padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -540,10 +754,11 @@ fun PracticalGuideDialog(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.weight(1f),
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(40.dp)
+                                .size(42.dp)
                                 .clip(CircleShape)
                                 .background(ChampagneGoldDim),
                             contentAlignment = Alignment.Center,
@@ -552,20 +767,21 @@ fun PracticalGuideDialog(
                                 imageVector = Icons.AutoMirrored.Rounded.MenuBook,
                                 contentDescription = null,
                                 tint = ChampagneGoldBright,
-                                modifier = Modifier.size(20.dp),
+                                modifier = Modifier.size(22.dp),
                             )
                         }
                         Column {
                             Text(
-                                text = stringResource(R.string.guide_dialog_title),
+                                text = stringResource(R.string.visual_guide_dialog_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = ChampagneGoldBright,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
-                                text = stringResource(R.string.guide_dialog_subtitle),
+                                text = stringResource(R.string.visual_guide_dialog_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = StoneMuted,
+                                maxLines = 1,
                             )
                         }
                     }
@@ -581,6 +797,49 @@ fun PracticalGuideDialog(
                     }
                 }
 
+                // Workflow category selector tabs
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .testTag("guide_workflow_tabs"),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    workflows.forEachIndexed { index, wf ->
+                        val isSelected = index == selectedTabIndex
+                        Surface(
+                            onClick = { selectedTabIndex = index },
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isSelected) ChampagneGoldDim else ObsidianCanvas,
+                            border = BorderStroke(
+                                width = if (isSelected) 1.2.dp else 0.7.dp,
+                                color = if (isSelected) ChampagneGoldBright else HairlineBorder,
+                            ),
+                            modifier = Modifier.testTag("guide_tab_${wf.tab.name.lowercase()}"),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Icon(
+                                    imageVector = wf.icon,
+                                    contentDescription = null,
+                                    tint = if (isSelected) ChampagneGoldBright else StoneMuted,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Text(
+                                    text = stringResource(wf.titleRes),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (isSelected) ChampagneGoldBright else IvoryText,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Step-by-Step Cards Container
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -588,7 +847,7 @@ fun PracticalGuideDialog(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    steps.forEach { (titleRes, bodyRes) ->
+                    currentWf.steps.forEachIndexed { stepIndex, step ->
                         Surface(
                             color = ObsidianCanvas,
                             shape = RoundedCornerShape(14.dp),
@@ -597,36 +856,152 @@ fun PracticalGuideDialog(
                         ) {
                             Column(
                                 modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        Surface(
+                                            color = ChampagneGoldDim,
+                                            shape = CircleShape,
+                                            border = BorderStroke(0.8.dp, ChampagneGold),
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.visual_guide_step_prefix, stepIndex + 1),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = ChampagneGoldBright,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                            )
+                                        }
+                                        Text(
+                                            text = stringResource(step.titleRes),
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = IvoryText,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                    }
+
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = Color(0xFF1E1D24),
+                                        border = BorderStroke(0.6.dp, ChampagneGold.copy(alpha = 0.4f)),
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = step.icon,
+                                                contentDescription = null,
+                                                tint = ChampagneGoldBright,
+                                                modifier = Modifier.size(12.dp),
+                                            )
+                                            Text(
+                                                text = step.badgeLabel,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = ChampagneGoldBright,
+                                            )
+                                        }
+                                    }
+                                }
+
                                 Text(
-                                    text = stringResource(titleRes),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = ChampagneGoldBright,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Text(
-                                    text = stringResource(bodyRes),
+                                    text = stringResource(step.bodyRes),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = IvoryText.copy(alpha = 0.9f),
                                 )
+
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = Color(0xFF121B17),
+                                    border = BorderStroke(0.6.dp, PrivacyMint.copy(alpha = 0.4f)),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Lightbulb,
+                                            contentDescription = null,
+                                            tint = PrivacyMint,
+                                            modifier = Modifier.size(14.dp),
+                                        )
+                                        Text(
+                                            text = stringResource(step.tipRes),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = PrivacyMint,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
                 }
 
-                Button(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ChampagneGold,
-                        contentColor = ObsidianCanvas,
-                    ),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp),
-                ) {
-                    Text(stringResource(R.string.action_close))
+                // Accompany to Result Button (Launches Studio directly)
+                if (onNavigateToStudio != null) {
+                    Button(
+                        onClick = {
+                            onNavigateToStudio(currentWf.tab)
+                            onDismiss()
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ChampagneGold,
+                            contentColor = Color(0xFF0A0A0D),
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("guide_launch_studio_btn"),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = currentWf.icon,
+                                contentDescription = null,
+                                tint = Color(0xFF0A0A0D),
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.visual_guide_launch_studio_btn,
+                                    stringResource(currentWf.tab.labelRes),
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                } else {
+                    Button(
+                        onClick = onDismiss,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ChampagneGold,
+                            contentColor = Color(0xFF0A0A0D),
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_close),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }
