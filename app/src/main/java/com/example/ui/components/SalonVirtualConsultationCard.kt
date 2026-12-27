@@ -103,7 +103,7 @@ fun SalonVirtualConsultationCard(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(46.dp)
+                    .height(48.dp)
                     .testTag("open_salon_consultation_btn"),
             ) {
                 Icon(Icons.Rounded.AutoFixHigh, contentDescription = null, modifier = Modifier.size(18.dp))

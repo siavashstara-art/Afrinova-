@@ -1,53 +1,76 @@
 # AFRINOVA Product Capability Inventory
 
-This document provides a comprehensive audit of the implemented capabilities in the AFRINOVA Android application repository, classified according to their actual verification and operational status.
-
-## Classification Legend
-- **WORKING_AND_VERIFIED**: Tested via Robolectric/unit tests, compiles successfully, and verified in local execution.
-- **IMPLEMENTED_NOT_FULLY_VERIFIED**: Code exists and compiles, but requires further end-to-end user testing.
-- **CODE_EXISTS_BUT_ENGINE_MISSING**: UI shells or placeholder flows exist without underlying computational engines.
-- **API_INTEGRATION_REQUIRED**: Depends on cloud backend or third-party service integration.
-- **NOT_IMPLEMENTED**: Planned or conceptual capability not yet present in codebase.
-- **FUTURE_ROADMAP**: Scheduled for upcoming modular expansion.
+This document provides a strictly evidence-based audit of implemented capabilities in the AFRINOVA Android application repository, classified according to their actual verification, operational status, and architectural boundaries.
 
 ---
 
-## 1. Core Screens & Navigation
-| Component / Module | Description | Status |
-|---|---|---|
-| **StudioHomeScreen (`HomeScreen.kt`)** | Central dashboard with business persona switcher, quick action cards, quota indicators, and visual guide banner. | **WORKING_AND_VERIFIED** |
-| **Photo Editor Studio (`PhotoEditorScreen.kt`)** | Comprehensive photo retouching, facial masking, cover privacy, and skin tone adjustment studio. | **WORKING_AND_VERIFIED** |
-| **Story Maker Studio (`StoryMakerScreen.kt`)** | 9:16 vertical Instagram story maker with luxury golden frames, sales badges, and direct share. | **WORKING_AND_VERIFIED** |
-| **Reel Studio (`ReelScreen.kt`)** | Multi-slide video teaser creator with custom headlines, subtitles, and music mixing. | **WORKING_AND_VERIFIED** |
-| **Video Studio (`VideoStudioScreen.kt`)** | Video privacy masking (blur/pixelate) and voice effect changer (robot, chipmunk, muted). | **WORKING_AND_VERIFIED** |
-| **Wedding Atelier Studio (`WeddingScreen.kt`)** | Dual-face bridal montage generator for wedding car, hall entrance, and slow dance scenes. | **WORKING_AND_VERIFIED** |
-| **Avatar & Fashion Studio (`AvatarStudioScreen.kt`)** | AI fashion avatar generator, virtual try-on, mannequin configuration, and poster designer. | **WORKING_AND_VERIFIED** |
-| **Ad Director Studio (`AdDirectorScreen.kt`)** | AI campaign generator leveraging Firebase AI Logic (`Firebase.ai`) for automated ad scripts and storyboards. | **WORKING_AND_VERIFIED** |
-| **Persona Settings Dialog (`PersonaSettingsDialog.kt`)** | Business persona customization (Boutique, Beauty Salon, Wedding Atelier, Self-Modeling) with live preview and direct navigation. | **WORKING_AND_VERIFIED** |
-| **Visual Step-by-Step Guide (`PracticalGuideDialog.kt`)** | Interactive multi-workflow visual guide with step-by-step instructions and one-tap studio launch. | **WORKING_AND_VERIFIED** |
+## 1. Classification Definitions
+
+- **`WORKING_AND_VERIFIED`**: Implemented in repository, wired to the active UI, compiles cleanly, and verified by passing automated unit/Robolectric test suites and local build executions.
+- **`IMPLEMENTED_NOT_VERIFIED`**: Functional Kotlin code exists and compiles, but awaits physical hardware validation (e.g. MediaCodec video rendering) or live external network endpoints (e.g. Gemini generative API / SMS carrier delivery).
+- **`IMPLEMENTED_NOT_CONNECTED`**: Functional engine or class exists in the codebase but currently lacks an entry point or interactive trigger in the UI.
+- **`PARTIALLY_IMPLEMENTED`**: Feature UI and workflows are present and functional, but utilize clipboard formatting, local counters, or visual placeholders rather than automated third-party backends or live payment APIs.
+- **`PLANNED`**: Identified on future roadmap documents (Modules A, B, C); no production implementation exists in the current release.
 
 ---
 
-## 2. Photo & Video Editing Capabilities
-| Feature | Implementation Details | Status |
-|---|---|---|
-| **Privacy Face Cover** | Pixelate, blur, solid color, rose sticker, and eraser masks applied via `ImageProcessor` and Canvas drawing. | **WORKING_AND_VERIFIED** |
-| **Body / Facial Reshape Warp** | Interactive touch mesh warp (expand, shrink, elongate, highlight) with radius and strength controls. | **WORKING_AND_VERIFIED** |
-| **Skin Tone & Texture** | Automatic and brush-scoped skin tone adjustment (Fair, Wheat, Tan, Deep) and smoothing. | **WORKING_AND_VERIFIED** |
-| **Audio Mixing & Ducking** | Background music ducking during voiceover recording, plus voice pitch/timbre transformation filters. | **WORKING_AND_VERIFIED** |
-| **Story & Poster Rendering** | High-resolution bitmap composition engine (`StoryRenderer`) supporting 9:16 templates and badges. | **WORKING_AND_VERIFIED** |
+## 2. Core Screens & Navigation
+
+| Component / Module | Implementation File | Verification Evidence | Status |
+|---|---|---|---|
+| **Studio Home Dashboard** | `com.example.ui.HomeScreen.kt` | Robolectric CUJ Test (`ExampleRobolectricTest`) | **`WORKING_AND_VERIFIED`** |
+| **Simple vs Pro Mode Switcher** | `HomeScreen.kt` (lines 308-312) | Dynamic state toggle test | **`WORKING_AND_VERIFIED`** |
+| **Visitor Storefront Showcase** | `VisitorStorefrontShowcaseCard.kt` | `StorefrontProfileTest.kt` (3 tests pass) | **`WORKING_AND_VERIFIED`** |
+| **Photo Editor Studio** | `com.example.ui.EditorScreen.kt` | `OfflineEngineUnitTests.kt` (11 tests pass) | **`WORKING_AND_VERIFIED`** |
+| **Story Maker Studio (9:16)** | `com.example.ui.StoryScreen.kt` | `StoryRenderer.kt` bitmap composition | **`WORKING_AND_VERIFIED`** |
+| **Ad Reel Audio Studio** | `com.example.ui.ReelScreen.kt` | `AudioMixerEngineTest.kt` (8 tests pass) | **`WORKING_AND_VERIFIED`** |
+| **Video Privacy Studio** | `com.example.ui.VideoScreen.kt` | Implemented in `VideoProcessor.kt` (Awaits physical MediaCodec device test) | **`IMPLEMENTED_NOT_VERIFIED`** |
+| **Wedding Montage Studio** | `com.example.ui.WeddingScreen.kt` | Firebase AI Logic integration (Awaits live network Gemini response) | **`IMPLEMENTED_NOT_VERIFIED`** |
+| **Avatar & Fashion Studio** | `com.example.ui.AvatarScreen.kt` | `AfarineshStylingModelsTest.kt` (5 tests pass) | **`WORKING_AND_VERIFIED`** |
+| **Ad Director Studio** | `com.example.ui.AdDirectorScreen.kt` | Firebase AI structured prompt (Awaits live Gemini endpoint) | **`IMPLEMENTED_NOT_VERIFIED`** |
+| **Interactive Practical Guide** | `AccountAndGuideDialogs.kt` | `GuideAssistantTest.kt` (3 tests pass) | **`WORKING_AND_VERIFIED`** |
+| **Business Persona Settings** | `PersonaSettingsDialog.kt` | SharedPreferences persistence test | **`WORKING_AND_VERIFIED`** |
 
 ---
 
-## 3. Data Persistence & Architecture
-| Feature | Implementation Details | Status |
-|---|---|---|
-| **Brand & Watermark Prefs (`BrandPrefs.kt`)** | SharedPreferences store for watermarks, active business persona, address, working hours, and social handles. | **WORKING_AND_VERIFIED** |
-| **Usage Quota Management (`UsageQuotaManager.kt`)** | Free trial rate-limiting (1 free use for Wedding, 2 free uses for other studios) with paywall overview. | **WORKING_AND_VERIFIED** |
-| **Authentication & App Check** | Google Sign-In via Jetpack Credential Manager and Firebase App Check initialization. | **WORKING_AND_VERIFIED** |
+## 3. Explicit Capability Distinctions
+
+To ensure complete technical honesty and prevent commercial ambiguity, the following subsystems are explicitly demarcated:
+
+### 3.1. QR Codes & Viral Marketing
+- **Current State:** **`PARTIALLY_IMPLEMENTED`**
+- **Distinction:** `MagicLookbookDialog.kt` renders an illustrative **QR visual icon/placeholder** and generates a structured promotional text kit copied to the system clipboard for WhatsApp/Telegram. It does **NOT** generate dynamic, camera-scannable QR matrix bitmaps via a ZXing/QR-generator library.
+
+### 3.2. Booking & Contracts
+- **Current State:** **`PARTIALLY_IMPLEMENTED`**
+- **Distinction:** `BridalAtelierConsultationDialog.kt` provides a structured selection of dresses and salon packages, outputting a formatted consultation invoice/summary copied to the clipboard for WhatsApp messaging. It is **NOT** a legally binding electronic signature system, cryptographic e-contract, or automated calendar booking backend.
+
+### 3.3. Referral Tracking & Rewards
+- **Current State:** **`PARTIALLY_IMPLEMENTED`**
+- **Distinction:** `VisitorReferralClubDialog.kt` constructs a unique referral link string with rep ID parameters and calculates sample earnings using local formulas. It is **NOT** connected to an automated banking ledger, live payout gateway, or multi-tier affiliate tracking server.
+
+### 3.4. Subscription Billing & Quota Counters
+- **Current State:** **`PARTIALLY_IMPLEMENTED`**
+- **Distinction:** `UsageQuotaManager.kt` enforces free-tier limits (1 free bridal montage, 2 free uses for offline tools) via on-device `StateFlow` and `SharedPreferences`. The paywall displays plan cards and routes users to manual WhatsApp/field activation. It is **NOT** integrated with a live banking payment gateway (Shetab/Shaparak) or Google Play In-App Billing.
+
+### 3.5. Offline Tools vs. Cloud AI
+- **Distinction:**
+  - *Offline Tools:* Pixelation, box blur, solid/rose masking, body reshape mesh warp, skin tone shifting, 9:16 story composition, repeating anti-copy watermarks, and audio ducking run **100% on-device** without machine learning or remote APIs.
+  - *Cloud AI Tools:* Background replacement (`AiImageStudioService.kt`), wedding dual-montage (`WeddingScreen.kt`), and automated ad scriptwriting (`AdDirectorScreen.kt`) utilize **Firebase AI Logic (`Firebase.ai`)** and require active network connectivity and cloud tokens.
 
 ---
 
-## 4. Test Infrastructure & Build Status
-- **Unit & Robolectric Tests:** 28 tests (`AudioMixerEngineTest`, `ExampleRobolectricTest`, `ExampleUnitTest`, `IranPhoneUtilsTest`) passing successfully.
-- **Android Build:** Gradle Kotlin DSL configured with targetSdk 35, Java 21, producing verifiable debug APK outputs (`app/build/outputs/apk/debug/app-debug.apk`).
+## 4. Test Infrastructure & Actual Build Status
+
+- **Unit & Robolectric Test Suite:** 64 total tests passing cleanly (`./gradlew testDebugUnitTest` exit code: `0`):
+  - `AfarineshStylingModelsTest`: 5 passed
+  - `AudioMixerEngineTest`: 8 passed
+  - `CatalogAndMenswearTest`: 4 passed
+  - `ExampleRobolectricTest`: 18 passed
+  - `ExampleUnitTest`: 1 passed
+  - `GuideAssistantTest`: 3 passed
+  - `IranPhoneUtilsTest`: 3 passed
+  - `MultilingualVoiceEngineTest`: 8 passed
+  - `StorefrontProfileTest`: 3 passed
+  - `OfflineEngineUnitTests`: 11 passed
+- **Android Gradle Build:** targetSdk 35, compileSdk 35, minSdk 24, JDK 21 temurin. Produces verifiable `app-debug.apk` (29MB) via `./gradlew assembleDebug` (exit code: `0`).

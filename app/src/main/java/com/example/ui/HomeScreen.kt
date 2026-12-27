@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.CardGiftcard
 import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Lock
@@ -83,6 +84,7 @@ import com.example.model.AppExperienceMode
 import com.example.model.BusinessPersona
 import com.example.model.StorefrontProfile
 import com.example.model.StudioTab
+import com.example.model.VisitorReferralState
 import com.example.ui.components.AccountAuthDialog
 import com.example.ui.components.PersonaSettingsDialog
 import com.example.ui.components.PracticalGuideDialog
@@ -93,6 +95,7 @@ import com.example.ui.components.SalonVirtualConsultationDialog
 import com.example.ui.components.MagicLookbookDialog
 import com.example.ui.components.BridalAtelierConsultationDialog
 import com.example.ui.components.BusinessGrowthKitDialog
+import com.example.ui.components.VisitorReferralClubDialog
 import com.example.ui.components.VisualTrustShowcase
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
@@ -128,6 +131,7 @@ fun StudioHomeScreen(
     var showMagicLookbookDialog by remember { mutableStateOf(false) }
     var showBridalAtelierDialog by remember { mutableStateOf(false) }
     var showBusinessGrowthDialog by remember { mutableStateOf(false) }
+    var showReferralClubDialog by remember { mutableStateOf(false) }
     var storefrontProfile by remember { mutableStateOf(BrandPrefs.getStorefrontProfile(context)) }
     var activePersona by remember { mutableStateOf(BrandPrefs.getBusinessPersona(context)) }
     var brandName by remember { mutableStateOf(BrandPrefs.getWatermarkText(context)) }
@@ -376,12 +380,12 @@ fun StudioHomeScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "✨ آینه جادویی و کیت وایرال بازار (Magic Lookbook)",
+                            text = "آینه جادویی و کیت معرفی سالن (Magic Lookbook)",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = ChampagneGoldBright,
                         )
                         Text(
-                            text = "ابزار انفجاری جذب مشتری • ساخت QR کد و کیت وایرال سالن",
+                            text = "کپی کیت تبلیغاتی واتساپ و پیش‌نمایش کارت QR",
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                         )
@@ -389,7 +393,7 @@ fun StudioHomeScreen(
                 }
             }
 
-            // Bridal Atelier Contract & Booking Button
+            // Bridal Atelier Consultation & Draft Button
             Surface(
                 onClick = { showBridalAtelierDialog = true },
                 shape = RoundedCornerShape(16.dp),
@@ -420,12 +424,12 @@ fun StudioHomeScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "💍 اتاق عقد قرارداد و پرو جامع عروس (Bridal Atelier)",
+                            text = "مشاوره و انتخاب پکیج عروس (Bridal Atelier)",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = ChampagneGoldBright,
                         )
                         Text(
-                            text = "انتخاب لباس عروس، پکیج میکاپ، شینیون و صدور قرارداد رسمی رزرو",
+                            text = "انتخاب لباس، میکاپ، شینیون و کپی پیش‌نویس هماهنگی",
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                         )
@@ -433,7 +437,7 @@ fun StudioHomeScreen(
                 }
             }
 
-            // Business Growth Kit & Viral Sales Banner Button
+            // Business Growth Kit Banner Button
             Surface(
                 onClick = { showBusinessGrowthDialog = true },
                 shape = RoundedCornerShape(16.dp),
@@ -464,12 +468,56 @@ fun StudioHomeScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "🚀 کیت رشد وایرال و فروش کسب‌وکار",
+                            text = "کیت معرفی و رشد کسب‌وکار",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = PrivacyMint,
                         )
                         Text(
-                            text = "تست ۷ روزه VIP، کارت ویزیت دیجیتال QR و بنرهای فصلی",
+                            text = "وضعیت اشتراک، کارت معرفی متنی و قالب‌های جشنواره",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StoneMuted,
+                        )
+                    }
+                }
+            }
+
+            // Visitor Referral Club Banner Button (Preview Mode)
+            Surface(
+                onClick = { showReferralClubDialog = true },
+                shape = RoundedCornerShape(16.dp),
+                color = CharcoalSurface,
+                border = BorderStroke(1.dp, ChampagneGold.copy(alpha = 0.6f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("visitor_referral_banner_btn"),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Surface(
+                        color = ChampagneGold.copy(alpha = 0.2f),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.size(38.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.CardGiftcard,
+                            contentDescription = null,
+                            tint = ChampagneGoldBright,
+                            modifier = Modifier.padding(9.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "باشگاه ویزیتوران و لینک معرفی (پیش‌نمایش)",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = ChampagneGoldBright,
+                        )
+                        Text(
+                            text = "کپی و اشتراک‌گذاری لینک دعوت و مشاهده آمار نمونه",
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                         )
@@ -1127,6 +1175,12 @@ fun StudioHomeScreen(
             BusinessGrowthKitDialog(
                 profile = storefrontProfile,
                 onDismiss = { showBusinessGrowthDialog = false },
+            )
+        }
+        if (showReferralClubDialog) {
+            VisitorReferralClubDialog(
+                referral = remember { VisitorReferralState() },
+                onDismiss = { showReferralClubDialog = false },
             )
         }
         if (showPersonaDialog) {

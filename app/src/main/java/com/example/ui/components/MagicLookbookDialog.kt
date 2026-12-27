@@ -151,12 +151,12 @@ fun MagicLookbookDialog(
                             )
                         }
                         Text(
-                            text = "QR کد اختصاصی باشگاه مشتریان $shopName",
+                            text = "نمونه نمایشی کارت QR باشگاه مشتریان $shopName",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = IvoryText,
                         )
                         Text(
-                            text = "مشتریان با اسکن این کد در سالن شما، کاتالوگ زنده را روی گوشی خود می‌بینند و به باشگاه وفاداری شما می‌پیوندند.",
+                            text = "این بخش پیش‌نمایش بصری کارت معرفی است؛ ساخت کد QR واقعی قابل اسکن و باشگاه مشتریان متصل به سرور در نسخه نهایی فعال می‌شود.",
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,

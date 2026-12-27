@@ -66,7 +66,6 @@ fun BusinessGrowthKitDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    var trialActivated by remember { mutableStateOf(true) }
     val shopName = profile.storeName.ifBlank { "سالن / مزون رویال" }
     val cardToast = stringResource(R.string.growth_card_copied)
 
@@ -131,7 +130,8 @@ fun BusinessGrowthKitDialog(
                     }
                 }
 
-                // 1. 7-Day VIP Trial Card
+                // 1. Honest Subscription / Trial Status Card
+                val isProActive = remember { com.example.engine.BrandPrefs.isProActive(context) }
                 Surface(
                     color = GraphiteElevated,
                     shape = RoundedCornerShape(16.dp),
@@ -146,22 +146,30 @@ fun BusinessGrowthKitDialog(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = PrivacyMint, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = if (isProActive) PrivacyMint else ChampagneGold, modifier = Modifier.size(20.dp))
                             Text(
-                                text = "تست طلایی ۷ روزه VIP فعال است (۷ روز باقی‌مانده)",
+                                text = if (isProActive) {
+                                    "اشتراک پرو فعال است"
+                                } else {
+                                    "سهمیه آزمایشی محلی (درگاه پرداخت آنلاین متصل نیست)"
+                                },
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = IvoryText,
                             )
                         }
                         Text(
-                            text = "شما به تمامی ابزارهای حرفه‌ای پرو (پرو عروس، قرارداد دیجیتال، واترمارک ضدکپی و کارگردان هوشمند) دسترسی کامل دارید.",
+                            text = if (isProActive) {
+                                "دسترسی کامل به تمامی ابزارهای حرفه‌ای برای حساب تأییدشده فعال است."
+                            } else {
+                                "ابزارهای آفلاین با سهمیه آزمایشی محلی در دسترس هستند. فعال‌سازی اشتراک ۷ روزه یا دائم نیازمند تأیید سرور و اتصال درگاه پرداخت است."
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                         )
                     }
                 }
 
-                // 2. Digital NFC & QR Business Card
+                // 2. Digital Business Card (Text Export)
                 Surface(
                     color = CharcoalSurface,
                     shape = RoundedCornerShape(16.dp),
@@ -178,7 +186,7 @@ fun BusinessGrowthKitDialog(
                         ) {
                             Icon(Icons.Rounded.QrCode2, contentDescription = null, tint = ChampagneGold, modifier = Modifier.size(20.dp))
                             Text(
-                                text = "کارت ویزیت دیجیتال و QR کد $shopName",
+                                text = "کارت معرفی متنی $shopName (آیکون QR نمایشی)",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = ChampagneGoldBright,
                             )
@@ -191,11 +199,11 @@ fun BusinessGrowthKitDialog(
                         Button(
                             onClick = {
                                 val cardText = buildString {
-                                    appendLine("📇 [کارت ویزیت دیجیتال $shopName]")
+                                    appendLine("📇 [کارت معرفی $shopName]")
                                     appendLine("📍 آدرس: ${profile.address.ifBlank { "تهران" }}")
                                     appendLine("📞 ساعات کاری: ${profile.receptionHours.ifBlank { "۱۰ تا ۲۰" }}")
                                     appendLine("🔗 اینستاگرام: ${profile.instagramHandle.ifBlank { "@salon" }}")
-                                    appendLine("✨ رزرو آنلاین خدمات از طریق آفرینوا")
+                                    appendLine("✨ طراحی با استودیوی آفرینوا")
                                 }.trim()
                                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                                 cm?.setPrimaryClip(ClipData.newPlainText("DigitalCard", cardText))
@@ -208,7 +216,7 @@ fun BusinessGrowthKitDialog(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(42.dp)
+                                .height(48.dp)
                                 .testTag("copy_digital_card_btn"),
                         ) {
                             Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))

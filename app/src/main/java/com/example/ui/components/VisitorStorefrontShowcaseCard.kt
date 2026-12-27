@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.ClearAll
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.FaceRetouchingNatural
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -263,7 +263,7 @@ fun VisitorStorefrontShowcaseCard(
                             profile.telegramChannel.takeIf { it.isNotBlank() }?.let { add("TG: $it") }
                         }.joinToString("  •  ")
                         if (socials.isNotBlank()) {
-                            StorefrontInfoRow(Icons.Rounded.Send, socials, PrivacyMint)
+                            StorefrontInfoRow(Icons.AutoMirrored.Rounded.Send, socials, PrivacyMint)
                         }
                     }
                 }

@@ -159,7 +159,7 @@ class ReelViewModel(application: Application) : AndroidViewModel(application) {
             val loaded = withContext(Dispatchers.IO) {
                 sampleResIds.mapNotNull { resId ->
                     try {
-                        ImageProcessor.decodeSampleBitmap(getApplication(), resId)?.let { bmp ->
+                        ImageProcessor.decodeSampleBitmap(getApplication(), resId).let { bmp ->
                             ReelSlide(id = System.nanoTime() + resId, bitmap = bmp)
                         }
                     } catch (_: Exception) {

@@ -3,6 +3,7 @@ package com.example.ui.components
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -21,14 +22,17 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Payments
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -49,10 +53,12 @@ import com.example.ui.theme.IvoryText
 import com.example.ui.theme.ObsidianCanvas
 import com.example.ui.theme.PrivacyMint
 import com.example.ui.theme.StoneMuted
+import java.util.Locale
 
 /**
- * Visitor & Sales Rep Commission Club Dialog (باشگاه مشتریان ویزیتورها),
- * enabling field sales reps to track active shops, referral commissions, and copy invite links.
+ * Visitor & Sales Rep Commission Club Dialog (باشگاه مشتریان ویزیتورها).
+ * Displays illustrative preview figures until a live referral backend is connected,
+ * and allows copying or sharing the referral link via Android's native share sheet.
  */
 @Composable
 fun VisitorReferralClubDialog(
@@ -61,6 +67,15 @@ fun VisitorReferralClubDialog(
 ) {
     val context = LocalContext.current
     val copiedMsg = stringResource(R.string.referral_copied_toast)
+    val formattedCommission = remember(referral.monthlyCommissionToman) {
+        String.format(Locale.US, "%,d", referral.monthlyCommissionToman)
+    }
+    val formattedPending = remember(referral.pendingPayoutToman) {
+        String.format(Locale.US, "%,d", referral.pendingPayoutToman)
+    }
+    val shareMessage = remember(referral.visitorCode, referral.referralLink) {
+        "دعوت به استفاده از آفرینُوا (کد معرف: ${referral.visitorCode})\n${referral.referralLink}"
+    }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -89,6 +104,7 @@ fun VisitorReferralClubDialog(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.weight(1f),
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.CardGiftcard,
@@ -103,7 +119,7 @@ fun VisitorReferralClubDialog(
                                 color = ChampagneGoldBright,
                             )
                             Text(
-                                text = referral.visitorName,
+                                text = "${referral.visitorName} • کد: ${referral.visitorCode}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = StoneMuted,
                             )
@@ -116,6 +132,20 @@ fun VisitorReferralClubDialog(
                             tint = StoneMuted,
                         )
                     }
+                }
+
+                Surface(
+                    color = ChampagneGold.copy(alpha = 0.12f),
+                    shape = RoundedCornerShape(10.dp),
+                    border = BorderStroke(0.8.dp, ChampagneGold.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = "آمار زیر صرفاً نمونه نمایشی است؛ ثبت واقعی معرفی و تسویه کمیسیون نیازمند اتصال سرور است.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = ChampagneGoldBright,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    )
                 }
 
                 // Stats Grid
@@ -166,9 +196,14 @@ fun VisitorReferralClubDialog(
                                 Text(stringResource(R.string.referral_commission_earned), style = MaterialTheme.typography.labelSmall, color = StoneMuted)
                             }
                             Text(
-                                text = "${referral.monthlyCommissionToman} ت",
+                                text = "$formattedCommission ت",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = PrivacyMint,
+                            )
+                            Text(
+                                text = "در انتظار نمونه: $formattedPending ت",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = StoneMuted,
                             )
                         }
                     }
@@ -197,29 +232,56 @@ fun VisitorReferralClubDialog(
                     }
                 }
 
-                Button(
-                    onClick = {
-                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                        cm?.setPrimaryClip(ClipData.newPlainText("AfrinovaReferral", referral.referralLink))
-                        Toast.makeText(context, copiedMsg, Toast.LENGTH_SHORT).show()
-                    },
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = ChampagneGoldDim,
-                        contentColor = ChampagneGoldBright,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("copy_referral_link_button"),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.referral_copy_link_btn),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                    )
+                    Button(
+                        onClick = {
+                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                            cm?.setPrimaryClip(ClipData.newPlainText("AfrinovaReferral", referral.referralLink))
+                            Toast.makeText(context, copiedMsg, Toast.LENGTH_SHORT).show()
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ChampagneGoldDim,
+                            contentColor = ChampagneGoldBright,
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("copy_referral_link_button"),
+                    ) {
+                        Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(R.string.referral_copy_link_btn),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_TEXT, shareMessage)
+                            }
+                            runCatching {
+                                context.startActivity(Intent.createChooser(sendIntent, null))
+                            }.onFailure {
+                                Toast.makeText(context, "برنامه‌ای برای اشتراک‌گذاری یافت نشد", Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, ChampagneGold.copy(alpha = 0.5f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = ChampagneGoldBright),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("share_referral_link_button"),
+                    ) {
+                        Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.action_share_photo), modifier = Modifier.size(18.dp))
+                    }
                 }
             }
         }

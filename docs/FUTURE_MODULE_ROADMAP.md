@@ -1,6 +1,6 @@
 # AFRINOVA Future Module Roadmap
 
-> **IMPORTANT NOTICE:** This roadmap formally registers upcoming professional product modules in the AFRINOVA architecture. These modules are **planned future developments** and are **NOT** currently being implemented in the current application release. They do not alter, weaken, or replace any existing verified features.
+> **IMPORTANT NOTICE:** This roadmap formally registers upcoming professional product modules in the AFRINOVA architecture. These modules are strictly **PLANNED** future developments (Status: `PLANNED`) and are **NOT** present in the current production codebase. They do not alter, weaken, or replace any existing verified features. No production source code has been introduced for these concepts.
 
 ---
 

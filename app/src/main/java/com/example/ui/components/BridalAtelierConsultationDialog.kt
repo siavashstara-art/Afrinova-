@@ -221,7 +221,7 @@ fun BridalAtelierConsultationDialog(
                 Button(
                     onClick = {
                         val contractText = buildString {
-                            appendLine("📜 [قرارداد رسمی رزرو و پرو عروس - $shopName]")
+                            appendLine("📜 [پیش‌نویس هماهنگی و انتخاب پکیج عروس - $shopName]")
                             appendLine("══════════════════════════")
                             appendLine("✨ لباس عروس انتخابی: ${selectedDress.title}")
                             appendLine("   - شرح: ${selectedDress.description}")
@@ -229,13 +229,13 @@ fun BridalAtelierConsultationDialog(
                             appendLine("──────────────────────────")
                             appendLine("✨ پکیج خدمات میکاپ و شینیون: ${selectedPackage.title}")
                             appendLine("   - شامل: ${selectedPackage.inclusions}")
-                            appendLine("   - مبلغ پکیج: ${selectedPackage.price}")
+                            appendLine("   - مبلغ تخمینی پکیج: ${selectedPackage.price}")
                             appendLine("──────────────────────────")
                             appendLine("📍 آدرس مزون/سالن: ${profile.address.ifBlank { "تهران / هماهنگی قبلی" }}")
                             appendLine("📞 ساعات پذیرایی: ${profile.receptionHours.ifBlank { "۱۰ صبح الی ۲۰" }}")
                             appendLine("🔗 اینستاگرام: ${profile.instagramHandle.ifBlank { "@royal_bridal" }}")
                             appendLine("══════════════════════════")
-                            appendLine("✅ این قرارداد دیجیتال جهت تأیید نهایی و رزرو تاریخ مراسم در سیستم صادر شد.")
+                            appendLine("ℹ️ این متن یک پیش‌نویس هماهنگی است؛ ثبت نهایی رزرو و قرارداد رسمی پس از تأیید سالن انجام می‌شود.")
                         }.trim()
 
                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager

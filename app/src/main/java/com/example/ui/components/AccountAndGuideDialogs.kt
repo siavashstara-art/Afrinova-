@@ -30,7 +30,7 @@ import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FaceRetouchingNatural
 import androidx.compose.material.icons.rounded.Favorite
@@ -615,7 +615,7 @@ fun PracticalGuideDialog(
                         titleRes = R.string.guide_wf_salon_s4_title,
                         bodyRes = R.string.guide_wf_salon_s4_body,
                         tipRes = R.string.guide_wf_salon_s4_tip,
-                        icon = Icons.Rounded.CompareArrows,
+                        icon = Icons.AutoMirrored.Rounded.CompareArrows,
                         badgeLabel = "قبل و بعد",
                     ),
                 ),

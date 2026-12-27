@@ -10,13 +10,13 @@ AFRINOVA follows a strict **MVVM (Model-View-ViewModel)** and **Repository** pat
 ---
 
 ## 2. Core Shared Engines
-| Engine / Manager | Responsibility | Reusability in Future Modules |
-|---|---|---|
-| **`BrandPrefs` (`BrandPrefs.kt`)** | Manages business identity, custom watermarks, address, working hours, and social media handles. | Used across all marketing and clinic collateral in Module C and future medical exports. |
-| **`StoryRenderer` (`StoryRenderer.kt`)** | High-performance bitmap composition engine for 9:16 vertical stories, frames, and badges. | Reused for publishing promotional posters and clinic announcements in Module C. |
-| **`ImageProcessor` (`ImageProcessor.kt`)** | Pixel-level manipulation engine for privacy blurring, masking, skin tone filtering, and warp mesh. | Reused for anatomical region selection masking and skin touch-up in Modules A and B. |
-| **`AudioMixerEngine` (`AudioMixerEngine.kt`)** | Multi-track audio mixing, background music ducking, and voice timbre modulation. | Reused for clinic promotional video ads and salon reels in Module C. |
-| **`UsageQuotaManager` (`UsageQuotaManager.kt`)** | Tiered rate-limiting and quota management for free vs. professional features. | Reused for gating advanced medical simulation and premium salon templates. |
+| Engine / Manager | Execution Layer | Responsibility | Reusability in Future Modules |
+|---|---|---|---|
+| **`BrandPrefs` (`BrandPrefs.kt`)** | 100% Local (SharedPreferences) | Manages business identity, custom watermarks, address, working hours, and social media handles. | Used across all marketing and clinic collateral in Module C and future medical exports. |
+| **`StoryRenderer` (`StoryRenderer.kt`)** | 100% Local (Canvas / Bitmaps) | High-performance bitmap composition engine for 9:16 vertical stories, frames, and badges. | Reused for publishing promotional posters and clinic announcements in Module C. |
+| **`ImageProcessor` (`ImageProcessor.kt`)** | 100% Local (Pixel manipulation) | Pixel-level manipulation engine for privacy blurring, masking, skin tone filtering, and warp mesh. | Reused for anatomical region selection masking and skin touch-up in Modules A and B. |
+| **`AudioMixerEngine` (`AudioMixerEngine.kt`)** | 100% Local (PCM 16-bit DSP) | Multi-track audio mixing, background music ducking, and voice timbre modulation. | Reused for clinic promotional video ads and salon reels in Module C. |
+| **`UsageQuotaManager` (`UsageQuotaManager.kt`)** | 100% Local (StateFlow / Prefs) | Tiered rate-limiting and quota counters for free vs. professional features (no external billing SDK). | Reused for gating advanced medical simulation and premium salon templates. |
 
 ---
 
