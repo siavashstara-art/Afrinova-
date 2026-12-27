@@ -3,6 +3,7 @@ package com.example.ui
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -35,12 +36,16 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.MovieCreation
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -80,7 +85,9 @@ import com.example.ui.theme.PrivacyMint
 import com.example.ui.theme.SlateCard
 import com.example.ui.theme.StoneMuted
 import com.example.ui.theme.StudioCoral
+import com.example.engine.VoiceLanguage
 import com.example.viewmodel.AdDirectorViewModel
+import com.example.viewmodel.AdTargetFormat
 import com.example.viewmodel.AiAdCampaign
 import kotlinx.coroutines.launch
 
@@ -299,6 +306,67 @@ fun AdDirectorScreen(
                             .testTag("director_brief_input"),
                     )
 
+                    // Target Format Selector (Ad / Story / Reel / Poster)
+                    Text(
+                        text = stringResource(R.string.director_format_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = StoneMuted,
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        AdTargetFormat.entries.forEach { fmt ->
+                            FilterChip(
+                                selected = uiState.targetFormat == fmt,
+                                enabled = !uiState.isGenerating,
+                                onClick = { viewModel.selectTargetFormat(fmt) },
+                                label = {
+                                    Text(
+                                        text = stringResource(fmt.labelRes),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        maxLines = 1,
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = ChampagneGoldDim,
+                                    selectedLabelColor = ChampagneGoldBright,
+                                ),
+                                modifier = Modifier.testTag("director_format_${fmt.name.lowercase()}"),
+                            )
+                        }
+                    }
+
+                    // Script Output Language Selector (Persian / Arabic / English)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        VoiceLanguage.entries.forEach { lang ->
+                            FilterChip(
+                                selected = uiState.scriptLanguage == lang,
+                                enabled = !uiState.isGenerating,
+                                onClick = { viewModel.selectScriptLanguage(lang) },
+                                label = {
+                                    Text(
+                                        text = stringResource(lang.labelRes),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        maxLines = 1,
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = PrivacyMint.copy(alpha = 0.22f),
+                                    selectedLabelColor = PrivacyMint,
+                                ),
+                                modifier = Modifier.testTag("director_lang_${lang.code}"),
+                            )
+                        }
+                    }
+
                     Text(
                         text = stringResource(R.string.director_online_note),
                         style = MaterialTheme.typography.bodySmall,
@@ -332,10 +400,27 @@ fun AdDirectorScreen(
                             Text(stringResource(R.string.director_generate_btn), maxLines = 1)
                         }
                     }
+
+                    // Direct Offline Rule-Based Planner CTA (never consumes AI quota)
+                    OutlinedButton(
+                        onClick = { viewModel.generateOfflineCampaign() },
+                        enabled = !uiState.isGenerating,
+                        border = BorderStroke(1.dp, PrivacyMint.copy(alpha = 0.7f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = PrivacyMint),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("director_offline_button"),
+                    ) {
+                        Icon(Icons.Rounded.Layers, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.director_offline_button), maxLines = 1)
+                    }
                 }
             }
 
-            // Transparent Error Banner
+            // Transparent Error Banner with one-tap offline continuation
             val errText = uiState.errorDynamic ?: uiState.errorRes?.let { stringResource(it) }
             if (errText != null) {
                 Surface(
@@ -344,12 +429,30 @@ fun AdDirectorScreen(
                     border = BorderStroke(0.8.dp, StudioCoral.copy(alpha = 0.45f)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(
-                        text = uiState.errorDynamic?.let { stringResource(R.string.director_error_generic, it) } ?: errText,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = StudioCoral,
+                    Column(
                         modifier = Modifier.padding(12.dp),
-                    )
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = uiState.errorDynamic?.let { stringResource(R.string.director_error_generic, it) } ?: errText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StudioCoral,
+                        )
+                        OutlinedButton(
+                            onClick = { viewModel.generateOfflineCampaign() },
+                            border = BorderStroke(1.dp, PrivacyMint.copy(alpha = 0.7f)),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = PrivacyMint),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("director_continue_offline_button"),
+                        ) {
+                            Icon(Icons.Rounded.Layers, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.action_continue_offline), maxLines = 1)
+                        }
+                    }
                 }
             }
 
@@ -372,13 +475,34 @@ fun AdDirectorScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = ChampagneGoldBright)
+                            Icon(
+                                imageVector = if (uiState.isOfflineResult) Icons.Rounded.Layers else Icons.Rounded.AutoAwesome,
+                                contentDescription = null,
+                                tint = if (uiState.isOfflineResult) PrivacyMint else ChampagneGoldBright,
+                            )
                             Text(
-                                text = stringResource(R.string.director_result_title),
+                                text = stringResource(
+                                    if (uiState.isOfflineResult) R.string.badge_rule_based_offline else R.string.director_result_title,
+                                ),
                                 style = MaterialTheme.typography.titleMedium,
-                                color = ChampagneGoldBright,
+                                color = if (uiState.isOfflineResult) PrivacyMint else ChampagneGoldBright,
                                 fontWeight = FontWeight.Bold,
                             )
+                        }
+
+                        if (uiState.isOfflineResult && !uiState.offlineNote.isNullOrBlank()) {
+                            Surface(
+                                color = PrivacyMint.copy(alpha = 0.12f),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(
+                                    text = uiState.offlineNote!!,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = PrivacyMint,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                )
+                            }
                         }
 
                         DirectorInfoBlock(stringResource(R.string.director_label_headline), campaign.headline)
@@ -460,30 +584,69 @@ fun AdDirectorScreen(
                             Text(stringResource(R.string.director_send_story), maxLines = 1)
                         }
 
-                        OutlinedButton(
-                            onClick = {
-                                val clipText = buildString {
-                                    appendLine(campaign.voiceoverScript)
-                                    if (campaign.hashtags.isNotBlank()) {
-                                        appendLine()
-                                        append(campaign.hashtags)
-                                    }
-                                }
-                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                cm?.setPrimaryClip(ClipData.newPlainText("AfrinovaScript", clipText))
-                                scope.launch { snackbarHostState.showSnackbar(copiedMsg) }
-                            },
-                            border = BorderStroke(1.dp, HairlineBorder),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = IvoryText),
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
-                                .testTag("director_copy_script"),
+                        val shareTitle = stringResource(R.string.director_share_script)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(stringResource(R.string.director_copy_script), maxLines = 1)
+                            OutlinedButton(
+                                onClick = {
+                                    val clipText = buildString {
+                                        appendLine(campaign.voiceoverScript)
+                                        if (campaign.hashtags.isNotBlank()) {
+                                            appendLine()
+                                            append(campaign.hashtags)
+                                        }
+                                    }
+                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                    cm?.setPrimaryClip(ClipData.newPlainText("AfrinovaScript", clipText))
+                                    scope.launch { snackbarHostState.showSnackbar(copiedMsg) }
+                                },
+                                border = BorderStroke(1.dp, HairlineBorder),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = IvoryText),
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("director_copy_script"),
+                            ) {
+                                Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(stringResource(R.string.director_copy_script), maxLines = 1)
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    val shareBody = buildString {
+                                        appendLine(campaign.headline)
+                                        if (campaign.cta.isNotBlank()) appendLine(campaign.cta)
+                                        appendLine()
+                                        appendLine(campaign.voiceoverScript)
+                                        if (campaign.hashtags.isNotBlank()) {
+                                            appendLine()
+                                            append(campaign.hashtags)
+                                        }
+                                    }
+                                    try {
+                                        val send = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_TEXT, shareBody)
+                                        }
+                                        context.startActivity(Intent.createChooser(send, shareTitle))
+                                    } catch (_: Exception) {
+                                    }
+                                },
+                                border = BorderStroke(1.dp, ChampagneGold.copy(alpha = 0.7f)),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = ChampagneGoldBright),
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("director_share_script"),
+                            ) {
+                                Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(shareTitle, maxLines = 1)
+                            }
                         }
                     }
                 }

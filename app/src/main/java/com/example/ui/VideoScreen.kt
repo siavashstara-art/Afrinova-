@@ -68,18 +68,22 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.engine.BrandPrefs
+import com.example.engine.QuotaFeature
 import com.example.model.VideoCoverStyle
 import com.example.ui.components.AiProcessingOverlay
 import com.example.ui.components.BackgroundControls
 import com.example.ui.components.ColorSwatchStrip
 import com.example.ui.components.CompactModeChip
 import com.example.ui.components.LabeledSlider
+import com.example.ui.components.ProOnlyVideoBanner
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldDim
 import com.example.ui.theme.CharcoalSurface
@@ -158,6 +162,10 @@ fun VideoStudioScreen(
                     color = StoneMuted,
                     textAlign = TextAlign.Center,
                 )
+                if (!BrandPrefs.isProActive(LocalContext.current)) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    ProOnlyVideoBanner(feature = QuotaFeature.VIDEO)
+                }
                 Spacer(modifier = Modifier.height(24.dp))
                 Button(
                     onClick = {

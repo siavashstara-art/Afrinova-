@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.GridOn
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.LocalFlorist
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Send
@@ -78,9 +80,11 @@ import com.example.model.AvatarFacePrivacy
 import com.example.model.AvatarGender
 import com.example.model.AvatarSkinTone
 import com.example.model.StudioBackgroundPresets
+import com.example.ui.components.AfarineshHeroAndBeautyCard
 import com.example.ui.components.AiErrorBanner
 import com.example.ui.components.AiProcessingOverlay
 import com.example.ui.components.CompactModeChip
+import com.example.ui.components.WholesaleCatalogAndCaptionCard
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldDim
 import com.example.ui.theme.CharcoalSurface
@@ -88,6 +92,7 @@ import com.example.ui.theme.GraphiteElevated
 import com.example.ui.theme.HairlineBorder
 import com.example.ui.theme.IvoryText
 import com.example.ui.theme.ObsidianCanvas
+import com.example.ui.theme.PrivacyMint
 import com.example.ui.theme.SlateCard
 import com.example.ui.theme.StoneMuted
 import com.example.viewmodel.AvatarViewModel
@@ -134,6 +139,18 @@ fun AvatarStudioScreen(
                     color = StoneMuted,
                 )
             }
+
+            // Ms. Afarinesh Flagship Hero Portrait & Styling Studio Controls
+            AfarineshHeroAndBeautyCard(
+                uiState = uiState,
+                onSelectWardrobe = viewModel::selectWardrobePreset,
+                onSelectEyeLens = viewModel::selectEyeLens,
+                onSelectMakeup = viewModel::selectMakeupStyle,
+                onSelectHairStyle = viewModel::selectHairStyle,
+                onSelectHairColor = viewModel::selectHairColor,
+                onSkinGlowChange = viewModel::updateSkinGlowAdjust,
+                onSilhouetteChange = viewModel::updateSilhouetteElongate,
+            )
 
             // Avatar Profile Card (Gender, Body Type, Skin Tone)
             Surface(
@@ -539,12 +556,55 @@ fun AvatarStudioScreen(
                 }
             }
 
+            // Wholesale / Retail Catalog Builder & Ready-to-Post Sales Caption
+            val generatedCaption = remember(
+                uiState.posterBrand,
+                uiState.posterPrice,
+                uiState.posterTagline,
+                uiState.posterDiscountTag,
+                uiState.catalogOverlay,
+                uiState.gender,
+                uiState.wardrobePreset,
+                uiState.selectedBgPresetId,
+            ) {
+                viewModel.buildSalesCaption()
+            }
+            WholesaleCatalogAndCaptionCard(
+                catalog = uiState.catalogOverlay,
+                generatedCaption = generatedCaption,
+                onEnabledChange = viewModel::setCatalogEnabled,
+                onProductCodeChange = viewModel::updateCatalogProductCode,
+                onSizeRangeChange = viewModel::updateCatalogSizeRange,
+                onWholesalePriceChange = viewModel::updateCatalogWholesalePrice,
+                onAntiCopyContactChange = viewModel::updateCatalogAntiCopyContact,
+                onShippingNoteChange = viewModel::updateCatalogShippingNote,
+                onToggleColorSwatch = viewModel::toggleCatalogColorSwatch,
+                onCaptionCopied = viewModel::notifyCaptionCopied,
+            )
+
             if (!uiState.errorMessage.isNullOrBlank()) {
                 AiErrorBanner(
                     message = uiState.errorMessage!!,
                     onRetry = viewModel::generateAvatar,
                     onDismiss = viewModel::dismissError,
                 )
+                OutlinedButton(
+                    onClick = { viewModel.generateOfflineAvatar() },
+                    enabled = !uiState.isGenerating,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("avatar_continue_offline_button"),
+                ) {
+                    Icon(Icons.Rounded.Layers, contentDescription = null, tint = PrivacyMint, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.action_continue_offline),
+                        color = PrivacyMint,
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
             }
 
             Button(
@@ -563,6 +623,40 @@ fun AvatarStudioScreen(
                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.action_generate_avatar), style = MaterialTheme.typography.titleSmall)
+            }
+
+            // Home Self-Modeling Privacy Note Card
+            Surface(
+                color = PrivacyMint.copy(alpha = 0.12f),
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(0.8.dp, PrivacyMint.copy(alpha = 0.35f)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(R.string.privacy_self_modeling_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = PrivacyMint,
+                    modifier = Modifier.padding(12.dp),
+                )
+            }
+
+            // Direct Offline Layered Avatar Composite (never consumes AI quota)
+            OutlinedButton(
+                onClick = { viewModel.generateOfflineAvatar() },
+                enabled = !uiState.isGenerating,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("avatar_offline_button"),
+            ) {
+                Icon(Icons.Rounded.Layers, contentDescription = null, tint = PrivacyMint, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.avatar_offline_button),
+                    color = PrivacyMint,
+                    style = MaterialTheme.typography.labelLarge,
+                )
             }
 
             // Generated Avatar & Poster Preview + Telegram / Instagram Stories Share
@@ -603,6 +697,21 @@ fun AvatarStudioScreen(
                         }
 
                         if (!uiState.isGenerating && uiState.finalPreviewBitmap != null) {
+                            if (uiState.isOfflineResult) {
+                                Surface(
+                                    color = PrivacyMint.copy(alpha = 0.14f),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        text = uiState.offlineNote?.takeIf { it.isNotBlank() }
+                                            ?: stringResource(R.string.badge_layered_offline),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = PrivacyMint,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    )
+                                }
+                            }
                             val bmp = uiState.finalPreviewBitmap!!
                             Row(
                                 modifier = Modifier.fillMaxWidth(),

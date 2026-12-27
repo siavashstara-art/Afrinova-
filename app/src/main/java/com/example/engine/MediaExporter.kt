@@ -197,14 +197,17 @@ object MediaExporter {
         template: com.example.model.PosterTemplate = com.example.model.PosterTemplate.ROYAL_GOLD,
         discountTag: String = "",
         watermarkText: String = "",
+        catalogSpecs: com.example.model.CatalogOverlaySpecs = com.example.model.CatalogOverlaySpecs(),
     ): Bitmap {
         val out = source.copy(Bitmap.Config.ARGB_8888, true)
         val w = out.width
         val h = out.height
         val canvas = android.graphics.Canvas(out)
 
+        val activeCatalog = catalogSpecs.takeIf { it.enabled && it.hasAnyContent }
         val hasAny = brandName.isNotBlank() || priceText.isNotBlank() ||
-            tagline.isNotBlank() || discountTag.isNotBlank() || watermarkText.isNotBlank()
+            tagline.isNotBlank() || discountTag.isNotBlank() ||
+            watermarkText.isNotBlank() || activeCatalog != null
         if (!hasAny) return out
 
         val typeface = try {
@@ -267,9 +270,41 @@ object MediaExporter {
             }
         }
 
-        // Bottom vignette gradient when any bottom text is present
-        if (brandName.isNotBlank() || priceText.isNotBlank() || tagline.isNotBlank()) {
-            val gradTop = h * 0.58f
+        // Optional anti-copy repeating diagonal merchant watermark across the photo area
+        val antiCopy = activeCatalog?.antiCopyContact?.trim().orEmpty()
+        if (antiCopy.isNotBlank()) {
+            val wmTextPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                this.typeface = typeface
+                textSize = (w * 0.036f).coerceIn(16f, 40f)
+                color = android.graphics.Color.argb(58, 255, 250, 240)
+                textAlign = android.graphics.Paint.Align.CENTER
+                setShadowLayer(2f, 0f, 1f, android.graphics.Color.argb(45, 0, 0, 0))
+            }
+            canvas.save()
+            canvas.rotate(-26f, w * 0.5f, h * 0.45f)
+            val stepX = (w * 0.54f).coerceAtLeast(180f)
+            val stepY = (h * 0.22f).coerceAtLeast(120f)
+            var y = -h * 0.1f
+            while (y < h * 1.15f) {
+                var x = -w * 0.2f
+                while (x < w * 1.3f) {
+                    canvas.drawText(antiCopy, x, y, wmTextPaint)
+                    x += stepX
+                }
+                y += stepY
+            }
+            canvas.restore()
+        }
+
+        // Bottom vignette gradient when any bottom text or catalog detail is present
+        val hasBottomCatalog = activeCatalog != null && (
+            activeCatalog.sizeRange.isNotBlank() ||
+                activeCatalog.wholesalePrice.isNotBlank() ||
+                activeCatalog.shippingNote.isNotBlank() ||
+                activeCatalog.colorSwatches.isNotEmpty()
+            )
+        if (brandName.isNotBlank() || priceText.isNotBlank() || tagline.isNotBlank() || hasBottomCatalog) {
+            val gradTop = if (hasBottomCatalog) h * 0.48f else h * 0.58f
             val bgPaint = android.graphics.Paint().apply {
                 shader = android.graphics.LinearGradient(
                     0f, gradTop, 0f, h.toFloat(),
@@ -362,7 +397,50 @@ object MediaExporter {
             drawWatermarkBadge(context, canvas, watermarkText)
         }
 
-        var cursorY = h - h * 0.055f
+        // Optional product code chip (positioned cleanly below the top-left watermark badge)
+        val prodCode = activeCatalog?.productCode?.trim().orEmpty()
+        if (prodCode.isNotBlank()) {
+            val codeLabel = "کد: $prodCode"
+            val cSize = (w * 0.032f).coerceIn(14f, 34f)
+            textPaint.textSize = cSize
+            val ctw = textPaint.measureText(codeLabel)
+            val cPadH = cSize * 0.7f
+            val cPillH = cSize * 1.55f
+            val leftEdge = inset * 1.35f
+            val topEdge = if (watermarkText.isNotBlank()) inset * 3.85f else inset * 1.45f
+            val codeRect = android.graphics.RectF(
+                leftEdge,
+                topEdge,
+                (leftEdge + ctw + cPadH * 2f).coerceAtMost(w * 0.48f),
+                topEdge + cPillH,
+            )
+            val codeBg = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = android.graphics.Color.argb(195, 16, 16, 20)
+                style = android.graphics.Paint.Style.FILL
+            }
+            val codeStroke = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = borderColor
+                style = android.graphics.Paint.Style.STROKE
+                strokeWidth = (w * 0.0026f).coerceAtLeast(1.4f)
+            }
+            canvas.drawRoundRect(codeRect, cPillH * 0.35f, cPillH * 0.35f, codeBg)
+            canvas.drawRoundRect(codeRect, cPillH * 0.35f, cPillH * 0.35f, codeStroke)
+            textPaint.color = android.graphics.Color.rgb(245, 224, 184)
+            canvas.drawText(codeLabel, codeRect.centerX(), codeRect.centerY() + cSize * 0.34f, textPaint)
+        }
+
+        var cursorY = h - h * 0.052f
+
+        // Optional shipping / wholesale note at the very bottom
+        val shippingNote = activeCatalog?.shippingNote?.trim().orEmpty()
+        if (shippingNote.isNotBlank()) {
+            textPaint.color = taglineColor
+            textPaint.alpha = 215
+            textPaint.textSize = fitTextSize(shippingNote, (w * 0.028f).coerceIn(13f, 30f), 12f)
+            canvas.drawText(shippingNote, w * 0.5f, cursorY, textPaint)
+            textPaint.alpha = 255
+            cursorY -= textPaint.textSize * 1.6f
+        }
 
         // Tagline / Instagram & Telegram handle
         if (tagline.isNotBlank()) {
@@ -402,7 +480,45 @@ object MediaExporter {
                 canvas.drawRoundRect(pillRect, pillH * 0.5f, pillH * 0.5f, pillStroke)
             }
             canvas.drawText(p, w * 0.5f, cursorY, textPaint)
-            cursorY -= pillH * 1.25f
+            cursorY -= pillH * 1.18f
+        }
+
+        // Optional Size & Wholesale spec line
+        val specParts = buildList {
+            activeCatalog?.sizeRange?.trim()?.takeIf { it.isNotBlank() }?.let { add("سایز: $it") }
+            activeCatalog?.wholesalePrice?.trim()?.takeIf { it.isNotBlank() }?.let { add("عمده: $it") }
+        }
+        if (specParts.isNotEmpty()) {
+            val specLine = specParts.joinToString("  •  ")
+            textPaint.color = brandColor
+            textPaint.textSize = fitTextSize(specLine, (w * 0.032f).coerceIn(14f, 34f), 12f)
+            canvas.drawText(specLine, w * 0.5f, cursorY, textPaint)
+            cursorY -= textPaint.textSize * 1.65f
+        }
+
+        // Optional color swatch dots row
+        val swatches = activeCatalog?.colorSwatches?.toList().orEmpty()
+        if (swatches.isNotEmpty()) {
+            val dotRadius = (w * 0.019f).coerceIn(8f, 20f)
+            val gap = dotRadius * 0.9f
+            val totalW = swatches.size * dotRadius * 2f + (swatches.size - 1) * gap
+            var cx = w * 0.5f - totalW * 0.5f + dotRadius
+            val cy = cursorY - dotRadius * 0.8f
+            val dotPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                style = android.graphics.Paint.Style.FILL
+            }
+            val dotStroke = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = android.graphics.Color.argb(225, 240, 224, 194)
+                style = android.graphics.Paint.Style.STROKE
+                strokeWidth = (w * 0.0028f).coerceAtLeast(1.4f)
+            }
+            swatches.forEach { swatch ->
+                dotPaint.color = swatch.argb
+                canvas.drawCircle(cx, cy, dotRadius, dotPaint)
+                canvas.drawCircle(cx, cy, dotRadius, dotStroke)
+                cx += dotRadius * 2f + gap
+            }
+            cursorY -= dotRadius * 2.9f
         }
 
         // Brand / Shop headline

@@ -125,8 +125,20 @@ class ExampleRobolectricTest {
         assertTrue(com.example.engine.UsageQuotaManager.paywallVisible.value)
         assertEquals(com.example.engine.QuotaFeature.WEDDING, com.example.engine.UsageQuotaManager.paywallFeature.value)
 
-        // Every other feature: strictly 2 free uses
-        val others = com.example.engine.QuotaFeature.entries.filterNot { it == com.example.engine.QuotaFeature.WEDDING }
+        // Video & Reel exports: strictly Pro-only (0 free uses)
+        listOf(com.example.engine.QuotaFeature.VIDEO, com.example.engine.QuotaFeature.REEL).forEach { proFeature ->
+            com.example.engine.UsageQuotaManager.dismissPaywall()
+            assertTrue(proFeature.isProOnly)
+            assertEquals(0, com.example.engine.UsageQuotaManager.getRemaining(context, proFeature))
+            assertFalse(com.example.engine.UsageQuotaManager.requireOrPrompt(context, proFeature))
+            assertTrue(com.example.engine.UsageQuotaManager.paywallVisible.value)
+            assertEquals(proFeature, com.example.engine.UsageQuotaManager.paywallFeature.value)
+        }
+
+        // Every other non-video feature: strictly 2 free uses
+        val others = com.example.engine.QuotaFeature.entries.filterNot {
+            it == com.example.engine.QuotaFeature.WEDDING || it.isProOnly
+        }
         assertTrue(others.isNotEmpty())
         others.forEach { feature ->
             com.example.engine.UsageQuotaManager.dismissPaywall()

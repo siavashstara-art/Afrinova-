@@ -48,6 +48,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.engine.CappedSubscriptionPlans
 import com.example.engine.QuotaFeature
+import com.example.engine.StarterCreditPacks
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
 import com.example.ui.theme.ChampagneGoldDim
@@ -110,7 +111,11 @@ fun QuotaPaywallDialog(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(
-                                if (blockedFeature != null) R.string.quota_paywall_title else R.string.quota_overview_title,
+                                when {
+                                    blockedFeature?.isProOnly == true -> R.string.pro_only_paywall_title
+                                    blockedFeature != null -> R.string.quota_paywall_title
+                                    else -> R.string.quota_overview_title
+                                },
                             ),
                             style = MaterialTheme.typography.titleMedium,
                             color = ChampagneGoldBright,
@@ -445,6 +450,57 @@ fun QuotaPaywallDialog(
                             style = MaterialTheme.typography.labelSmall,
                             color = StoneMuted,
                             textAlign = TextAlign.Start,
+                        )
+                    }
+                }
+
+                // Low-friction credit pack alternatives (pre-launch estimate)
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color(0xFF131217),
+                    border = BorderStroke(0.8.dp, PrivacyMint.copy(alpha = 0.45f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("credit_packs_preview_card"),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.credit_packs_title),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = PrivacyMint,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        StarterCreditPacks.forEach { pack ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(pack.labelRes),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = IvoryText,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text = stringResource(
+                                        R.string.credit_pack_item_label,
+                                        pack.aiCredits,
+                                        pack.priceIranToman,
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = ChampagneGoldBright,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
+                        }
+                        Text(
+                            text = stringResource(R.string.credit_packs_note),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = StoneMuted,
                         )
                     }
                 }

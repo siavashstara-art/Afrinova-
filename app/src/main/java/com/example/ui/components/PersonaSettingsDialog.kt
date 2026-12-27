@@ -26,12 +26,18 @@ import androidx.compose.material.icons.rounded.FaceRetouchingNatural
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.MovieFilter
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Storefront
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -63,6 +69,8 @@ import com.example.R
 import com.example.engine.BrandPrefs
 import com.example.model.BusinessPersona
 import com.example.model.StudioTab
+import com.example.offline.models.PrivacyMode
+import com.example.offline.privacy.PrivacyModeStore
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
 import com.example.ui.theme.ChampagneGoldDim
@@ -396,6 +404,8 @@ fun PersonaSettingsDialog(
     var isAgentActive by remember { mutableStateOf(BrandPrefs.isAgentActivated(context)) }
     var agentMessage by remember { mutableStateOf<String?>(null) }
     var agentSuccess by remember { mutableStateOf(isAgentActive) }
+    var selectedPrivacyMode by remember { mutableStateOf(PrivacyModeStore.getMode(context)) }
+    var cloudUploadConsent by remember { mutableStateOf(PrivacyModeStore.getConsent(context).allowCloudImageUpload) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -635,6 +645,109 @@ fun PersonaSettingsDialog(
                     )
                 }
 
+                // Dual Online/Offline Privacy Mode Selector
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color(0xFF131217),
+                    border = BorderStroke(0.9.dp, PrivacyMint.copy(alpha = 0.55f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Shield,
+                                contentDescription = null,
+                                tint = PrivacyMint,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = stringResource(R.string.privacy_mode_section_title),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = PrivacyMint,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            listOf(
+                                Triple(PrivacyMode.FULL_OFFLINE, R.string.privacy_mode_full_offline, Icons.Rounded.CloudOff),
+                                Triple(PrivacyMode.HYBRID, R.string.privacy_mode_hybrid, Icons.Rounded.Sync),
+                                Triple(PrivacyMode.FULL_ONLINE, R.string.privacy_mode_full_online, Icons.Rounded.CloudDone),
+                            ).forEach { (mode, labelRes, icon) ->
+                                FilterChip(
+                                    selected = selectedPrivacyMode == mode,
+                                    onClick = { selectedPrivacyMode = mode },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = icon,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp),
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            text = stringResource(labelRes),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            maxLines = 1,
+                                        )
+                                    },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = PrivacyMint.copy(alpha = 0.22f),
+                                        selectedLabelColor = PrivacyMint,
+                                        selectedLeadingIconColor = PrivacyMint,
+                                    ),
+                                    modifier = Modifier.testTag("privacy_mode_chip_${mode.name.lowercase()}"),
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.privacy_cloud_consent_toggle),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (selectedPrivacyMode == PrivacyMode.FULL_OFFLINE) StoneMuted else IvoryText,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Switch(
+                                checked = cloudUploadConsent && selectedPrivacyMode != PrivacyMode.FULL_OFFLINE,
+                                enabled = selectedPrivacyMode != PrivacyMode.FULL_OFFLINE,
+                                onCheckedChange = { cloudUploadConsent = it },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = Color(0xFF0A0A0D),
+                                    checkedTrackColor = PrivacyMint,
+                                ),
+                                modifier = Modifier.testTag("privacy_cloud_consent_switch"),
+                            )
+                        }
+
+                        val noticeRes = when (selectedPrivacyMode) {
+                            PrivacyMode.FULL_OFFLINE -> R.string.privacy_notice_full_offline
+                            PrivacyMode.HYBRID -> R.string.privacy_notice_hybrid
+                            PrivacyMode.FULL_ONLINE -> R.string.privacy_notice_full_online
+                        }
+                        Text(
+                            text = stringResource(noticeRes),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = StoneMuted,
+                        )
+                    }
+                }
+
                 // Media Agent / Representative Activation Code Box (Exclusive lock for authorized installations)
                 Surface(
                     shape = RoundedCornerShape(14.dp),
@@ -700,7 +813,7 @@ fun PersonaSettingsDialog(
                                         agentMessage = if (ok) {
                                             context.getString(R.string.agent_msg_success)
                                         } else {
-                                            context.getString(R.string.agent_msg_invalid)
+                                            context.getString(R.string.agent_msg_server_required)
                                         }
                                     },
                                     shape = RoundedCornerShape(12.dp),
@@ -770,7 +883,13 @@ fun PersonaSettingsDialog(
                             businessHours,
                             businessSocial,
                         )
-                        // 4. Update active persona in HomeScreen, apply experience mode rules and navigate
+                        // 4. Persist dual Online/Offline engine privacy mode and cloud upload consent
+                        PrivacyModeStore.setMode(context, selectedPrivacyMode)
+                        PrivacyModeStore.setCloudConsent(
+                            context,
+                            cloudUploadConsent && selectedPrivacyMode != PrivacyMode.FULL_OFFLINE,
+                        )
+                        // 5. Update active persona in HomeScreen, apply experience mode rules and navigate
                         onSave(selectedPersona, brandName.trim(), watermarkEnabled && brandName.isNotBlank())
                     },
                     shape = RoundedCornerShape(14.dp),

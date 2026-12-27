@@ -83,6 +83,10 @@ import com.example.ui.theme.PrivacyMint
 import com.example.ui.theme.SlateCard
 import com.example.ui.theme.StoneMuted
 import com.example.ui.theme.StudioCoral
+import com.example.engine.BrandPrefs
+import com.example.engine.QuotaFeature
+import com.example.ui.components.ProOnlyVideoBanner
+import com.example.ui.components.VoiceStudioCard
 import com.example.viewmodel.ReelAudioSource
 import com.example.viewmodel.ReelViewModel
 import java.util.Locale
@@ -137,6 +141,10 @@ fun ReelStudioScreen(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.reel_title), style = MaterialTheme.typography.titleLarge, color = IvoryText)
                 Text(stringResource(R.string.reel_subtitle), style = MaterialTheme.typography.bodySmall, color = StoneMuted)
+            }
+
+            if (!BrandPrefs.isProActive(context)) {
+                ProOnlyVideoBanner(feature = QuotaFeature.REEL)
             }
 
             Button(
@@ -508,6 +516,24 @@ fun ReelStudioScreen(
                             )
                         }
                     }
+
+                    // Premium Multilingual Native Voice Studio (Persian / Arabic / English)
+                    VoiceStudioCard(
+                        scriptText = uiState.voiceScriptDraft.ifBlank { uiState.aiVoiceoverScript },
+                        selectedPreset = uiState.voiceDialectPreset,
+                        selectedPersona = uiState.voicePersona,
+                        selectedTone = uiState.voiceToneStyle,
+                        isSynthesizing = uiState.isSynthesizingVoice,
+                        lastVoiceBadge = uiState.generatedVoiceBadge,
+                        lastVoiceError = uiState.voiceErrorText,
+                        onScriptChange = viewModel::updateVoiceScriptDraft,
+                        onSelectPreset = viewModel::selectVoiceDialect,
+                        onSelectPersona = viewModel::selectVoicePersona,
+                        onSelectTone = viewModel::selectVoiceTone,
+                        onGenerateOnline = viewModel::generateOnlineVoiceover,
+                        onGenerateOffline = viewModel::generateOfflineVoiceover,
+                        onAutoDetectDialect = viewModel::autoDetectVoiceDialect,
+                    )
                 }
             }
 

@@ -89,7 +89,20 @@ object ReelExporter {
                     )
                     if (ok) tempMixedAudio else audioFile
                 }
-                audioFile != null && audioFile.exists() -> audioFile
+                audioFile != null && audioFile.exists() -> {
+                    val lower = audioFile.name.lowercase()
+                    if (lower.endsWith(".m4a") || lower.endsWith(".aac") || lower.endsWith(".mp4")) {
+                        audioFile
+                    } else {
+                        val ok = AudioMixerEngine.transcodeFileAudioToM4a(
+                            context = context,
+                            sourceFile = audioFile,
+                            maxDurationMs = totalDurationMs,
+                            outputFile = tempMixedAudio,
+                        )
+                        if (ok) tempMixedAudio else null
+                    }
+                }
                 audioUri != null -> {
                     if (AudioMixerEngine.isAacAudioTrack(context, audioUri)) {
                         null

@@ -15,7 +15,15 @@ import androidx.lifecycle.viewModelScope
 import com.example.R
 import com.example.engine.BrandPrefs
 import com.example.engine.ImageProcessor
+import com.example.engine.MultilingualVoiceEngine
 import com.example.engine.ReelExporter
+import com.example.engine.VoiceBlockReason
+import com.example.engine.VoiceDialectPreset
+import com.example.engine.VoiceEngineSource
+import com.example.engine.VoicePersona
+import com.example.engine.VoiceSynthesisResult
+import com.example.engine.VoiceTextNormalizer
+import com.example.engine.VoiceToneStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -64,6 +72,13 @@ data class ReelUiState(
     val statusMessageRes: Int? = null,
     val aiVoiceoverScript: String = "",
     val aiMusicMood: String = "",
+    val voiceScriptDraft: String = "",
+    val voiceDialectPreset: VoiceDialectPreset = VoiceDialectPreset.FA_IR,
+    val voicePersona: VoicePersona = VoicePersona.SULAFAT,
+    val voiceToneStyle: VoiceToneStyle = VoiceToneStyle.COMMERCIAL_WARM,
+    val isSynthesizingVoice: Boolean = false,
+    val generatedVoiceBadge: String? = null,
+    val voiceErrorText: String? = null,
 )
 
 class ReelViewModel(application: Application) : AndroidViewModel(application) {
@@ -121,6 +136,15 @@ class ReelViewModel(application: Application) : AndroidViewModel(application) {
                 secondsPerSlide = secondsPerSlide.coerceIn(2, 6),
                 aiVoiceoverScript = voiceoverScript,
                 aiMusicMood = musicMood,
+                voiceScriptDraft = if (voiceoverScript.isNotBlank()) voiceoverScript else it.voiceScriptDraft,
+                voiceDialectPreset = if (voiceoverScript.isNotBlank()) {
+                    VoiceTextNormalizer.detectPreferredPreset(
+                        voiceoverScript,
+                        getApplication<Application>().resources.configuration.locales.get(0)?.toLanguageTag().orEmpty(),
+                    )
+                } else {
+                    it.voiceDialectPreset
+                },
                 exportedVideoUri = null,
             )
         }
@@ -182,6 +206,133 @@ class ReelViewModel(application: Application) : AndroidViewModel(application) {
     fun selectAudioSource(source: ReelAudioSource) {
         stopAudioPlayback()
         _uiState.update { it.copy(audioSource = source) }
+    }
+
+    fun updateVoiceScriptDraft(text: String) {
+        _uiState.update { it.copy(voiceScriptDraft = text.take(1800), voiceErrorText = null) }
+    }
+
+    fun selectVoiceDialect(preset: VoiceDialectPreset) {
+        _uiState.update { it.copy(voiceDialectPreset = preset, voiceErrorText = null) }
+    }
+
+    fun selectVoicePersona(persona: VoicePersona) {
+        _uiState.update { it.copy(voicePersona = persona) }
+    }
+
+    fun selectVoiceTone(tone: VoiceToneStyle) {
+        _uiState.update { it.copy(voiceToneStyle = tone) }
+    }
+
+    fun autoDetectVoiceDialect() {
+        val current = _uiState.value
+        val sample = current.voiceScriptDraft.ifBlank { current.aiVoiceoverScript }
+        val appTag = getApplication<Application>().resources.configuration.locales.get(0)?.toLanguageTag().orEmpty()
+        val detected = VoiceTextNormalizer.detectPreferredPreset(sample, appTag)
+        _uiState.update { it.copy(voiceDialectPreset = detected, voiceErrorText = null) }
+    }
+
+    fun generateOnlineVoiceover() {
+        val state = _uiState.value
+        if (state.isSynthesizingVoice) return
+        val script = state.voiceScriptDraft.ifBlank { state.aiVoiceoverScript }.trim()
+        if (script.isEmpty()) {
+            _uiState.update { it.copy(voiceErrorText = getApplication<Application>().getString(R.string.voice_err_empty_text)) }
+            return
+        }
+        val app = getApplication<Application>()
+        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(app, com.example.engine.QuotaFeature.VOICE_TTS)) {
+            return
+        }
+        stopAudioPlayback()
+        _uiState.update { it.copy(isSynthesizingVoice = true, voiceErrorText = null) }
+        viewModelScope.launch {
+            val result = MultilingualVoiceEngine.synthesizeOnlineStudio(
+                context = getApplication(),
+                rawText = script,
+                preset = state.voiceDialectPreset,
+                persona = state.voicePersona,
+                tone = state.voiceToneStyle,
+            )
+            applyVoiceSynthesisResult(result)
+        }
+    }
+
+    fun generateOfflineVoiceover() {
+        val state = _uiState.value
+        if (state.isSynthesizingVoice) return
+        val script = state.voiceScriptDraft.ifBlank { state.aiVoiceoverScript }.trim()
+        if (script.isEmpty()) {
+            _uiState.update { it.copy(voiceErrorText = getApplication<Application>().getString(R.string.voice_err_empty_text)) }
+            return
+        }
+        stopAudioPlayback()
+        _uiState.update { it.copy(isSynthesizingVoice = true, voiceErrorText = null) }
+        viewModelScope.launch {
+            val result = MultilingualVoiceEngine.synthesizeOfflineDevice(
+                context = getApplication(),
+                rawText = script,
+                preset = state.voiceDialectPreset,
+                tone = state.voiceToneStyle,
+            )
+            applyVoiceSynthesisResult(result)
+        }
+    }
+
+    private fun applyVoiceSynthesisResult(result: VoiceSynthesisResult) {
+        val app = getApplication<Application>()
+        when (result) {
+            is VoiceSynthesisResult.Success -> {
+                val outFile = File(result.wavFilePath)
+                if (outFile.exists() && outFile.length() > 0L) {
+                    voiceFile?.delete()
+                    voiceFile = outFile
+                }
+                if (result.source == VoiceEngineSource.GEMINI_STUDIO_TTS || result.source == VoiceEngineSource.GEMINI_LITE_TTS) {
+                    com.example.engine.UsageQuotaManager.recordSuccess(app, com.example.engine.QuotaFeature.VOICE_TTS)
+                }
+                val sourceLabel = when (result.source) {
+                    VoiceEngineSource.GEMINI_STUDIO_TTS -> app.getString(R.string.voice_badge_gemini_studio)
+                    VoiceEngineSource.GEMINI_LITE_TTS -> app.getString(R.string.voice_badge_gemini_lite)
+                    VoiceEngineSource.DEVICE_OFFLINE_TTS -> app.getString(R.string.voice_badge_device_offline)
+                }
+                val badge = "$sourceLabel · ${result.voiceQualityNote.orEmpty()} (${result.durationSec}s)"
+                _uiState.update {
+                    it.copy(
+                        isSynthesizingVoice = false,
+                        hasRecordedVoice = true,
+                        voiceDurationSec = result.durationSec,
+                        audioSource = if (it.musicUri != null) ReelAudioSource.MIXED else ReelAudioSource.VOICE,
+                        generatedVoiceBadge = badge,
+                        voiceErrorText = null,
+                        statusMessageRes = R.string.voice_ready_toast,
+                    )
+                }
+            }
+            is VoiceSynthesisResult.Blocked -> {
+                val res = when (result.reason) {
+                    VoiceBlockReason.EMPTY_TEXT -> R.string.voice_err_empty_text
+                    VoiceBlockReason.PRIVACY_FULL_OFFLINE -> R.string.voice_blocked_full_offline
+                    VoiceBlockReason.MISSING_CONSENT -> R.string.voice_blocked_no_consent
+                    VoiceBlockReason.NO_NETWORK -> R.string.voice_blocked_no_network
+                    VoiceBlockReason.NONE -> R.string.voice_err_generic
+                }
+                _uiState.update { it.copy(isSynthesizingVoice = false, voiceErrorText = app.getString(res)) }
+            }
+            is VoiceSynthesisResult.MissingOfflineVoice -> {
+                val dialectName = app.getString(result.preset.labelRes)
+                _uiState.update {
+                    it.copy(
+                        isSynthesizingVoice = false,
+                        voiceErrorText = app.getString(R.string.voice_missing_offline_pack, dialectName),
+                    )
+                }
+            }
+            is VoiceSynthesisResult.Error -> {
+                val msg = result.message ?: app.getString(result.messageRes ?: R.string.voice_err_generic)
+                _uiState.update { it.copy(isSynthesizingVoice = false, voiceErrorText = msg) }
+            }
+        }
     }
 
     fun setMusicUri(uri: Uri) {
@@ -377,7 +528,7 @@ class ReelViewModel(application: Application) : AndroidViewModel(application) {
                     audioUri = selectedAudioUri,
                     audioFile = selectedAudioFile,
                     enableDucking = state.enableDucking,
-                    watermarkText = BrandPrefs.getActiveWatermark(getApplication()),
+                    watermarkText = BrandPrefs.getEffectiveExportWatermark(getApplication()),
                     onProgress = { pct ->
                         _uiState.update { it.copy(exportProgressPercent = pct) }
                     },

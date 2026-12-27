@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Celebration
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SwapHoriz
@@ -77,6 +78,7 @@ import com.example.ui.theme.GraphiteElevated
 import com.example.ui.theme.HairlineBorder
 import com.example.ui.theme.IvoryText
 import com.example.ui.theme.ObsidianCanvas
+import com.example.ui.theme.PrivacyMint
 import com.example.ui.theme.SlateCard
 import com.example.ui.theme.StoneMuted
 import com.example.ui.theme.TerracottaBronze
@@ -262,13 +264,30 @@ fun WeddingMontageScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            // Real Error Display (no mock fallback!)
+            // Real Error Display with one-tap offline continuation
             if (!uiState.errorMessage.isNullOrBlank()) {
                 AiErrorBanner(
                     message = uiState.errorMessage!!,
                     onRetry = viewModel::generateMontage,
                     onDismiss = viewModel::dismissError,
                 )
+                OutlinedButton(
+                    onClick = { viewModel.generateOfflineMontage() },
+                    enabled = !uiState.isGenerating,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("wedding_continue_offline_button"),
+                ) {
+                    Icon(Icons.Rounded.Layers, contentDescription = null, tint = PrivacyMint, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.action_continue_offline),
+                        color = PrivacyMint,
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
             }
 
             // Primary Generate CTA
@@ -290,6 +309,25 @@ fun WeddingMontageScreen(
                 Text(
                     text = stringResource(R.string.action_generate_montage),
                     style = MaterialTheme.typography.titleSmall,
+                )
+            }
+
+            // Direct Offline Layered Montage CTA (never consumes AI quota)
+            OutlinedButton(
+                onClick = { viewModel.generateOfflineMontage() },
+                enabled = !uiState.isGenerating,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("wedding_offline_button"),
+            ) {
+                Icon(Icons.Rounded.Layers, contentDescription = null, tint = PrivacyMint, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.wedding_offline_button),
+                    color = PrivacyMint,
+                    style = MaterialTheme.typography.labelLarge,
                 )
             }
 
@@ -331,6 +369,21 @@ fun WeddingMontageScreen(
                         }
 
                         if (!uiState.isGenerating && uiState.resultBitmap != null) {
+                            if (uiState.isOfflineResult) {
+                                Surface(
+                                    color = PrivacyMint.copy(alpha = 0.14f),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(
+                                        text = uiState.offlineNote?.takeIf { it.isNotBlank() }
+                                            ?: stringResource(R.string.badge_layered_offline),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = PrivacyMint,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    )
+                                }
+                            }
                             val bmp = uiState.resultBitmap!!
                             Row(
                                 modifier = Modifier.fillMaxWidth(),

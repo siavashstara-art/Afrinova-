@@ -13,6 +13,14 @@ import com.example.model.ExportFormat
 import com.example.model.WeddingMood
 import com.example.model.WeddingScene
 import com.example.model.WeddingUiState
+import com.example.offline.models.EngineKind
+import com.example.offline.models.EngineOutcome
+import com.example.offline.models.FeatureId
+import com.example.offline.privacy.NetworkStatusHelper
+import com.example.offline.privacy.PrivacyModeStore
+import com.example.offline.registry.EngineSelector
+import com.example.offline.registry.SelectionDecision
+import com.example.offline.wedding.OfflineWeddingCompositor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -101,12 +109,31 @@ class WeddingViewModel(application: Application) : AndroidViewModel(application)
             _uiState.update { it.copy(statusMessageRes = R.string.msg_wedding_missing_photos) }
             return
         }
-        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(getApplication(), com.example.engine.QuotaFeature.WEDDING)) {
+        val app = getApplication<Application>()
+        val decision = EngineSelector.select(
+            featureId = FeatureId.WEDDING_MONTAGE,
+            privacyMode = PrivacyModeStore.getMode(app),
+            isNetworkAvailable = NetworkStatusHelper.isNetworkAvailable(app),
+            consent = PrivacyModeStore.getConsent(app),
+            requiresImageUpload = true,
+        )
+        when (decision) {
+            is SelectionDecision.UseEngine -> if (decision.engine == EngineKind.LOCAL_OFFLINE) {
+                generateOfflineMontage(decision.fallbackNote)
+                return
+            }
+            is SelectionDecision.Blocked -> {
+                generateOfflineMontage(decision.messageFa)
+                return
+            }
+        }
+
+        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(app, com.example.engine.QuotaFeature.WEDDING)) {
             return
         }
 
         viewModelScope.launch {
-            _uiState.update { it.copy(isGenerating = true, errorMessage = null) }
+            _uiState.update { it.copy(isGenerating = true, errorMessage = null, offlineNote = null) }
             val result = aiService.createWeddingMontage(
                 brideBitmap = ImageProcessor.copyBitmap(bride),
                 groomBitmap = ImageProcessor.copyBitmap(groom),
@@ -116,12 +143,14 @@ class WeddingViewModel(application: Application) : AndroidViewModel(application)
             )
             when (result) {
                 is AiImageResult.Success -> {
-                    com.example.engine.UsageQuotaManager.recordSuccess(getApplication(), com.example.engine.QuotaFeature.WEDDING)
+                    com.example.engine.UsageQuotaManager.recordSuccess(app, com.example.engine.QuotaFeature.WEDDING)
                     _uiState.update {
                         it.copy(
                             isGenerating = false,
                             resultBitmap = result.bitmap,
                             errorMessage = null,
+                            isOfflineResult = false,
+                            offlineNote = null,
                         )
                     }
                 }
@@ -133,6 +162,52 @@ class WeddingViewModel(application: Application) : AndroidViewModel(application)
                         )
                     }
                 }
+            }
+        }
+    }
+
+    fun generateOfflineMontage(fallbackNote: String? = null) {
+        val state = _uiState.value
+        val bride = state.brideBitmap
+        val groom = state.groomBitmap
+        if (bride == null || groom == null) {
+            _uiState.update { it.copy(statusMessageRes = R.string.msg_wedding_missing_photos) }
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isGenerating = true, errorMessage = null) }
+            val outcome = OfflineWeddingCompositor.composeLayeredMontage(
+                context = getApplication(),
+                brideBitmap = bride,
+                groomBitmap = groom,
+                scene = state.selectedScene,
+                mood = state.selectedMood,
+            )
+            when (outcome) {
+                is EngineOutcome.Success -> _uiState.update {
+                    it.copy(
+                        isGenerating = false,
+                        resultBitmap = outcome.value,
+                        errorMessage = null,
+                        isOfflineResult = true,
+                        offlineNote = fallbackNote,
+                        statusMessageRes = R.string.wedding_offline_ready,
+                    )
+                }
+                is EngineOutcome.FallbackSuccess -> _uiState.update {
+                    it.copy(
+                        isGenerating = false,
+                        resultBitmap = outcome.value,
+                        errorMessage = null,
+                        isOfflineResult = true,
+                        offlineNote = fallbackNote ?: outcome.reason,
+                        statusMessageRes = R.string.wedding_offline_ready,
+                    )
+                }
+                is EngineOutcome.Failure -> _uiState.update {
+                    it.copy(isGenerating = false, errorMessage = outcome.message)
+                }
+                EngineOutcome.Cancelled -> _uiState.update { it.copy(isGenerating = false) }
             }
         }
     }

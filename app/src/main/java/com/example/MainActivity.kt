@@ -102,6 +102,7 @@ import com.example.ui.theme.IvoryText
 import com.example.ui.theme.ObsidianCanvas
 import com.example.ui.theme.PixelPooshTheme
 import com.example.ui.theme.PrivacyMint
+import com.example.offline.privacy.PrivacyModeStore
 import com.example.ui.theme.StoneMuted
 import com.example.viewmodel.AdDirectorViewModel
 import com.example.viewmodel.AvatarViewModel
@@ -114,6 +115,9 @@ import com.example.viewmodel.WeddingViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Initialize reactive Online/Offline privacy mode before rendering studios.
+        PrivacyModeStore.init(this)
 
         // CRITICAL: Configure Firebase App Check with launch intent before setContent, ViewModels, or Firebase calls.
         configureAppCheck(this, intent)

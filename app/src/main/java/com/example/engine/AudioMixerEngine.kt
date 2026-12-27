@@ -71,6 +71,17 @@ object AudioMixerEngine {
         return encodePcmToAacM4a(pcm, TARGET_SAMPLE_RATE, outputFile)
     }
 
+    fun transcodeFileAudioToM4a(
+        context: Context,
+        sourceFile: File,
+        maxDurationMs: Long,
+        outputFile: File,
+    ): Boolean {
+        val pcm = decodeToMonoPcm(context, file = sourceFile, uri = null, maxDurationMs = maxDurationMs)
+            ?: return false
+        return encodePcmToAacM4a(pcm, TARGET_SAMPLE_RATE, outputFile)
+    }
+
     /**
      * Decodes a video's or audio file's track, applies an offline DSP voice anonymizer
      * (electronic ring-modulation robot voice or bit-crushed deep computer voice),

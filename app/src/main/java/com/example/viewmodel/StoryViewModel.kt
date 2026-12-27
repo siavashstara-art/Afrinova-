@@ -160,7 +160,7 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
                     subtitle = state.subtitle,
                     priceText = state.priceText,
                     ctaText = state.ctaText,
-                    watermarkText = BrandPrefs.getActiveWatermark(getApplication()),
+                    watermarkText = BrandPrefs.getEffectiveExportWatermark(getApplication()),
                     targetWidth = 540,
                     targetHeight = 960,
                 )
@@ -230,7 +230,7 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
             subtitle = state.subtitle,
             priceText = state.priceText,
             ctaText = state.ctaText,
-            watermarkText = BrandPrefs.getActiveWatermark(getApplication()),
+            watermarkText = BrandPrefs.getEffectiveExportWatermark(getApplication()),
             targetWidth = StoryRenderer.STORY_WIDTH,
             targetHeight = StoryRenderer.STORY_HEIGHT,
         )

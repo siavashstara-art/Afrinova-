@@ -901,7 +901,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                     showMaskOverlay = false,
                     activeToolIsSkinBrush = false,
                 )
-                val wm = BrandPrefs.getActiveWatermark(getApplication())
+                val wm = BrandPrefs.getEffectiveExportWatermark(getApplication())
                 val finalBmp = MediaExporter.applyWatermarkCopy(getApplication(), cleanBitmap, wm)
                 val saved = MediaExporter.saveToGallery(getApplication(), finalBmp, state.exportFormat)
                 if (finalBmp != cleanBitmap) finalBmp.recycle()
@@ -949,7 +949,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                     showMaskOverlay = false,
                     activeToolIsSkinBrush = false,
                 )
-                val wm = BrandPrefs.getActiveWatermark(getApplication())
+                val wm = BrandPrefs.getEffectiveExportWatermark(getApplication())
                 val finalBmp = MediaExporter.applyWatermarkCopy(getApplication(), cleanBitmap, wm)
                 val shared = MediaExporter.shareImage(getApplication(), finalBmp, state.exportFormat)
                 if (finalBmp != cleanBitmap) finalBmp.recycle()
@@ -978,7 +978,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         val rs = roseMask ?: return
         val sk = skinMask ?: return
         val state = _uiState.value
-        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(getApplication(), com.example.engine.QuotaFeature.PHOTO)) {
+        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(getApplication(), com.example.engine.QuotaFeature.VIDEO)) {
             _uiState.update { it.copy(showExportSheet = false) }
             return
         }
@@ -998,7 +998,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                     showMaskOverlay = false,
                     activeToolIsSkinBrush = false,
                 )
-                val wm = BrandPrefs.getActiveWatermark(getApplication())
+                val wm = BrandPrefs.getEffectiveExportWatermark(getApplication())
                 val saved = ReelExporter.exportBeforeAfterMp4(
                     context = getApplication(),
                     beforeBitmap = orig,

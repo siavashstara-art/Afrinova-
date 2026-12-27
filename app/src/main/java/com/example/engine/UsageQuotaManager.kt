@@ -20,13 +20,15 @@ enum class QuotaFeature(
     val prefKey: String,
     val maxFreeUses: Int,
     @StringRes val titleRes: Int,
+    val isProOnly: Boolean = false,
 ) {
     PHOTO("quota_used_photo", 2, R.string.home_card_photo_title),
     STORY("quota_used_story", 2, R.string.home_card_story_title),
-    VIDEO("quota_used_video", 2, R.string.home_card_video_title),
-    REEL("quota_used_reel", 2, R.string.tab_reel),
+    VIDEO("quota_used_video", 0, R.string.home_card_video_title, isProOnly = true),
+    REEL("quota_used_reel", 0, R.string.tab_reel, isProOnly = true),
     AVATAR("quota_used_avatar", 2, R.string.home_card_avatar_title),
     DIRECTOR("quota_used_director", 2, R.string.home_card_director_title),
+    VOICE_TTS("quota_used_voice_tts", 2, R.string.voice_studio_title),
     WEDDING("quota_used_wedding", 1, R.string.home_card_wedding_title),
 }
 
@@ -135,6 +137,46 @@ val CappedSubscriptionPlans = listOf(
     ),
 )
 
+/**
+ * Low-friction credit top-up packs (pre-launch estimates; live billing not yet connected).
+ * Priced conservatively above $0.15 worst-case AI cost/output after 30% store fee.
+ */
+data class CreditTopUpPack(
+    val id: String,
+    @StringRes val labelRes: Int,
+    val aiCredits: Int,
+    val priceUsd: String,
+    val priceIranToman: String,
+    val priceIranInt: Int,
+)
+
+val StarterCreditPacks = listOf(
+    CreditTopUpPack(
+        id = "credits_10",
+        labelRes = R.string.credit_pack_starter,
+        aiCredits = 10,
+        priceUsd = "$3.99",
+        priceIranToman = "۲۹۰,۰۰۰ تومان",
+        priceIranInt = 290_000,
+    ),
+    CreditTopUpPack(
+        id = "credits_25",
+        labelRes = R.string.credit_pack_studio,
+        aiCredits = 25,
+        priceUsd = "$8.99",
+        priceIranToman = "۶۹۰,۰۰۰ تومان",
+        priceIranInt = 690_000,
+    ),
+    CreditTopUpPack(
+        id = "credits_60",
+        labelRes = R.string.credit_pack_salon,
+        aiCredits = 60,
+        priceUsd = "$19.99",
+        priceIranToman = "۱,۵۹۰,۰۰۰ تومان",
+        priceIranInt = 1_590_000,
+    ),
+)
+
 object UsageQuotaManager {
     private const val PREFS_NAME = "afrinova_usage_quota_prefs"
 
@@ -162,15 +204,19 @@ object UsageQuotaManager {
     fun getUsedCount(context: Context, feature: QuotaFeature): Int =
         prefs(context).getInt(feature.prefKey, 0).coerceAtLeast(0)
 
-    fun getRemaining(context: Context, feature: QuotaFeature): Int =
-        (feature.maxFreeUses - getUsedCount(context, feature)).coerceAtLeast(0)
+    fun getRemaining(context: Context, feature: QuotaFeature): Int {
+        if (feature.isProOnly && !BrandPrefs.isProActive(context)) return 0
+        return (feature.maxFreeUses - getUsedCount(context, feature)).coerceAtLeast(0)
+    }
 
-    fun canUse(context: Context, feature: QuotaFeature): Boolean =
-        getRemaining(context, feature) > 0
+    fun canUse(context: Context, feature: QuotaFeature): Boolean {
+        if (feature.isProOnly) return BrandPrefs.isProActive(context)
+        return BrandPrefs.isProActive(context) || getRemaining(context, feature) > 0
+    }
 
     /**
-     * Checks quota before starting a feature action. If exhausted, triggers the global
-     * subscription paywall dialog and returns false.
+     * Checks quota before starting a feature action. If exhausted or Pro-only on free tier,
+     * triggers the global subscription paywall dialog and returns false.
      */
     fun requireOrPrompt(context: Context, feature: QuotaFeature): Boolean {
         return if (canUse(context, feature)) {
@@ -195,6 +241,11 @@ object UsageQuotaManager {
 
     fun openPaywallOverview() {
         _paywallFeature.value = null
+        _paywallVisible.value = true
+    }
+
+    fun openPaywallForFeature(feature: QuotaFeature) {
+        _paywallFeature.value = feature
         _paywallVisible.value = true
     }
 

@@ -39,16 +39,23 @@ import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MovieFilter
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -58,6 +65,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -717,13 +725,85 @@ fun PracticalGuideDialog(
                     ),
                 ),
             ),
+            VisualWorkflow(
+                tab = StudioTab.VIDEO,
+                titleRes = R.string.guide_wf_video_title,
+                icon = Icons.Rounded.Videocam,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_video_s1_title,
+                        bodyRes = R.string.guide_wf_video_s1_body,
+                        tipRes = R.string.guide_wf_video_s1_tip,
+                        icon = Icons.Rounded.Videocam,
+                        badgeLabel = "ویدیو آفلاین",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_video_s2_title,
+                        bodyRes = R.string.guide_wf_video_s2_body,
+                        tipRes = R.string.guide_wf_video_s2_tip,
+                        icon = Icons.Rounded.VisibilityOff,
+                        badgeLabel = "ماسک چهره",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_video_s3_title,
+                        bodyRes = R.string.guide_wf_video_s3_body,
+                        tipRes = R.string.guide_wf_video_s3_tip,
+                        icon = Icons.Rounded.Mic,
+                        badgeLabel = "تغییر صدا",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_video_s4_title,
+                        bodyRes = R.string.guide_wf_video_s4_body,
+                        tipRes = R.string.guide_wf_video_s4_tip,
+                        icon = Icons.Rounded.Download,
+                        badgeLabel = "MP4 محلی",
+                    ),
+                ),
+            ),
+            VisualWorkflow(
+                tab = StudioTab.DIRECTOR,
+                titleRes = R.string.guide_wf_director_title,
+                icon = Icons.Rounded.AutoAwesome,
+                steps = listOf(
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_director_s1_title,
+                        bodyRes = R.string.guide_wf_director_s1_body,
+                        tipRes = R.string.guide_wf_director_s1_tip,
+                        icon = Icons.Rounded.Shield,
+                        badgeLabel = "حالت دوگانه",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_director_s2_title,
+                        bodyRes = R.string.guide_wf_director_s2_body,
+                        tipRes = R.string.guide_wf_director_s2_tip,
+                        icon = Icons.Rounded.AddPhotoAlternate,
+                        badgeLabel = "عکس/کلیدویدیو",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_director_s3_title,
+                        bodyRes = R.string.guide_wf_director_s3_body,
+                        tipRes = R.string.guide_wf_director_s3_tip,
+                        icon = Icons.Rounded.AutoAwesome,
+                        badgeLabel = "آفلاین/آنلاین",
+                    ),
+                    VisualGuideStep(
+                        titleRes = R.string.guide_wf_director_s4_title,
+                        bodyRes = R.string.guide_wf_director_s4_body,
+                        tipRes = R.string.guide_wf_director_s4_tip,
+                        icon = Icons.Rounded.Share,
+                        badgeLabel = "اتوماسیون",
+                    ),
+                ),
+            ),
         )
     }
 
+    var showOnlineAssistant by remember { mutableStateOf(false) }
     var selectedTabIndex by remember {
         val initialIndex = workflows.indexOfFirst { it.tab == initialTab }
         mutableStateOf(if (initialIndex >= 0) initialIndex else 0)
     }
+    val completedSteps = remember { mutableStateMapOf<String, Boolean>() }
     val currentWf = workflows[selectedTabIndex]
 
     Dialog(
@@ -797,210 +877,325 @@ fun PracticalGuideDialog(
                     }
                 }
 
-                // Workflow category selector tabs
+                // Mode Switcher: Offline Practical Guide vs Online Gemini AI Assistant
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .testTag("guide_workflow_tabs"),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    workflows.forEachIndexed { index, wf ->
-                        val isSelected = index == selectedTabIndex
-                        Surface(
-                            onClick = { selectedTabIndex = index },
-                            shape = RoundedCornerShape(12.dp),
-                            color = if (isSelected) ChampagneGoldDim else ObsidianCanvas,
-                            border = BorderStroke(
-                                width = if (isSelected) 1.2.dp else 0.7.dp,
-                                color = if (isSelected) ChampagneGoldBright else HairlineBorder,
-                            ),
-                            modifier = Modifier.testTag("guide_tab_${wf.tab.name.lowercase()}"),
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    FilterChip(
+                        selected = !showOnlineAssistant,
+                        onClick = { showOnlineAssistant = false },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.guide_mode_offline_tab),
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PrivacyMint.copy(alpha = 0.22f),
+                            selectedLabelColor = PrivacyMint,
+                            selectedLeadingIconColor = PrivacyMint,
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("guide_mode_offline_chip"),
+                    )
+                    FilterChip(
+                        selected = showOnlineAssistant,
+                        onClick = { showOnlineAssistant = true },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.AutoAwesome,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.guide_mode_online_ai_tab),
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = ChampagneGoldDim,
+                            selectedLabelColor = ChampagneGoldBright,
+                            selectedLeadingIconColor = ChampagneGoldBright,
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("guide_mode_online_chip"),
+                    )
+                }
+
+                if (showOnlineAssistant) {
+                    GuideAssistantTab(
+                        onSwitchToOfflineGuide = { showOnlineAssistant = false },
+                        onLaunchStudio = if (onNavigateToStudio != null) {
+                            { targetTab ->
+                                onNavigateToStudio(targetTab)
+                                onDismiss()
+                            }
+                        } else {
+                            null
+                        },
+                    )
+                } else {
+                    // Workflow category selector tabs
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .testTag("guide_workflow_tabs"),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        workflows.forEachIndexed { index, wf ->
+                            val isSelected = index == selectedTabIndex
+                            Surface(
+                                onClick = { selectedTabIndex = index },
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (isSelected) ChampagneGoldDim else ObsidianCanvas,
+                                border = BorderStroke(
+                                    width = if (isSelected) 1.2.dp else 0.7.dp,
+                                    color = if (isSelected) ChampagneGoldBright else HairlineBorder,
+                                ),
+                                modifier = Modifier.testTag("guide_tab_${wf.tab.name.lowercase()}"),
                             ) {
-                                Icon(
-                                    imageVector = wf.icon,
-                                    contentDescription = null,
-                                    tint = if (isSelected) ChampagneGoldBright else StoneMuted,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Text(
-                                    text = stringResource(wf.titleRes),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (isSelected) ChampagneGoldBright else IvoryText,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = wf.icon,
+                                        contentDescription = null,
+                                        tint = if (isSelected) ChampagneGoldBright else StoneMuted,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Text(
+                                        text = stringResource(wf.titleRes),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (isSelected) ChampagneGoldBright else IvoryText,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                    )
+                                }
                             }
                         }
                     }
-                }
 
-                // Step-by-Step Cards Container
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    currentWf.steps.forEachIndexed { stepIndex, step ->
-                        Surface(
-                            color = ObsidianCanvas,
-                            shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(0.8.dp, HairlineBorder),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                    // Practical step completion progress bar
+                    val doneCount = currentWf.steps.indices.count { completedSteps["${currentWf.tab.name}_$it"] == true }
+                    val totalCount = currentWf.steps.size.coerceAtLeast(1)
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.guide_progress_label, doneCount, totalCount),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (doneCount == totalCount) PrivacyMint else StoneMuted,
+                        )
+                        LinearProgressIndicator(
+                            progress = { doneCount.toFloat() / totalCount.toFloat() },
+                            color = PrivacyMint,
+                            trackColor = ObsidianCanvas,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(3.dp)),
+                        )
+                    }
+
+                    // Step-by-Step Interactive Checklist Cards
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        currentWf.steps.forEachIndexed { stepIndex, step ->
+                            val stepKey = "${currentWf.tab.name}_$stepIndex"
+                            val isChecked = completedSteps[stepKey] == true
+                            Surface(
+                                onClick = { completedSteps[stepKey] = !isChecked },
+                                color = ObsidianCanvas,
+                                shape = RoundedCornerShape(14.dp),
+                                border = BorderStroke(
+                                    width = if (isChecked) 1.dp else 0.8.dp,
+                                    color = if (isChecked) PrivacyMint.copy(alpha = 0.7f) else HairlineBorder,
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("guide_step_${currentWf.tab.name.lowercase()}_$stepIndex"),
                             ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically,
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
                                     Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     ) {
-                                        Surface(
-                                            color = ChampagneGoldDim,
-                                            shape = CircleShape,
-                                            border = BorderStroke(0.8.dp, ChampagneGold),
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            modifier = Modifier.weight(1f),
                                         ) {
+                                            Checkbox(
+                                                checked = isChecked,
+                                                onCheckedChange = { completedSteps[stepKey] = it },
+                                                colors = CheckboxDefaults.colors(
+                                                    checkedColor = PrivacyMint,
+                                                    checkmarkColor = Color(0xFF0A0A0D),
+                                                    uncheckedColor = StoneMuted,
+                                                ),
+                                                modifier = Modifier.size(28.dp),
+                                            )
+                                            Surface(
+                                                color = if (isChecked) PrivacyMint.copy(alpha = 0.2f) else ChampagneGoldDim,
+                                                shape = CircleShape,
+                                                border = BorderStroke(0.8.dp, if (isChecked) PrivacyMint else ChampagneGold),
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.visual_guide_step_prefix, stepIndex + 1),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = if (isChecked) PrivacyMint else ChampagneGoldBright,
+                                                    fontWeight = FontWeight.Bold,
+                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                                )
+                                            }
                                             Text(
-                                                text = stringResource(R.string.visual_guide_step_prefix, stepIndex + 1),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = ChampagneGoldBright,
+                                                text = stringResource(step.titleRes),
+                                                style = MaterialTheme.typography.titleSmall,
+                                                color = IvoryText,
                                                 fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                             )
                                         }
-                                        Text(
-                                            text = stringResource(step.titleRes),
-                                            style = MaterialTheme.typography.titleSmall,
-                                            color = IvoryText,
-                                            fontWeight = FontWeight.Bold,
-                                        )
+
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = Color(0xFF1E1D24),
+                                            border = BorderStroke(0.6.dp, ChampagneGold.copy(alpha = 0.4f)),
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                Icon(
+                                                    imageVector = step.icon,
+                                                    contentDescription = null,
+                                                    tint = ChampagneGoldBright,
+                                                    modifier = Modifier.size(12.dp),
+                                                )
+                                                Text(
+                                                    text = step.badgeLabel,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = ChampagneGoldBright,
+                                                )
+                                            }
+                                        }
                                     }
+
+                                    Text(
+                                        text = stringResource(step.bodyRes),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = IvoryText.copy(alpha = 0.9f),
+                                    )
 
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = Color(0xFF1E1D24),
-                                        border = BorderStroke(0.6.dp, ChampagneGold.copy(alpha = 0.4f)),
+                                        color = Color(0xFF121B17),
+                                        border = BorderStroke(0.6.dp, PrivacyMint.copy(alpha = 0.4f)),
+                                        modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         Row(
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                                             verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                                         ) {
                                             Icon(
-                                                imageVector = step.icon,
+                                                imageVector = Icons.Rounded.Lightbulb,
                                                 contentDescription = null,
-                                                tint = ChampagneGoldBright,
-                                                modifier = Modifier.size(12.dp),
+                                                tint = PrivacyMint,
+                                                modifier = Modifier.size(14.dp),
                                             )
                                             Text(
-                                                text = step.badgeLabel,
+                                                text = stringResource(step.tipRes),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = ChampagneGoldBright,
+                                                color = PrivacyMint,
                                             )
                                         }
-                                    }
-                                }
-
-                                Text(
-                                    text = stringResource(step.bodyRes),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = IvoryText.copy(alpha = 0.9f),
-                                )
-
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = Color(0xFF121B17),
-                                    border = BorderStroke(0.6.dp, PrivacyMint.copy(alpha = 0.4f)),
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Lightbulb,
-                                            contentDescription = null,
-                                            tint = PrivacyMint,
-                                            modifier = Modifier.size(14.dp),
-                                        )
-                                        Text(
-                                            text = stringResource(step.tipRes),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = PrivacyMint,
-                                        )
                                     }
                                 }
                             }
                         }
                     }
-                }
 
-                // Accompany to Result Button (Launches Studio directly)
-                if (onNavigateToStudio != null) {
-                    Button(
-                        onClick = {
-                            onNavigateToStudio(currentWf.tab)
-                            onDismiss()
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = ChampagneGold,
-                            contentColor = Color(0xFF0A0A0D),
-                        ),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp)
-                            .testTag("guide_launch_studio_btn"),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    // Accompany to Result Button (Launches Studio directly)
+                    if (onNavigateToStudio != null) {
+                        Button(
+                            onClick = {
+                                onNavigateToStudio(currentWf.tab)
+                                onDismiss()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = ChampagneGold,
+                                contentColor = Color(0xFF0A0A0D),
+                            ),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("guide_launch_studio_btn"),
                         ) {
-                            Icon(
-                                imageVector = currentWf.icon,
-                                contentDescription = null,
-                                tint = Color(0xFF0A0A0D),
-                                modifier = Modifier.size(18.dp),
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(
+                                    imageVector = currentWf.icon,
+                                    contentDescription = null,
+                                    tint = Color(0xFF0A0A0D),
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Text(
+                                    text = stringResource(
+                                        R.string.visual_guide_launch_studio_btn,
+                                        stringResource(currentWf.tab.labelRes),
+                                    ),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                    } else {
+                        Button(
+                            onClick = onDismiss,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = ChampagneGold,
+                                contentColor = Color(0xFF0A0A0D),
+                            ),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                        ) {
                             Text(
-                                text = stringResource(
-                                    R.string.visual_guide_launch_studio_btn,
-                                    stringResource(currentWf.tab.labelRes),
-                                ),
-                                style = MaterialTheme.typography.labelLarge,
+                                text = stringResource(R.string.action_close),
                                 fontWeight = FontWeight.Bold,
                             )
                         }
-                    }
-                } else {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = ChampagneGold,
-                            contentColor = Color(0xFF0A0A0D),
-                        ),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.action_close),
-                            fontWeight = FontWeight.Bold,
-                        )
                     }
                 }
             }

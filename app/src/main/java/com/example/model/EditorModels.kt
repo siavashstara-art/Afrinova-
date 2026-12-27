@@ -191,6 +191,41 @@ val StudioBackgroundPresets = listOf(
         previewStartColor = Color(0xFFE3C08D),
         previewEndColor = Color(0xFF5A402A),
     ),
+    BackgroundPreset(
+        id = "dubai_skyline",
+        labelRes = R.string.bg_preset_dubai_skyline,
+        promptEn = "luxury rooftop terrace overlooking illuminated golden Dubai skyline at sunset dusk with sleek marble railing and warm bokeh",
+        previewStartColor = Color(0xFFD6A76C),
+        previewEndColor = Color(0xFF1F2738),
+    ),
+    BackgroundPreset(
+        id = "royal_boutique",
+        labelRes = R.string.bg_preset_royal_boutique,
+        promptEn = "high-end luxury fashion atelier boutique interior with gilded mirrors, travertine arches, warm spotlight display and ivory silk drapes",
+        previewStartColor = Color(0xFFE7D3B5),
+        previewEndColor = Color(0xFF473A2B),
+    ),
+    BackgroundPreset(
+        id = "alyasin_showroom",
+        labelRes = R.string.bg_preset_alyasin_showroom,
+        promptEn = "refined contemporary Tehran luxury boutique showroom interior with sleek glass display vitrines, warm champagne track lighting, travertine marble counters, and soft commercial catalog bokeh",
+        previewStartColor = Color(0xFFF1E3CE),
+        previewEndColor = Color(0xFF5D4C3B),
+    ),
+    BackgroundPreset(
+        id = "groom_lounge",
+        labelRes = R.string.bg_preset_groom_lounge,
+        promptEn = "classic luxury bespoke groom tailoring salon with dark walnut wood paneling, warm brass spotlights, vintage velvet armchair, full-length gilded mirrors, and refined menswear atmosphere",
+        previewStartColor = Color(0xFF6B533E),
+        previewEndColor = Color(0xFF1A1614),
+    ),
+    BackgroundPreset(
+        id = "bridal_palace",
+        labelRes = R.string.bg_preset_bridal_palace,
+        promptEn = "magical luxury bridal salon showroom with white marble floors, crystal chandeliers, illuminated gown display showcases, and soft romantic champagne bokeh",
+        previewStartColor = Color(0xFFF4ECE1),
+        previewEndColor = Color(0xFF5A4838),
+    ),
 )
 
 enum class WeddingScene(
@@ -374,6 +409,8 @@ data class WeddingUiState(
     val errorMessage: String? = null,
     val isSaving: Boolean = false,
     val statusMessageRes: Int? = null,
+    val isOfflineResult: Boolean = false,
+    val offlineNote: String? = null,
 )
 
 enum class VideoCoverStyle(@StringRes val labelRes: Int) {
@@ -435,11 +472,13 @@ data class VideoUiState(
 )
 
 enum class AvatarGender(@StringRes val labelRes: Int, val promptEn: String) {
-    FEMALE(R.string.avatar_gender_female, "stylish young woman fashion model"),
+    FEMALE(R.string.avatar_gender_female, "Ms. Afarinesh (خانم آفرینش), an elegant adult Iranian luxury fashion muse and brand ambassador"),
     MALE(R.string.avatar_gender_male, "stylish young man fashion model"),
 }
 
 enum class AvatarBodyType(@StringRes val labelRes: Int, val promptEn: String) {
+    HOURGLASS(R.string.body_hourglass, "graceful sculpted hourglass fashion-editorial proportions, tastefully poised and fully clothed"),
+    TALL_RUNWAY(R.string.body_tall_runway, "tall elongated couture runway silhouette with elegant confident posture"),
     SLIM(R.string.body_slim, "slender runway fashion proportions"),
     FIT(R.string.body_fit, "balanced fit natural human proportions"),
     ATHLETIC(R.string.body_athletic, "toned athletic build"),
@@ -459,6 +498,9 @@ enum class AvatarAccessory(@StringRes val labelRes: Int, val promptEn: String) {
     SHOES(R.string.acc_shoes, "luxury stylish matching fashion shoes"),
     WATCH(R.string.acc_watch, "refined luxury metallic wristwatch"),
     CROWN(R.string.acc_crown, "delicate royal jeweled tiara crown"),
+    HEADBAND(R.string.acc_headband, "ornate luxury pearl and gold bridal hairband / headband"),
+    LUXURY_BAG(R.string.acc_luxury_bag, "structured designer leather handbag matching the outfit"),
+    SILK_SHAWL(R.string.acc_silk_shawl, "draped translucent champagne silk shawl scarf"),
     KHALEEJI_VEIL(R.string.acc_khaleeji_veil, "elegant traditional Gulf Khaleeji embroidered face veil (niqab/burqa-style modest fashion mask) framing the eyes"),
     MASQUERADE(R.string.acc_masquerade, "ornate luxury golden-and-black masquerade eye mask"),
 }
@@ -506,11 +548,18 @@ data class StoryUiState(
 @Immutable
 data class AvatarUiState(
     val gender: AvatarGender = AvatarGender.FEMALE,
-    val bodyType: AvatarBodyType = AvatarBodyType.FIT,
+    val bodyType: AvatarBodyType = AvatarBodyType.HOURGLASS,
     val skinTone: AvatarSkinTone = AvatarSkinTone.WHEAT,
+    val wardrobePreset: AfarineshWardrobePreset = AfarineshWardrobePreset.SILK_EVENING_GOWN,
+    val eyeLens: AfarineshEyeLens = AfarineshEyeLens.NATURAL_BROWN,
+    val makeupStyle: AfarineshMakeupStyle = AfarineshMakeupStyle.SOFT_GLAM,
+    val hairStyle: AfarineshHairStyle = AfarineshHairStyle.HOLLYWOOD_WAVES,
+    val hairColor: AfarineshHairColor = AfarineshHairColor.CHESTNUT,
+    val skinGlowAdjust: Float = 0f, // -1f fairer .. +1f richer bronze tan
+    val silhouetteElongate: Float = 0f, // 0f natural .. +1f taller sculpted editorial
     val garmentBitmap: Bitmap? = null,
     val garmentDescription: String = "",
-    val selectedAccessories: Set<AvatarAccessory> = setOf(AvatarAccessory.SUNGLASSES, AvatarAccessory.WATCH),
+    val selectedAccessories: Set<AvatarAccessory> = setOf(AvatarAccessory.JEWELRY, AvatarAccessory.WATCH),
     val selectedBgPresetId: String = StudioBackgroundPresets.first().id,
     val customBgPrompt: String = "",
     val facePrivacy: AvatarFacePrivacy = AvatarFacePrivacy.NONE,
@@ -520,12 +569,15 @@ data class AvatarUiState(
     val posterPrice: String = "",
     val posterDiscountTag: String = "",
     val posterTagline: String = "",
+    val catalogOverlay: CatalogOverlaySpecs = CatalogOverlaySpecs(),
     val isGenerating: Boolean = false,
     val rawResultBitmap: Bitmap? = null,
     val finalPreviewBitmap: Bitmap? = null,
     val errorMessage: String? = null,
     val isSaving: Boolean = false,
     val statusMessageRes: Int? = null,
+    val isOfflineResult: Boolean = false,
+    val offlineNote: String? = null,
 )
 
 fun Color.toArgbInt(): Int {

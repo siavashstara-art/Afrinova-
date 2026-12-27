@@ -135,31 +135,63 @@ class AiImageStudioService {
         accessoriesPrompt: String,
         backgroundPrompt: String,
         facePrivacyNote: String,
+        beautyStylingPrompt: String = "",
+        usesCatalogMannequin: Boolean = false,
     ): AiImageResult {
         val garmentInstruction = if (garmentBitmap != null) {
-            "Dress the model in the exact outfit/garment shown in the provided clothing photo, preserving its cut, fabric texture, colors, and pattern faithfully." +
-                if (garmentDescription.isNotBlank()) " Outfit notes: $garmentDescription." else ""
+            if (usesCatalogMannequin) {
+                "Display the exact garment shown in the provided product photo on a minimalist invisible headless ghost mannequin or luxury flat-lay display, preserving its cut, fabric texture, colors, lace or trim, and stitching faithfully." +
+                    if (garmentDescription.isNotBlank()) " Product notes: $garmentDescription." else ""
+            } else {
+                "Dress the model in the exact outfit/garment shown in the provided clothing photo, preserving its cut, fabric texture, colors, and pattern faithfully." +
+                    if (garmentDescription.isNotBlank()) " Outfit notes: $garmentDescription." else ""
+            }
         } else if (garmentDescription.isNotBlank()) {
-            "Dress the model in: $garmentDescription."
+            if (usesCatalogMannequin) {
+                "Showcase this commercial product: $garmentDescription."
+            } else {
+                "Dress the model in: $garmentDescription."
+            }
         } else {
             "Dress the model in stylish, modest contemporary high-fashion editorial clothing."
         }
 
         val accessoriesInstruction = if (accessoriesPrompt.isNotBlank()) {
-            "Accessories worn naturally: $accessoriesPrompt."
+            if (usesCatalogMannequin) {
+                "Companion boutique styling props arranged beside the display: $accessoriesPrompt."
+            } else {
+                "Accessories worn naturally: $accessoriesPrompt."
+            }
         } else {
             ""
         }
 
-        val instruction = """
+        val stylingBlock = if (!usesCatalogMannequin && beautyStylingPrompt.isNotBlank()) {
+            "Beauty & styling direction: $beautyStylingPrompt"
+        } else {
+            ""
+        }
+
+        val instruction = if (usesCatalogMannequin) {
+            """
+            Generate a high-end commercial e-commerce boutique catalog photograph featuring NO live human skin or nudity — strictly using an invisible headless ghost mannequin, minimalist neutral matte store mannequin form, or refined silk flat-lay showcase.
+            $garmentInstruction
+            $accessoriesInstruction
+            Background setting: $backgroundPrompt.
+            Lighting & quality: soft luxury retail showroom lighting, crisp fabric detail, clean refined presentation suitable for commercial store posters, Instagram Stories, and Telegram catalogs. No explicit content, no text, no labels, no watermarks, no borders.
+            """.trimIndent()
+        } else {
+            """
             Generate a full-body high-fashion editorial e-commerce studio photograph of a photorealistic human AI fashion avatar: $genderPrompt with $bodyTypePrompt and $skinTonePrompt.
+            $stylingBlock
             $garmentInstruction
             $accessoriesInstruction
             Background setting: $backgroundPrompt.
             $facePrivacyNote
-            Pose: confident natural full-length modeling pose showcasing the outfit and accessories clearly from head to toe.
+            Pose: confident natural full-length modeling pose showcasing the outfit and accessories clearly from head to toe, fully clothed and tasteful.
             Ultra-crisp realistic photography, natural lighting matching the background, accurate fabric drape, luxury magazine lookbook quality. No text, labels, watermarks, or borders.
-        """.trimIndent()
+            """.trimIndent()
+        }
 
         return runImageGeneration { model ->
             model.generateContent(

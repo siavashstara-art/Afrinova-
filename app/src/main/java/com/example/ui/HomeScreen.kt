@@ -81,10 +81,18 @@ import com.example.engine.QuotaFeature
 import com.example.engine.UsageQuotaManager
 import com.example.model.AppExperienceMode
 import com.example.model.BusinessPersona
+import com.example.model.StorefrontProfile
 import com.example.model.StudioTab
 import com.example.ui.components.AccountAuthDialog
 import com.example.ui.components.PersonaSettingsDialog
 import com.example.ui.components.PracticalGuideDialog
+import com.example.ui.components.VisitorQuickPersonalizeDialog
+import com.example.ui.components.VisitorStorefrontShowcaseCard
+import com.example.ui.components.SalonVirtualConsultationCard
+import com.example.ui.components.SalonVirtualConsultationDialog
+import com.example.ui.components.MagicLookbookDialog
+import com.example.ui.components.BridalAtelierConsultationDialog
+import com.example.ui.components.BusinessGrowthKitDialog
 import com.example.ui.components.VisualTrustShowcase
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
@@ -115,6 +123,12 @@ fun StudioHomeScreen(
     var showGuideDialog by remember { mutableStateOf(false) }
     var showAuthDialog by remember { mutableStateOf(false) }
     var showPersonaDialog by remember { mutableStateOf(false) }
+    var showVisitorDialog by remember { mutableStateOf(false) }
+    var showSalonConsultationDialog by remember { mutableStateOf(false) }
+    var showMagicLookbookDialog by remember { mutableStateOf(false) }
+    var showBridalAtelierDialog by remember { mutableStateOf(false) }
+    var showBusinessGrowthDialog by remember { mutableStateOf(false) }
+    var storefrontProfile by remember { mutableStateOf(BrandPrefs.getStorefrontProfile(context)) }
     var activePersona by remember { mutableStateOf(BrandPrefs.getBusinessPersona(context)) }
     var brandName by remember { mutableStateOf(BrandPrefs.getWatermarkText(context)) }
     var watermarkEnabled by remember { mutableStateOf(BrandPrefs.isWatermarkEnabled(context)) }
@@ -304,6 +318,164 @@ fun StudioHomeScreen(
                 mode = experienceMode,
                 onModeChange = onModeChange,
             )
+
+            // Instant Visitor Storefront Template & On-The-Spot Personalization Card
+            VisitorStorefrontShowcaseCard(
+                profile = storefrontProfile,
+                onQuickSelectTemplate = { cat ->
+                    val updated = storefrontProfile.copy(category = cat)
+                    BrandPrefs.saveStorefrontProfile(context, updated)
+                    storefrontProfile = updated
+                    activePersona = cat.mappedPersona
+                    if (cat.mappedPersona in setOf(
+                            BusinessPersona.WEDDING_ATELIER,
+                            BusinessPersona.SELF_MODELING,
+                            BusinessPersona.BOUTIQUE,
+                        ) && experienceMode == AppExperienceMode.SIMPLE
+                    ) {
+                        onModeChange(AppExperienceMode.PRO)
+                    }
+                },
+                onOpenPersonalizer = { showVisitorDialog = true },
+            )
+
+            if (storefrontProfile.category == com.example.model.StorefrontCategory.BEAUTY_SALON) {
+                SalonVirtualConsultationCard(
+                    onOpenConsultation = { showSalonConsultationDialog = true },
+                )
+            }
+
+            // Magic Lookbook & Viral Kit Banner Button
+            Surface(
+                onClick = { showMagicLookbookDialog = true },
+                shape = RoundedCornerShape(16.dp),
+                color = CharcoalSurface,
+                border = BorderStroke(1.dp, Brush.linearGradient(listOf(ChampagneGold, PrivacyMint))),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("magic_lookbook_banner_btn"),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Surface(
+                        color = PrivacyMint.copy(alpha = 0.2f),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.size(38.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = null,
+                            tint = PrivacyMint,
+                            modifier = Modifier.padding(9.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "✨ آینه جادویی و کیت وایرال بازار (Magic Lookbook)",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = ChampagneGoldBright,
+                        )
+                        Text(
+                            text = "ابزار انفجاری جذب مشتری • ساخت QR کد و کیت وایرال سالن",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StoneMuted,
+                        )
+                    }
+                }
+            }
+
+            // Bridal Atelier Contract & Booking Button
+            Surface(
+                onClick = { showBridalAtelierDialog = true },
+                shape = RoundedCornerShape(16.dp),
+                color = CharcoalSurface,
+                border = BorderStroke(1.dp, ChampagneGold),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("bridal_atelier_banner_btn"),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Surface(
+                        color = ChampagneGold.copy(alpha = 0.25f),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.size(38.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Favorite,
+                            contentDescription = null,
+                            tint = ChampagneGoldBright,
+                            modifier = Modifier.padding(9.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "💍 اتاق عقد قرارداد و پرو جامع عروس (Bridal Atelier)",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = ChampagneGoldBright,
+                        )
+                        Text(
+                            text = "انتخاب لباس عروس، پکیج میکاپ، شینیون و صدور قرارداد رسمی رزرو",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StoneMuted,
+                        )
+                    }
+                }
+            }
+
+            // Business Growth Kit & Viral Sales Banner Button
+            Surface(
+                onClick = { showBusinessGrowthDialog = true },
+                shape = RoundedCornerShape(16.dp),
+                color = CharcoalSurface,
+                border = BorderStroke(1.5f.dp, Brush.linearGradient(listOf(PrivacyMint, ChampagneGold))),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("business_growth_banner_btn"),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Surface(
+                        color = PrivacyMint.copy(alpha = 0.25f),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.size(38.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = null,
+                            tint = PrivacyMint,
+                            modifier = Modifier.padding(9.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "🚀 کیت رشد وایرال و فروش کسب‌وکار",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = PrivacyMint,
+                        )
+                        Text(
+                            text = "تست ۷ روزه VIP، کارت ویزیت دیجیتال QR و بنرهای فصلی",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StoneMuted,
+                        )
+                    }
+                }
+            }
 
             // Active Business Persona Customization Bar
             Surface(
@@ -895,6 +1067,68 @@ fun StudioHomeScreen(
             Spacer(modifier = Modifier.height(8.dp))
         }
 
+        if (showVisitorDialog) {
+            VisitorQuickPersonalizeDialog(
+                initialProfile = storefrontProfile,
+                onApplyHomeOnly = { updated ->
+                    BrandPrefs.saveStorefrontProfile(context, updated)
+                    storefrontProfile = updated
+                    activePersona = updated.category.mappedPersona
+                    brandName = updated.storeName.trim()
+                    watermarkEnabled = updated.applyWatermark && brandName.isNotBlank()
+                    if (updated.category.mappedPersona in setOf(
+                            BusinessPersona.WEDDING_ATELIER,
+                            BusinessPersona.SELF_MODELING,
+                            BusinessPersona.BOUTIQUE,
+                        ) && experienceMode == AppExperienceMode.SIMPLE
+                    ) {
+                        onModeChange(AppExperienceMode.PRO)
+                    }
+                    showVisitorDialog = false
+                },
+                onApplyAndOpenStudio = { updated ->
+                    BrandPrefs.saveStorefrontProfile(context, updated)
+                    storefrontProfile = updated
+                    activePersona = updated.category.mappedPersona
+                    brandName = updated.storeName.trim()
+                    watermarkEnabled = updated.applyWatermark && brandName.isNotBlank()
+                    if (updated.category.primaryTab in setOf(
+                            StudioTab.WEDDING,
+                            StudioTab.AVATAR,
+                            StudioTab.DIRECTOR,
+                        ) && experienceMode == AppExperienceMode.SIMPLE
+                    ) {
+                        onModeChange(AppExperienceMode.PRO)
+                    }
+                    showVisitorDialog = false
+                    onOpenTab(updated.category.primaryTab)
+                },
+                onDismiss = { showVisitorDialog = false },
+            )
+        }
+        if (showSalonConsultationDialog) {
+            SalonVirtualConsultationDialog(
+                onDismiss = { showSalonConsultationDialog = false },
+            )
+        }
+        if (showMagicLookbookDialog) {
+            MagicLookbookDialog(
+                profile = storefrontProfile,
+                onDismiss = { showMagicLookbookDialog = false },
+            )
+        }
+        if (showBridalAtelierDialog) {
+            BridalAtelierConsultationDialog(
+                profile = storefrontProfile,
+                onDismiss = { showBridalAtelierDialog = false },
+            )
+        }
+        if (showBusinessGrowthDialog) {
+            BusinessGrowthKitDialog(
+                profile = storefrontProfile,
+                onDismiss = { showBusinessGrowthDialog = false },
+            )
+        }
         if (showPersonaDialog) {
             PersonaSettingsDialog(
                 initialPersona = activePersona,
@@ -909,6 +1143,7 @@ fun StudioHomeScreen(
                     activePersona = persona
                     brandName = newBrand
                     watermarkEnabled = wmOn
+                    storefrontProfile = BrandPrefs.getStorefrontProfile(context)
                     // 5. Apply the existing experience-mode rules without breaking user settings
                     if (persona in setOf(
                             BusinessPersona.WEDDING_ATELIER,

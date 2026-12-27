@@ -310,7 +310,7 @@ class VideoViewModel(application: Application) : AndroidViewModel(application) {
                     autoTrackFaces = state.autoTrackFaces,
                     liteMode = state.liteMode,
                     voiceEffect = state.voiceEffect,
-                    watermarkText = BrandPrefs.getActiveWatermark(getApplication()),
+                    watermarkText = BrandPrefs.getEffectiveExportWatermark(getApplication()),
                     onProgress = { pct ->
                         _uiState.update { it.copy(exportProgressPercent = pct) }
                     },

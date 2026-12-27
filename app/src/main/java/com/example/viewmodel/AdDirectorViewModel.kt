@@ -8,9 +8,21 @@ import android.util.Log
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.annotation.StringRes
 import com.example.R
+import com.example.engine.BrandPrefs
 import com.example.engine.ImageProcessor
+import com.example.engine.VoiceLanguage
 import com.example.model.StoryTemplate
+import com.example.offline.advertising.OfflineAdBrief
+import com.example.offline.advertising.OfflineAdDirector
+import com.example.offline.models.EngineKind
+import com.example.offline.models.EngineOutcome
+import com.example.offline.models.FeatureId
+import com.example.offline.privacy.NetworkStatusHelper
+import com.example.offline.privacy.PrivacyModeStore
+import com.example.offline.registry.EngineSelector
+import com.example.offline.registry.SelectionDecision
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
@@ -77,15 +89,26 @@ data class AiAdCampaign(
     val hashtags: String,
 )
 
+enum class AdTargetFormat(@StringRes val labelRes: Int, val promptHint: String) {
+    AD_CAMPAIGN(R.string.director_format_ad, "comprehensive promotional ad campaign"),
+    STORY(R.string.director_format_story, "9:16 Instagram Story sequence with instant hook and tap-friendly CTA"),
+    REEL(R.string.director_format_reel, "dynamic vertical video Reel with voiceover narration, pacing, and subtitles"),
+    POSTER(R.string.director_format_poster, "bold commercial poster / flyer with crisp headline, badge, and price/CTA"),
+}
+
 @Immutable
 data class AdDirectorUiState(
     val mediaItems: List<DirectorMediaItem> = emptyList(),
     val productBrief: String = "",
+    val targetFormat: AdTargetFormat = AdTargetFormat.AD_CAMPAIGN,
+    val scriptLanguage: VoiceLanguage = VoiceLanguage.PERSIAN,
     val isGenerating: Boolean = false,
     val campaign: AiAdCampaign? = null,
     val errorRes: Int? = null,
     val errorDynamic: String? = null,
     val statusRes: Int? = null,
+    val isOfflineResult: Boolean = false,
+    val offlineNote: String? = null,
 )
 
 class AdDirectorViewModel(application: Application) : AndroidViewModel(application) {
@@ -96,21 +119,21 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
     private val campaignSchema by lazy {
         Schema.obj(
             properties = mapOf(
-                "headline" to Schema.string(description = "Short punchy Persian advertising headline (max 32 chars)"),
-                "badge" to Schema.string(description = "Short Persian corner badge like فروش ویژه or جدید (max 16 chars)"),
-                "cta" to Schema.string(description = "Short Persian call-to-action or price prompt (max 36 chars)"),
-                "voiceoverScript" to Schema.string(description = "Natural persuasive Persian voice-over narration script (2 to 4 sentences)"),
+                "headline" to Schema.string(description = "Short punchy advertising headline in the requested language (max 32 chars)"),
+                "badge" to Schema.string(description = "Short corner badge in the requested language like فروش ویژه / عرض خاص / New (max 16 chars)"),
+                "cta" to Schema.string(description = "Short call-to-action or price prompt in the requested language (max 36 chars)"),
+                "voiceoverScript" to Schema.string(description = "Natural native persuasive voice-over narration script (2 to 4 sentences) in the requested language, clean of hashtags/emojis"),
                 "slideSubtitles" to Schema.array(
                     items = Schema.string(),
-                    description = "One short Persian subtitle per uploaded media slide",
+                    description = "One short subtitle per uploaded media slide in the requested language",
                 ),
                 "recommendedSecondsPerSlide" to Schema.integer(description = "Recommended edit pacing between 2 and 6 seconds"),
                 "recommendedTemplate" to Schema.enumeration(
                     values = listOf("LUXURY_FRAME", "SALE_PROMO", "MINIMAL_POLAROID", "NEON_NIGHT"),
                     description = "Best visual story template matching the product mood",
                 ),
-                "musicMood" to Schema.string(description = "Short Persian recommendation for background music mood and tempo"),
-                "hashtags" to Schema.string(description = "4 to 6 relevant Persian Instagram hashtags separated by spaces"),
+                "musicMood" to Schema.string(description = "Short recommendation for background music mood and tempo in the requested language"),
+                "hashtags" to Schema.string(description = "4 to 6 relevant hashtags separated by spaces in the requested language"),
             ),
         )
     }
@@ -128,10 +151,11 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
             },
             systemInstruction = content {
                 text(
-                    "You are an expert Persian social media creative director and video editor for Instagram Reels and Stories. " +
+                    "You are AFRINOVA's expert creative director, copywriter, and video editor for Ads, Instagram Stories, Reels, and Posters. " +
                         "Analyze the provided product photos and video keyframes carefully, then return a concise, high-converting, " +
-                        "strictly JSON Persian ad campaign package with realistic copy and clean editing direction. " +
-                        "All text fields except recommendedTemplate must be in natural modern Persian (Farsi).",
+                        "strictly JSON creative package with realistic native copy, narration script, editing direction, and music mood. " +
+                        "Always write all text fields (except recommendedTemplate) in the EXACT requested output language " +
+                        "(natural Iranian Persian, natural modern Arabic, or natural English) with healthy, native phrasing.",
                 )
             },
         )
@@ -207,6 +231,14 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
         _uiState.update { it.copy(productBrief = value.take(240)) }
     }
 
+    fun selectTargetFormat(format: AdTargetFormat) {
+        _uiState.update { it.copy(targetFormat = format) }
+    }
+
+    fun selectScriptLanguage(language: VoiceLanguage) {
+        _uiState.update { it.copy(scriptLanguage = language) }
+    }
+
     fun consumeStatus() {
         _uiState.update { it.copy(statusRes = null) }
     }
@@ -222,12 +254,30 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
             _uiState.update { it.copy(statusRes = R.string.director_need_media) }
             return
         }
-        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(getApplication(), com.example.engine.QuotaFeature.DIRECTOR)) {
+        val app = getApplication<Application>()
+        val decision = EngineSelector.select(
+            featureId = FeatureId.AD_DIRECTOR_AI,
+            privacyMode = PrivacyModeStore.getMode(app),
+            isNetworkAvailable = NetworkStatusHelper.isNetworkAvailable(app),
+            consent = PrivacyModeStore.getConsent(app),
+            requiresImageUpload = true,
+        )
+        when (decision) {
+            is SelectionDecision.UseEngine -> if (decision.engine == EngineKind.LOCAL_OFFLINE) {
+                generateOfflineCampaign(decision.fallbackNote)
+                return
+            }
+            is SelectionDecision.Blocked -> {
+                generateOfflineCampaign(decision.messageFa)
+                return
+            }
+        }
+        if (!com.example.engine.UsageQuotaManager.requireOrPrompt(app, com.example.engine.QuotaFeature.DIRECTOR)) {
             return
         }
 
         _uiState.update {
-            it.copy(isGenerating = true, errorRes = null, errorDynamic = null)
+            it.copy(isGenerating = true, errorRes = null, errorDynamic = null, offlineNote = null)
         }
 
         viewModelScope.launch {
@@ -239,12 +289,18 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
                         image(item.bitmap)
                     }
                     val brief = state.productBrief.trim()
+                    val langInstruction = when (state.scriptLanguage) {
+                        VoiceLanguage.PERSIAN -> "Iranian Persian (Farsi)"
+                        VoiceLanguage.ARABIC -> "Modern Standard Arabic"
+                        VoiceLanguage.ENGLISH -> "Natural English"
+                    }
                     text(
-                        if (brief.isNotEmpty()) {
-                            "Product / campaign brief from user: $brief. Create ${state.mediaItems.size} slide subtitles."
-                        } else {
-                            "Create a compelling Persian Instagram Reel + Story ad campaign for these ${state.mediaItems.size} slides."
-                        },
+                        "Output language: $langInstruction. Target format: ${state.targetFormat.promptHint}. " +
+                            if (brief.isNotEmpty()) {
+                                "Product / campaign brief from user: $brief. Create ${state.mediaItems.size} slide subtitles."
+                            } else {
+                                "Create a compelling creative package for these ${state.mediaItems.size} slides."
+                            },
                     )
                 }
 
@@ -264,9 +320,14 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
                 }
 
                 val parsed = parseCampaignJson(jsonString, state.mediaItems.size)
-                com.example.engine.UsageQuotaManager.recordSuccess(getApplication(), com.example.engine.QuotaFeature.DIRECTOR)
+                com.example.engine.UsageQuotaManager.recordSuccess(app, com.example.engine.QuotaFeature.DIRECTOR)
                 _uiState.update {
-                    it.copy(isGenerating = false, campaign = parsed)
+                    it.copy(
+                        isGenerating = false,
+                        campaign = parsed,
+                        isOfflineResult = false,
+                        offlineNote = null,
+                    )
                 }
             } catch (e: TimeoutCancellationException) {
                 Log.e(DIRECTOR_TAG, "AI Director timed out after fallback", e)
@@ -285,6 +346,102 @@ class AdDirectorViewModel(application: Application) : AndroidViewModel(applicati
                     )
                 }
             }
+        }
+    }
+
+    fun generateOfflineCampaign(fallbackNote: String? = null) {
+        val state = _uiState.value
+        if (state.isGenerating) return
+        if (state.mediaItems.isEmpty()) {
+            _uiState.update { it.copy(statusRes = R.string.director_need_media) }
+            return
+        }
+        val app = getApplication<Application>()
+        val productName = state.productBrief.trim().ifEmpty {
+            app.getString(R.string.offline_director_default_product)
+        }
+        val musicAssets = OfflineAdDirector.discoverBundledMusicAssets(app)
+        val outcome = OfflineAdDirector.buildPlan(
+            brief = OfflineAdBrief(
+                persona = BrandPrefs.getBusinessPersona(app),
+                productName = productName,
+                imageCount = state.mediaItems.size,
+                shopWatermark = BrandPrefs.getEffectiveExportWatermark(app),
+            ),
+            availableMusicAssetPaths = musicAssets,
+        )
+        when (outcome) {
+            is EngineOutcome.Success -> {
+                val plan = outcome.value
+                val reelDraft = plan.toReelDraft()
+                val mapped = when (state.scriptLanguage) {
+                    VoiceLanguage.PERSIAN -> AiAdCampaign(
+                        headline = plan.headline,
+                        badge = plan.badgeText,
+                        cta = plan.ctaText,
+                        voiceoverScript = listOf(plan.headline, plan.subtitle, plan.ctaText)
+                            .filter { it.isNotBlank() }
+                            .joinToString(". "),
+                        slideSubtitles = reelDraft.subtitleLines,
+                        recommendedSecondsPerSlide = reelDraft.secondsPerSlide,
+                        recommendedTemplate = plan.recommendedStoryTemplate,
+                        musicMood = plan.suggestedMusicAssetPath?.substringAfterLast('/')
+                            ?: app.getString(R.string.offline_director_music_note),
+                        hashtags = app.getString(R.string.offline_director_hashtags),
+                    )
+                    VoiceLanguage.ARABIC -> AiAdCampaign(
+                        headline = "عرض خاص: $productName",
+                        badge = if (state.targetFormat == AdTargetFormat.POSTER) "تصميم حصري" else "جديد",
+                        cta = "اطلب الآن أو تواصل معنا للأسعار",
+                        voiceoverScript = "اكتشف $productName بجودة استثنائية وتفاصيل راقية. اطلب الآن عبر الرسائل الخاصة.",
+                        slideSubtitles = List(state.mediaItems.size) { idx ->
+                            when (idx) {
+                                0 -> productName
+                                state.mediaItems.lastIndex -> "اطلب الآن"
+                                else -> "جودة عالية وتفاصيل مميزة"
+                            }
+                        },
+                        recommendedSecondsPerSlide = reelDraft.secondsPerSlide,
+                        recommendedTemplate = plan.recommendedStoryTemplate,
+                        musicMood = plan.suggestedMusicAssetPath?.substringAfterLast('/')
+                            ?: "إيقاع هادئ وأنيق (محلي)",
+                        hashtags = "#تصميم #إعلان #عروض #آفرينوفا",
+                    )
+                    VoiceLanguage.ENGLISH -> AiAdCampaign(
+                        headline = "Featured: $productName",
+                        badge = if (state.targetFormat == AdTargetFormat.POSTER) "LIMITED" else "NEW",
+                        cta = "Message us now to order",
+                        voiceoverScript = "Discover $productName, crafted with care and refined style. Reach out now to reserve yours.",
+                        slideSubtitles = List(state.mediaItems.size) { idx ->
+                            when (idx) {
+                                0 -> productName
+                                state.mediaItems.lastIndex -> "Order yours today"
+                                else -> "Clean quality & standout design"
+                            }
+                        },
+                        recommendedSecondsPerSlide = reelDraft.secondsPerSlide,
+                        recommendedTemplate = plan.recommendedStoryTemplate,
+                        musicMood = plan.suggestedMusicAssetPath?.substringAfterLast('/')
+                            ?: "Warm modern beat (offline)",
+                        hashtags = "#afrinova #promo #design #reels",
+                    )
+                }
+                _uiState.update {
+                    it.copy(
+                        isGenerating = false,
+                        campaign = mapped,
+                        errorRes = null,
+                        errorDynamic = null,
+                        isOfflineResult = true,
+                        offlineNote = fallbackNote ?: plan.warnings.firstOrNull(),
+                        statusRes = R.string.director_offline_ready,
+                    )
+                }
+            }
+            is EngineOutcome.Failure -> _uiState.update {
+                it.copy(isGenerating = false, errorDynamic = outcome.message)
+            }
+            else -> Unit
         }
     }
 
