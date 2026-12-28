@@ -1,52 +1,44 @@
 # AFRINOVA | Release Blockers & Risk Assessment
 
-**Repository:** `https://github.com/siavashstara-art/Afrinova-Mission`  
-**Audit Date:** 2026-12-27  
-**Auditor:** Strategic, Technical & Commercial Advisory Board  
+**Updated:** 2026-12-28 (Evidence-Based Correction)  
+**Verdict:** `NOT_READY_FOR_PUBLIC_PAID_RELEASE` (`RELEASE_CANDIDATE_FOR_OFFLINE_BETA_ONLY`)
 
 ---
 
-## 1. Blocker Severity Matrix
+## 1. Fixed in Code (2026-12-28)
 
-| Severity Level | Definition | Current Count |
-|---|---|:---:|
-| **P0 - Critical (Release Blocker)** | App crashes, compilation failure, data corruption, hardcoded secret exposure, or total failure of core CUJ. | **0** |
-| **P1 - High (Pre-Launch Priority)** | Missing commercial payment automation or third-party service credential requirements. | **1** |
-| **P2 - Medium (Hardware & Performance)** | Physical hardware edge cases (e.g. video rendering latency on low-end chipsets). | **1** |
-| **P3 - Low (Cosmetic & Polish)** | Minor UI layout adjustments or copy refinements. | **0** |
-
----
-
-## 2. Detailed Blocker Analysis & Mitigations
-
-### Blocker 1 (P1): Direct Iranian In-App Payment Gateway Automation
-- **Status:** Open / Commercial
-- **Impact:** Users currently view subscription tiers and copy contact info to WhatsApp or pay via field sales rep, rather than completing automated 1-click checkout inside the app.
-- **Root Cause:** Integration with Iranian payment aggregators (e.g. ZarinPal or Cafe Bazaar In-App Billing) requires a legal business entity and Enamad certification.
-- **Current Mitigation:** Operational workflow allows field sales reps to activate subscriptions on the spot, and WhatsApp direct payment communication is already wired into all dialogs.
-- **Resolution Target:** 14-30 days post-incorporation.
-
-### Blocker 2 (P2): Video Encoding Thermal & Memory Constraints on Low-RAM Devices
-- **Status:** Mitigated / Monitored
-- **Impact:** Video encoding (>15 seconds 1080p) on Android devices with <= 2GB RAM may encounter frame drops or OutOfMemory errors.
-- **Mitigation Implemented:** A dedicated **"Lite Mode" (حالت سریع و سبک)** toggle is pre-engineered in `VideoScreen.kt` and `VideoProcessor.kt` to downsample frames and throttle memory consumption during rendering.
-- **Resolution Target:** Continuous monitoring during beta rollout.
-
-### Blocker 3 (P3): SMS Delivery Latency for Iran Mobile (+98)
-- **Status:** Mitigated / Monitored
-- **Impact:** Peak-hour telecom carrier SMS filtering or latency can delay 6-digit OTP codes.
-- **Mitigation Implemented:** Google Sign-In via Jetpack Credential Manager is featured prominently as the zero-latency primary registration path, and offline tools require zero registration to function.
-- **Resolution Target:** Production monitoring.
+1. **Cloud Consent & Offline Privacy Gate (P0):** `EditorViewModel.applyAiBackgroundReplacement()` and `VideoViewModel.replaceFrameBackground()` now enforce `EngineSelector.select(FeatureId.AI_BACKGROUND_REPLACE, ...)`, blocking calls in `FULL_OFFLINE` mode, without explicit `allowCloudImageUpload` consent, or without network connectivity. Both also check `UsageQuotaManager.requireOrPrompt(...)` and only call `recordSuccess(...)` after `AiImageResult.Success`. Covered by `PrivacyConsentGateTest` (4 tests).
+2. **Google Play Target SDK (P1):** Upgraded `compileSdk` and `targetSdk` from `35` to `36` in `app/build.gradle.kts` and updated `.github/workflows/android-release.yml` to `platforms;android-36`.
+3. **CI Automated Test Gate (P1):** Added `./gradlew :app:testDebugUnitTest --stacktrace` to `.github/workflows/android-release.yml` prior to APK/AAB packaging.
+4. **MediaCodec Drain Timeout Guards (P2):** Added overall wall-clock deadlines (`30s` EOS / `5s` active frame) and max retry limits throwing `TimeoutException` inside `VideoProcessor.kt` and `ReelExporter.kt`.
+5. **Real Offline QR Generation (Feature):** Implemented `QrCodeGenerator.kt` (`com.google.zxing:core:3.5.3`) in `MagicLookbookDialog.kt` and `BusinessGrowthKitDialog.kt` with gallery PNG saving and native share. Covered by `QrCodeGeneratorTest` (5 round-trip decoding tests).
 
 ---
 
-## 3. Go / No-Go Decision
+## 2. Open Blockers Before Public / Paid Release
 
-- **Technical Build & APK Integrity:** **GO (100% READY)**  
-  - 64/64 automated unit & Robolectric tests pass.
-  - Gradle compiles debug and release artifacts without warnings.
-  - Zero hardcoded secrets detected by automated CI scans.
-- **Offline Core Tooling:** **GO (100% READY)**  
-  - Complete zero-network functionality verified for photo privacy, body reshape, story generation, anti-copy watermarks, and contracts.
-- **Commercial Beta Rollout:** **GO (APPROVED FOR FIELD TRIALS)**  
-  - Ready for deployment to selected boutique and salon pilots in Tehran.
+### P0 — External / Commercial Blockers
+1. **No Production Payment / Entitlement Verification:** `BrandPrefs.isProActive()` reads local `SharedPreferences` and `validateAndActivateAgentCode()` returns `false`. `UsageQuotaManager` is local-only (clearing app data resets free quotas). Paid subscriptions cannot launch safely without Google Play Billing / Iranian gateway + server-side entitlement verification (or a verified signed offline license system).
+2. **No Production Signing Keystore in Workspace:** `my-upload-key.jks` is not present locally; production-signed `app-release.apk` / `app-release.aab` must be built in CI using real GitHub Secrets (`UPLOAD_KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD`).
+3. **Missing Live Firebase Verification:** `app/google-services.json` is not committed in public source archives; Firebase AI Logic, App Check enforcement, Google Sign-In, and `+98` SMS OTP must be tested live without VPN on real Iranian networks.
+
+### P1 — Quality & Pre-Launch Hardware Validation
+1. **No Physical Device Tests Yet:** Video/Reel MP4 export (`MediaCodec`), camera QR scanning, memory usage on 2GB/4GB RAM devices, and API 36 behavioral changes must be tested on real Android devices.
+2. **Referral Sample Data:** `VisitorReferralClubDialog.kt` displays clearly labeled preview/sample stats (`VisitorReferralState`); remove or gate behind a real backend before public commercial launch.
+3. **`applicationId` Finalization:** `com.aistudio.pixelpoosh.krmwqz` should be finalized before first Google Play upload.
+
+### P2 — Post-Launch / Maintainability
+1. Enable R8/ProGuard (`isMinifyEnabled = true`) after release smoke testing.
+2. Modularize large files (`HomeScreen.kt`, `AccountAndGuideDialogs.kt`, `ImageProcessor.kt`).
+3. Move remaining inline Persian strings to `strings.xml` for complete Arabic/English localization.
+4. Implement real booking/e-contract backend instead of clipboard drafts.
+
+---
+
+## 3. Actual Toolchain Versions
+- Gradle: `9.3.1`
+- AGP: `9.1.1`
+- Kotlin: `2.4.21`
+- `compileSdk`: `36` | `targetSdk`: `36` | `minSdk`: `24`
+- `versionCode`: `1` | `versionName`: `1.0`
+- `isMinifyEnabled`: `false` (release)

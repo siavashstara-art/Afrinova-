@@ -55,7 +55,7 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
-          packages: 'platforms;android-35'
+          packages: 'platforms;android-36'
 
       - name: Accept all Android SDK licenses non-interactively
         run: yes | sdkmanager --licenses
@@ -170,6 +170,9 @@ jobs:
               echo "Generated temporary debug.keystore."
             fi
           fi
+
+      - name: Run automated unit & Robolectric tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
 
       - name: Build Debug APK and AAB
         if: steps.targets.outputs.target == 'debug' || steps.targets.outputs.target == 'both'

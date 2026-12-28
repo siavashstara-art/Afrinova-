@@ -12,7 +12,15 @@ import com.example.engine.AiImageStudioService
 import com.example.engine.BrandPrefs
 import com.example.engine.ImageProcessor
 import com.example.engine.MediaExporter
+import com.example.engine.QuotaFeature
+import com.example.engine.UsageQuotaManager
 import com.example.engine.VideoProcessor
+import com.example.offline.models.EngineKind
+import com.example.offline.models.FeatureId
+import com.example.offline.privacy.NetworkStatusHelper
+import com.example.offline.privacy.PrivacyModeStore
+import com.example.offline.registry.EngineSelector
+import com.example.offline.registry.SelectionDecision
 import com.example.model.ExportFormat
 import com.example.model.ShapePreviewState
 import com.example.model.StudioBackgroundPresets
@@ -226,6 +234,33 @@ class VideoViewModel(application: Application) : AndroidViewModel(application) {
 
     fun replaceFrameBackground() {
         val raw = _uiState.value.rawFrameBitmap ?: return
+        val app = getApplication<Application>()
+        val decision = EngineSelector.select(
+            featureId = FeatureId.AI_BACKGROUND_REPLACE,
+            privacyMode = PrivacyModeStore.getMode(app),
+            isNetworkAvailable = NetworkStatusHelper.isNetworkAvailable(app),
+            consent = PrivacyModeStore.getConsent(app),
+            requiresImageUpload = true,
+        )
+        when (decision) {
+            is SelectionDecision.Blocked -> {
+                _uiState.update { it.copy(isGeneratingBg = false, bgErrorMessage = decision.messageFa) }
+                return
+            }
+            is SelectionDecision.UseEngine -> if (decision.engine != EngineKind.CLOUD_ONLINE) {
+                _uiState.update {
+                    it.copy(
+                        isGeneratingBg = false,
+                        bgErrorMessage = decision.fallbackNote ?: "تعویض پس‌زمینه ابری در حالت فعلی مجاز نیست.",
+                    )
+                }
+                return
+            }
+        }
+        if (!UsageQuotaManager.requireOrPrompt(app, QuotaFeature.VIDEO)) {
+            return
+        }
+
         val state = _uiState.value
         val preset = StudioBackgroundPresets.firstOrNull { it.id == state.selectedBgPresetId }
         val prompt = if (state.customBgPrompt.isNotBlank()) {
@@ -242,6 +277,7 @@ class VideoViewModel(application: Application) : AndroidViewModel(application) {
             )
             when (result) {
                 is AiImageResult.Success -> {
+                    UsageQuotaManager.recordSuccess(app, QuotaFeature.VIDEO)
                     val fitted = if (result.bitmap.width == raw.width && result.bitmap.height == raw.height) {
                         result.bitmap
                     } else {

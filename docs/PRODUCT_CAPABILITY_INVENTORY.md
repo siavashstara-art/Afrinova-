@@ -38,8 +38,8 @@ This document provides a strictly evidence-based audit of implemented capabiliti
 To ensure complete technical honesty and prevent commercial ambiguity, the following subsystems are explicitly demarcated:
 
 ### 3.1. QR Codes & Viral Marketing
-- **Current State:** **`PARTIALLY_IMPLEMENTED`**
-- **Distinction:** `MagicLookbookDialog.kt` renders an illustrative **QR visual icon/placeholder** and generates a structured promotional text kit copied to the system clipboard for WhatsApp/Telegram. It does **NOT** generate dynamic, camera-scannable QR matrix bitmaps via a ZXing/QR-generator library.
+- **Current State:** **`WORKING_AND_VERIFIED`** (offline QR generation); online loyalty tracking remains **`PLANNED`**
+- **Distinction:** `MagicLookbookDialog.kt` and `BusinessGrowthKitDialog.kt` now generate **real, camera-scannable QR matrix bitmaps** offline via `QrCodeGenerator.kt` (`com.google.zxing:core:3.5.3`) with gallery PNG saving (`MediaStore`) and native share. Online loyalty/analytics tracking still requires a backend.
 
 ### 3.2. Booking & Contracts
 - **Current State:** **`PARTIALLY_IMPLEMENTED`**
@@ -62,15 +62,5 @@ To ensure complete technical honesty and prevent commercial ambiguity, the follo
 
 ## 4. Test Infrastructure & Actual Build Status
 
-- **Unit & Robolectric Test Suite:** 64 total tests passing cleanly (`./gradlew testDebugUnitTest` exit code: `0`):
-  - `AfarineshStylingModelsTest`: 5 passed
-  - `AudioMixerEngineTest`: 8 passed
-  - `CatalogAndMenswearTest`: 4 passed
-  - `ExampleRobolectricTest`: 18 passed
-  - `ExampleUnitTest`: 1 passed
-  - `GuideAssistantTest`: 3 passed
-  - `IranPhoneUtilsTest`: 3 passed
-  - `MultilingualVoiceEngineTest`: 8 passed
-  - `StorefrontProfileTest`: 3 passed
-  - `OfflineEngineUnitTests`: 11 passed
-- **Android Gradle Build:** targetSdk 35, compileSdk 35, minSdk 24, JDK 21 temurin. Produces verifiable `app-debug.apk` (29MB) via `./gradlew assembleDebug` (exit code: `0`).
+- **Unit & Robolectric Test Suite:** 73 total tests (64 baseline + 5 `QrCodeGeneratorTest` + 4 `PrivacyConsentGateTest`); executed via `./gradlew :app:testDebugUnitTest` (and now gated in `.github/workflows/android-release.yml`).
+- **Actual Toolchain & Build Config:** Gradle `9.3.1`, AGP `9.1.1`, Kotlin `2.4.21`, `compileSdk = 36`, `targetSdk = 36`, `minSdk = 24`, `versionCode = 1`, `versionName = "1.0"`, Java bytecode target `JavaVersion.VERSION_11` (JDK 21 in CI).

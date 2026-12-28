@@ -25,6 +25,7 @@ import androidx.core.content.res.ResourcesCompat
 import com.example.R
 import java.io.File
 import java.nio.ByteBuffer
+import java.util.concurrent.TimeoutException
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
@@ -161,11 +162,21 @@ object ReelExporter {
 
             fun drainVideo(endOfStream: Boolean) {
                 if (endOfStream) codec.signalEndOfInputStream()
+                val deadlineNs = System.nanoTime() + (if (endOfStream) 30_000_000_000L else 5_000_000_000L)
+                var emptyPolls = 0
+                val maxEmptyPolls = if (endOfStream) 300 else 50
                 while (true) {
+                    if (System.nanoTime() > deadlineNs) {
+                        throw TimeoutException("MediaCodec drainVideo timed out (endOfStream=$endOfStream)")
+                    }
                     val outIdx = codec.dequeueOutputBuffer(bufferInfo, 10_000L)
                     when {
                         outIdx == MediaCodec.INFO_TRY_AGAIN_LATER -> {
                             if (!endOfStream) break
+                            emptyPolls++
+                            if (emptyPolls >= maxEmptyPolls) {
+                                throw TimeoutException("MediaCodec reel encoder did not emit EOS within retry limit")
+                            }
                         }
                         outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                             if (muxerStarted) break

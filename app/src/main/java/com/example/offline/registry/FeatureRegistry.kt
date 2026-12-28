@@ -161,6 +161,16 @@ object FeatureRegistry {
             limitations = listOf("در نبود اینترنت یا در حالت تمام‌آفلاین، به موتور قاعده‌محور بازمی‌گردد."),
         ),
         FeatureDescriptor(
+            id = FeatureId.AI_BACKGROUND_REPLACE,
+            displayNameFa = "تعویض هوشمند پس‌زمینه (Firebase AI)",
+            implementationStatus = ImplementationStatus.IMPLEMENTED_IN_REPO,
+            availability = EngineAvailability.ONLINE_ONLY,
+            hasLocalEngine = false,
+            hasCloudEngine = true,
+            testStatus = TestStatus.UNTESTED_E2E,
+            limitations = listOf("نیازمند اینترنت، رضایت صریح ارسال تصویر و فعال‌بودن Firebase/App Check است."),
+        ),
+        FeatureDescriptor(
             id = FeatureId.CLOUD_AUTH,
             displayNameFa = "ورود با گوگل / پیامک ایران (Firebase Auth)",
             implementationStatus = ImplementationStatus.IMPLEMENTED_IN_REPO,

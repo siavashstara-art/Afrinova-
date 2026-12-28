@@ -57,6 +57,7 @@ enum class FeatureId {
     WEDDING_MONTAGE,
     FASHION_AVATAR_AI,
     AD_DIRECTOR_AI,
+    AI_BACKGROUND_REPLACE,
     CLOUD_AUTH,
 }
 
