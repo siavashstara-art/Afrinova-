@@ -986,7 +986,7 @@
     <string name="bridal_contract_btn">کپی پیش‌نویس هماهنگی عروس (واتساپ)</string>
     <string name="bridal_contract_copied">پیش‌نویس هماهنگی عروس در کلیپ‌بورد کپی شد</string>
     <string name="growth_kit_title">کیت رشد وایرال و معرفی کسب‌وکار</string>
-    <string name="growth_kit_subtitle">وضعیت دسترسی پرو، کارت معرفی متنی و قالب‌های جشنواره (کارت ویزیت QR و فعال‌سازی آنلاین نیازمند اتصال سرور است)</string>
+    <string name="growth_kit_subtitle">وضعیت دسترسی پرو، کارت معرفی با کد QR واقعی و قالب‌های کپی‌شدنی جشنواره (فعال‌سازی آنلاین نیازمند سرور است)</string>
     <string name="growth_tab_trial">وضعیت اشتراک</string>
     <string name="growth_tab_card">کارت معرفی دیجیتال</string>
     <string name="growth_tab_festivals">بنرهای جشنواره</string>

@@ -5,8 +5,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,8 +23,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.LocalActivity
-import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
@@ -33,13 +35,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -48,8 +51,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
+import com.example.engine.BrandPrefs
 import com.example.model.BusinessGrowthDataProvider
 import com.example.model.StorefrontProfile
+import com.example.offline.qr.QrCodeGenerator
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
 import com.example.ui.theme.CharcoalSurface
@@ -68,6 +73,8 @@ fun BusinessGrowthKitDialog(
     val context = LocalContext.current
     val shopName = profile.storeName.ifBlank { "سالن / مزون رویال" }
     val cardToast = stringResource(R.string.growth_card_copied)
+    val qrPayload = remember(profile) { QrCodeGenerator.buildStorefrontQrPayload(profile) }
+    val qrBitmap = remember(qrPayload) { QrCodeGenerator.generateQrBitmap(qrPayload, 256) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -131,7 +138,7 @@ fun BusinessGrowthKitDialog(
                 }
 
                 // 1. Honest Subscription / Trial Status Card
-                val isProActive = remember { com.example.engine.BrandPrefs.isProActive(context) }
+                val isProActive = remember { BrandPrefs.isProActive(context) }
                 Surface(
                     color = GraphiteElevated,
                     shape = RoundedCornerShape(16.dp),
@@ -169,7 +176,7 @@ fun BusinessGrowthKitDialog(
                     }
                 }
 
-                // 2. Digital Business Card (Text Export)
+                // 2. Digital Business Card with real scannable QR code
                 Surface(
                     color = CharcoalSurface,
                     shape = RoundedCornerShape(16.dp),
@@ -182,28 +189,56 @@ fun BusinessGrowthKitDialog(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            Icon(Icons.Rounded.QrCode2, contentDescription = null, tint = ChampagneGold, modifier = Modifier.size(20.dp))
-                            Text(
-                                text = "کارت معرفی متنی $shopName (آیکون QR نمایشی)",
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = ChampagneGoldBright,
-                            )
+                            if (qrBitmap != null) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(72.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(Color.White)
+                                        .padding(4.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Image(
+                                        bitmap = qrBitmap.asImageBitmap(),
+                                        contentDescription = "کد QR کارت معرفی $shopName",
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("growth_kit_qr_image"),
+                                    )
+                                }
+                            }
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(
+                                    text = "کارت معرفی دیجیتال $shopName",
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = ChampagneGoldBright,
+                                )
+                                Text(
+                                    text = "آدرس: ${profile.address.ifBlank { "تهران / آتلیه مرکزی" }}\nاینستاگرام: ${profile.instagramHandle.ifBlank { "@salon" }}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = IvoryText,
+                                )
+                                Text(
+                                    text = "QR قابل اسکن آفلاین",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = PrivacyMint,
+                                )
+                            }
                         }
-                        Text(
-                            text = "آدرس: ${profile.address.ifBlank { "تهران / آتلیه مرکزی" }}\nاینستاگرام: ${profile.instagramHandle.ifBlank { "@salon" }}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = IvoryText,
-                        )
                         Button(
                             onClick = {
                                 val cardText = buildString {
                                     appendLine("📇 [کارت معرفی $shopName]")
                                     appendLine("📍 آدرس: ${profile.address.ifBlank { "تهران" }}")
                                     appendLine("📞 ساعات کاری: ${profile.receptionHours.ifBlank { "۱۰ تا ۲۰" }}")
-                                    appendLine("🔗 اینستاگرام: ${profile.instagramHandle.ifBlank { "@salon" }}")
-                                    appendLine("✨ طراحی با استودیوی آفرینوا")
+                                    appendLine("🔗 لینک / اینستاگرام: $qrPayload")
+                                    appendLine("✨ طراحی با استودیوی آفرینُوا")
                                 }.trim()
                                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                                 cm?.setPrimaryClip(ClipData.newPlainText("DigitalCard", cardText))
@@ -226,19 +261,32 @@ fun BusinessGrowthKitDialog(
                     }
                 }
 
-                // 3. Seasonal Festival Banners
+                // 3. Interactive Seasonal Festival Banners (tap to copy promo caption)
                 Text(
-                    text = "بنرهای جشنواره‌های فصلی و مناسبتی",
+                    text = "قالب‌های جشنواره (برای کپی متن تبلیغاتی بزنید)",
                     style = MaterialTheme.typography.labelLarge,
                     color = IvoryText,
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     BusinessGrowthDataProvider.festivalTemplates.forEach { fest ->
                         Surface(
+                            onClick = {
+                                val promoText = buildString {
+                                    appendLine("🎉 ${fest.title} — ${fest.discountBadge}")
+                                    appendLine(fest.subtitle)
+                                    appendLine("📍 $shopName | ${profile.address.ifBlank { "هماهنگی قبلی" }}")
+                                    appendLine("🔗 $qrPayload")
+                                }.trim()
+                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                cm?.setPrimaryClip(ClipData.newPlainText("FestivalPromo", promoText))
+                                Toast.makeText(context, "متن جشنواره «${fest.title}» کپی شد", Toast.LENGTH_SHORT).show()
+                            },
                             shape = RoundedCornerShape(12.dp),
                             color = GraphiteElevated,
                             border = BorderStroke(1.dp, HairlineBorder),
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("festival_template_${fest.id}"),
                         ) {
                             Row(
                                 modifier = Modifier
@@ -266,6 +314,12 @@ fun BusinessGrowthKitDialog(
                                         )
                                     }
                                 }
+                                Icon(
+                                    imageVector = Icons.Rounded.ContentCopy,
+                                    contentDescription = "کپی متن جشنواره",
+                                    tint = ChampagneGold,
+                                    modifier = Modifier.size(18.dp),
+                                )
                             }
                         }
                     }

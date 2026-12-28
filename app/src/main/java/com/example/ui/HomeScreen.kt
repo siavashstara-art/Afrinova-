@@ -385,7 +385,7 @@ fun StudioHomeScreen(
                             color = ChampagneGoldBright,
                         )
                         Text(
-                            text = "کپی کیت تبلیغاتی واتساپ و پیش‌نمایش کارت QR",
+                            text = "ساخت کد QR واقعی قابل اسکن و کیت معرفی واتساپ",
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                         )
@@ -473,7 +473,7 @@ fun StudioHomeScreen(
                             color = PrivacyMint,
                         )
                         Text(
-                            text = "وضعیت اشتراک، کارت معرفی متنی و قالب‌های جشنواره",
+                            text = "وضعیت اشتراک، کارت QR واقعی و قالب‌های کپی‌شدنی جشنواره",
                             style = MaterialTheme.typography.bodySmall,
                             color = StoneMuted,
                         )
