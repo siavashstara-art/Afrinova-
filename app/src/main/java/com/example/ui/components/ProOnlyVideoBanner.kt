@@ -41,6 +41,8 @@ fun ProOnlyVideoBanner(
     feature: QuotaFeature,
     modifier: Modifier = Modifier,
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val remaining = UsageQuotaManager.getRemaining(context, feature)
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = ChampagneGoldDim.copy(alpha = 0.45f),
@@ -69,7 +71,11 @@ fun ProOnlyVideoBanner(
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
-                        text = stringResource(R.string.pro_only_video_badge),
+                        text = if (feature.isProOnly) {
+                            stringResource(R.string.pro_only_video_badge)
+                        } else {
+                            stringResource(R.string.quota_remaining_fmt, remaining, feature.maxFreeUses)
+                        },
                         style = MaterialTheme.typography.labelLarge,
                         color = ChampagneGoldBright,
                         fontWeight = FontWeight.Bold,
@@ -88,7 +94,11 @@ fun ProOnlyVideoBanner(
                 }
             }
             Text(
-                text = stringResource(R.string.pro_only_video_banner_desc),
+                text = if (feature.isProOnly) {
+                    stringResource(R.string.pro_only_video_banner_desc)
+                } else {
+                    "استفاده آفلاین در نسخه رایگان فعال است؛ برای سهمیه بیشتر پلن‌های پلاس و پرو را ببینید."
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = IvoryText.copy(alpha = 0.9f),
             )

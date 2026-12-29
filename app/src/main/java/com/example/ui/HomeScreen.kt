@@ -68,9 +68,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import coil.compose.AsyncImage
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,6 +88,7 @@ import com.example.model.StorefrontProfile
 import com.example.model.StudioTab
 import com.example.model.VisitorReferralState
 import com.example.ui.components.AccountAuthDialog
+import com.example.ui.components.AparatPromoBannerCard
 import com.example.ui.components.PersonaSettingsDialog
 import com.example.ui.components.PracticalGuideDialog
 import com.example.ui.components.VisitorQuickPersonalizeDialog
@@ -239,9 +242,16 @@ fun StudioHomeScreen(
                                 shape = RoundedCornerShape(16.dp),
                             ),
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_afrinova_logo_1798063921364),
+                        val logoPreview = if (LocalInspectionMode.current) {
+                            painterResource(R.drawable.img_afrinova_logo)
+                        } else {
+                            null
+                        }
+                        AsyncImage(
+                            model = R.drawable.img_afrinova_logo,
                             contentDescription = stringResource(R.string.cd_app_logo),
+                            placeholder = logoPreview,
+                            error = logoPreview,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -1085,6 +1095,71 @@ fun StudioHomeScreen(
 
             // Live Visual Trust Showcase (Before & After processed by real engines)
             VisualTrustShowcase(onOpenTab = onOpenTab)
+
+            // Official Dark 16:9 Aparat-Standard Promo Ad (in-app preview + HD save + share)
+            AparatPromoBannerCard()
+
+            // Custom Private Editions Promise for Industries & Business Owners
+            Surface(
+                color = CharcoalSurface,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(
+                    width = 1.dp,
+                    brush = Brush.horizontalGradient(
+                        listOf(ChampagneGoldBright.copy(alpha = 0.7f), ChampagneGoldDim),
+                    ),
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("home_custom_guild_promise_card"),
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(ChampagneGoldDim),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.WorkspacePremium,
+                                contentDescription = null,
+                                tint = ChampagneGoldBright,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.home_custom_guild_badge),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = ChampagneGoldBright,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = stringResource(R.string.home_custom_guild_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = IvoryText,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                    Text(
+                        text = stringResource(R.string.home_custom_guild_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = IvoryText.copy(alpha = 0.86f),
+                    )
+                }
+            }
 
             // Quiet Offline Privacy Guarantee Footer
             Surface(

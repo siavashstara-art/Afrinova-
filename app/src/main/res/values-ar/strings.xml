@@ -959,4 +959,24 @@
     <string name="storefront_watermark_toggle">إدراج اسم المتجر تلقائياً كعلامة مائية</string>
     <string name="storefront_apply_home_btn">تطبيق على الرئيسية</string>
     <string name="storefront_apply_open_btn">تطبيق وفتح الاستوديو</string>
+    <string name="home_custom_guild_badge">نسخة مخصصة للأنشطة التجارية • قريباً</string>
+    <string name="home_custom_guild_title">تطوير خاص ومخصص لنشاطك التجاري</string>
+    <string name="home_custom_guild_desc">نلتزم بتصميم وإنتاج نسخ خاصة ومخصصة من أفرينوفا لمختلف القطاعات وأصحاب الأعمال (الأزياء، البوتيكات، صالونات التجميل، أستوديوهات الأعراس، المجوهرات، الديكور والعيادات) بعلامتك التجارية وأدوات مخصصة لمجالك.</string>
+    <string name="aparat_card_title">إعلان 16:9 داكن (معيار Aparat Full HD)</string>
+    <string name="aparat_card_subtitle">بدقة 1920×1080 جاهز للنشر في Aparat وتلغرام وواتساب والشبكات الاجتماعية</string>
+    <string name="aparat_ad_badge">استوديو ذكي ودون إنترنت • نسخ مخصصة للأنشطة</string>
+    <string name="aparat_ad_headline">أفرينوفا | Afrinova</string>
+    <string name="aparat_ad_subtitle">تصميم احترافي للصور والستوري والريلز للمتاجر مع خصوصية كاملة</string>
+    <string name="aparat_ad_chip_1">عمل محلي وخاص</string>
+    <string name="aparat_ad_chip_2">للأزياء والصالونات</string>
+    <string name="aparat_ad_chip_3">تخصيص لكل نشاط</string>
+    <string name="aparat_ad_cta">ابدأ مجاناً بكل الأدوات المحلية</string>
+    <string name="aparat_ad_footer_spec">Full HD 16:9 • معيار Aparat</string>
+    <string name="aparat_ad_save_btn">حفظ HD</string>
+    <string name="aparat_ad_share_btn">مشاركة</string>
+    <string name="aparat_ad_saved_ok">تم حفظ البانر بدقة 1920×1080 في المعرض</string>
+    <string name="aparat_ad_saved_fail">تعذر حفظ أو مشاركة البانر</string>
+    <string name="aparat_ad_preview_cd">عرض الإعلان بملء الشاشة</string>
+    <string name="aparat_ad_bg_cd">خلفية إعلان أفرينوفا الداكنة</string>
+    <string name="aparat_ad_share_caption">أفرينوفا (Afrinova) — استوديو احترافي ودون إنترنت للصور والستوري والريلز لأصحاب المتاجر والصالونات والأنشطة التجارية.</string>
 </resources>

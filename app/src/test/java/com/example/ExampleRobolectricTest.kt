@@ -117,37 +117,26 @@ class ExampleRobolectricTest {
         com.example.engine.UsageQuotaManager.resetAllForTesting(context)
 
         // Wedding Montage: strictly 1 free use
-        assertEquals(1, com.example.engine.UsageQuotaManager.getRemaining(context, com.example.engine.QuotaFeature.WEDDING))
-        assertTrue(com.example.engine.UsageQuotaManager.requireOrPrompt(context, com.example.engine.QuotaFeature.WEDDING))
-        com.example.engine.UsageQuotaManager.recordSuccess(context, com.example.engine.QuotaFeature.WEDDING)
-        assertEquals(0, com.example.engine.UsageQuotaManager.getRemaining(context, com.example.engine.QuotaFeature.WEDDING))
-        assertFalse(com.example.engine.UsageQuotaManager.requireOrPrompt(context, com.example.engine.QuotaFeature.WEDDING))
-        assertTrue(com.example.engine.UsageQuotaManager.paywallVisible.value)
-        assertEquals(com.example.engine.QuotaFeature.WEDDING, com.example.engine.UsageQuotaManager.paywallFeature.value)
-
-        // Video & Reel exports: strictly Pro-only (0 free uses)
-        listOf(com.example.engine.QuotaFeature.VIDEO, com.example.engine.QuotaFeature.REEL).forEach { proFeature ->
+        // Free tier: ALL offline features unlocked with practical limits; small AI test counts
+        val expectedLimits = mapOf(
+            com.example.engine.QuotaFeature.PHOTO to 15,
+            com.example.engine.QuotaFeature.STORY to 10,
+            com.example.engine.QuotaFeature.VIDEO to 3,
+            com.example.engine.QuotaFeature.REEL to 3,
+            com.example.engine.QuotaFeature.AVATAR to 1,
+            com.example.engine.QuotaFeature.DIRECTOR to 3,
+            com.example.engine.QuotaFeature.VOICE_TTS to 2,
+            com.example.engine.QuotaFeature.WEDDING to 1,
+            com.example.engine.QuotaFeature.AI_BACKGROUND to 2,
+        )
+        expectedLimits.forEach { (feature, limit) ->
             com.example.engine.UsageQuotaManager.dismissPaywall()
-            assertTrue(proFeature.isProOnly)
-            assertEquals(0, com.example.engine.UsageQuotaManager.getRemaining(context, proFeature))
-            assertFalse(com.example.engine.UsageQuotaManager.requireOrPrompt(context, proFeature))
-            assertTrue(com.example.engine.UsageQuotaManager.paywallVisible.value)
-            assertEquals(proFeature, com.example.engine.UsageQuotaManager.paywallFeature.value)
-        }
-
-        // Every other non-video feature: strictly 2 free uses
-        val others = com.example.engine.QuotaFeature.entries.filterNot {
-            it == com.example.engine.QuotaFeature.WEDDING || it.isProOnly
-        }
-        assertTrue(others.isNotEmpty())
-        others.forEach { feature ->
-            com.example.engine.UsageQuotaManager.dismissPaywall()
-            assertEquals("Initial limit for $feature should be 2", 2, com.example.engine.UsageQuotaManager.getRemaining(context, feature))
-            assertTrue(com.example.engine.UsageQuotaManager.requireOrPrompt(context, feature))
-            com.example.engine.UsageQuotaManager.recordSuccess(context, feature)
-            assertEquals(1, com.example.engine.UsageQuotaManager.getRemaining(context, feature))
-            assertTrue(com.example.engine.UsageQuotaManager.requireOrPrompt(context, feature))
-            com.example.engine.UsageQuotaManager.recordSuccess(context, feature)
+            assertFalse("$feature should be usable on Free tier", feature.isProOnly)
+            assertEquals("Initial limit for $feature should be $limit", limit, com.example.engine.UsageQuotaManager.getRemaining(context, feature))
+            repeat(limit) {
+                assertTrue(com.example.engine.UsageQuotaManager.requireOrPrompt(context, feature))
+                com.example.engine.UsageQuotaManager.recordSuccess(context, feature)
+            }
             assertEquals(0, com.example.engine.UsageQuotaManager.getRemaining(context, feature))
             assertFalse(com.example.engine.UsageQuotaManager.requireOrPrompt(context, feature))
             assertTrue(com.example.engine.UsageQuotaManager.paywallVisible.value)
@@ -157,15 +146,19 @@ class ExampleRobolectricTest {
 
     @Test
     fun `all five subscription plans are strictly capped and profitable worst case`() {
-        val plans = com.example.engine.CappedSubscriptionPlans
-        assertEquals(listOf(1, 3, 6, 9, 12), plans.map { it.months })
-        plans.forEach { plan ->
+        val proPlans = com.example.engine.CappedSubscriptionPlans
+        val plusPlans = com.example.engine.PlusSubscriptionPlans
+        assertEquals(listOf(1, 3, 6, 9, 12), proPlans.map { it.months })
+        assertEquals(listOf(1, 6, 12), plusPlans.map { it.months })
+
+        (plusPlans + proPlans).forEach { plan ->
             assertTrue("Wedding limit must be finite positive", plan.weddingLimit in 1..100)
             assertTrue("Avatar limit must be finite positive", plan.avatarLimit in 1..200)
+            assertTrue("AI background limit must be finite positive", plan.aiBackgroundLimit in 1..300)
             assertTrue("Director limit must be finite positive", plan.directorLimit in 1..500)
             assertTrue("Offline limit must be finite positive", plan.offlineEachLimit in 1..1000)
 
-            val worstCaseAiCostUsd = (plan.weddingLimit + plan.avatarLimit) * 0.15 + plan.directorLimit * 0.01
+            val worstCaseAiCostUsd = (plan.weddingLimit + plan.avatarLimit + plan.aiBackgroundLimit) * 0.15 + plan.directorLimit * 0.01
             val priceUsd = plan.priceUsd.removePrefix("$").toDouble()
             val netAfter30PctFee = priceUsd * 0.70
             assertTrue(
@@ -177,12 +170,20 @@ class ExampleRobolectricTest {
             val worstCaseAiCostToman = worstCaseAiCostUsd * 100_000.0
             val netIranAfter30PctFee = plan.priceIranInt * 0.70
             assertTrue(
-                "Plan ${plan.id} must stay profitable in Iran Toman after 30% fee and 100% AI max usage",
+                "Plan ${plan.id} must stay profitable in Iran Toman after 30% fee and 100% AI max usage (cost=$worstCaseAiCostToman, net=$netIranAfter30PctFee)",
                 netIranAfter30PctFee > worstCaseAiCostToman,
             )
         }
-        // 1-year plan must offer strictly the highest discount and lowest per-month price
-        val monthlyIranRates = plans.map { it.priceIranInt.toDouble() / it.months }
+        // Bonus days schedule: 6m -> +10d, 9m (Pro) -> +15d, 12m -> +30d (1 full extra month)
+        assertEquals(10, plusPlans.first { it.months == 6 }.bonusDays)
+        assertEquals(30, plusPlans.first { it.months == 12 }.bonusDays)
+        assertEquals(10, proPlans.first { it.months == 6 }.bonusDays)
+        assertEquals(15, proPlans.first { it.months == 9 }.bonusDays)
+        assertEquals(30, proPlans.first { it.months == 12 }.bonusDays)
+        // AI background allowance must grow strictly with plan duration on Pro
+        assertTrue(proPlans.first { it.months == 12 }.aiBackgroundLimit > proPlans.first { it.months == 6 }.aiBackgroundLimit)
+        // 1-year plan must offer strictly the highest discount and lowest per-month price in Pro
+        val monthlyIranRates = proPlans.map { it.priceIranInt.toDouble() / it.months }
         assertTrue(
             "1-year plan must have the lowest effective monthly price",
             monthlyIranRates.last() < monthlyIranRates.dropLast(1).min(),

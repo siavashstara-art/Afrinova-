@@ -967,4 +967,24 @@
     <string name="bridal_catalog_tiara_set">Royal Tiara Bridal Set</string>
     <string name="bg_preset_bridal_palace">Bridal Salon Palace</string>
     <string name="privacy_self_modeling_hint">🔒 Home Self-Modeling Privacy: For home-based clothing and lingerie modeling where you prefer total anonymity (so no one, not even Ms. Afarinesh, can identify your face), use the Face Privacy tools above (Pixelate, Blur, or Rose) combined with skin tone adjustments and silhouette elongation.</string>
+    <string name="home_custom_guild_badge">Custom Industry Editions • Coming Soon</string>
+    <string name="home_custom_guild_title">Private, Customized Editions for Your Industry</string>
+    <string name="home_custom_guild_desc">We are committed to designing and building private, custom-branded versions of Afrinova tailored to different industries and business owners — boutiques, beauty salons, bridal ateliers, jewelry, interior design, clinics, and beyond.</string>
+    <string name="aparat_card_title">Official Dark 16:9 Ad (Aparat Full HD)</string>
+    <string name="aparat_card_subtitle">1920×1080 standard ready for Aparat, Telegram, WhatsApp, and social feeds</string>
+    <string name="aparat_ad_badge">Smart Offline Studio • Custom Industry Editions</string>
+    <string name="aparat_ad_headline">آفرینوا | Afrinova</string>
+    <string name="aparat_ad_subtitle">Create pro photos, stories, posters, and reels for your store with complete privacy</string>
+    <string name="aparat_ad_chip_1">Offline &amp; Private</string>
+    <string name="aparat_ad_chip_2">Boutiques &amp; Salons</string>
+    <string name="aparat_ad_chip_3">Custom Editions</string>
+    <string name="aparat_ad_cta">Start Free with All Offline Tools</string>
+    <string name="aparat_ad_footer_spec">Full HD 16:9 • Aparat Spec</string>
+    <string name="aparat_ad_save_btn">Save HD Banner</string>
+    <string name="aparat_ad_share_btn">Share Anywhere</string>
+    <string name="aparat_ad_saved_ok">Saved 1920×1080 PNG banner to Gallery (Afrinova)</string>
+    <string name="aparat_ad_saved_fail">Could not save or share banner</string>
+    <string name="aparat_ad_preview_cd">Preview ad fullscreen</string>
+    <string name="aparat_ad_bg_cd">Dark Afrinova commercial studio background</string>
+    <string name="aparat_ad_share_caption">Afrinova — Pro offline photo, story, poster, and reel studio for boutiques, salons, bridal ateliers, and custom industry editions. Start free with all offline tools!</string>
 </resources>

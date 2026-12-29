@@ -515,8 +515,8 @@
     <string name="plan_monthly_equivalent_iran">معادل ماهی فقط %1$s</string>
     <string name="plan_monthly_equivalent_global">معادل ماهانه %1$s</string>
     <string name="plan_annual_bonus_note">هدیه خرید یک‌ساله (محدود): +۶ عروس و داماد، +۱۲ آواتار، +۵۰ کارگردان AI و +۱۸۰ خروجی آفلاین</string>
-    <string name="plan_annual_savings_line">صرفه‌جویی قطعی نسبت به خرید ماهانه: ۳,۵۹۰,۰۰۰ تومان (معادل ۴.۵ ماه رایگان!) • خارج: $65.89</string>
-    <string name="plan_six_month_savings_line">صرفه‌جویی نسبت به خرید ماهانه: ۱,۲۹۰,۰۰۰ تومان • خارج: $20.95</string>
+    <string name="plan_annual_savings_line">صرفه‌جویی نسبت به خرید ماهانه: %1$s تومان • خارج: %2$s</string>
+    <string name="plan_six_month_savings_line">صرفه‌جویی نسبت به خرید ماهانه: %1$s تومان • خارج: %2$s</string>
     <string name="plan_other_durations_label">سایر دوره‌ها:</string>
     <string name="plan_topup_note">بسته اضافه (۱۰ عکس هوش مصنوعی): ۲۹۰,۰۰۰ تومان / $3.99</string>
     <string name="plan_offline_only_note">نسخه اقتصادی فقط آفلاین (۱ ماهه، سقف ۱۵۰ خروجی): ۱۴۹,۰۰۰ تومان / $2.99</string>
@@ -992,4 +992,24 @@
     <string name="growth_tab_festivals">بنرهای جشنواره</string>
     <string name="growth_copy_card_btn">کپی کارت معرفی برای واتساپ</string>
     <string name="growth_card_copied">کارت معرفی متنی کپی شد</string>
+    <string name="home_custom_guild_badge">نسخه اختصاصی اصناف • به‌زودی</string>
+    <string name="home_custom_guild_title">تولید اختصاصی و شخصی‌سازی‌شده برای صنف شما</string>
+    <string name="home_custom_guild_desc">ما متعهدیم آفرینوا را برای اصناف و صاحبان مشاغل مختلف (مزون، بوتیک، سالن زیبایی، آتلیه عروس، طلا و جواهر، دکوراسیون، کلینیک و سایر کسب‌وکارها) به‌صورت خصوصی، با نام برند و ابزارهای اختصاصی همان صنف طراحی و تولید کنیم.</string>
+    <string name="aparat_card_title">تبلیغ رسمی ۱۶:۹ آپارات (نسخه تاریک Full HD)</string>
+    <string name="aparat_card_subtitle">استاندارد ۱۹۲۰×۱۰۸۰ مناسب نمایش در آپارات، تلگرام، واتساپ و شبکه‌های اجتماعی</string>
+    <string name="aparat_ad_badge">استودیو هوشمند و آفلاین • نسخه اختصاصی اصناف</string>
+    <string name="aparat_ad_headline">آفرینوا | Afrinova</string>
+    <string name="aparat_ad_subtitle">ساخت حرفه‌ای عکس، استوری، پوستر و ریلز فروشگاهی با حفظ کامل حریم خصوصی</string>
+    <string name="aparat_ad_chip_1">کاملاً آفلاین و خصوصی</string>
+    <string name="aparat_ad_chip_2">مناسب مزون، بوتیک و سالن</string>
+    <string name="aparat_ad_chip_3">طراحی اختصاصی اصناف</string>
+    <string name="aparat_ad_cta">شروع رایگان با همه ابزارهای آفلاین</string>
+    <string name="aparat_ad_footer_spec">Full HD 16:9 • استاندارد آپارات</string>
+    <string name="aparat_ad_save_btn">ذخیره HD (آپارات)</string>
+    <string name="aparat_ad_share_btn">اشتراک‌گذاری</string>
+    <string name="aparat_ad_saved_ok">بنر ۱۹۲۰×۱۰۸۰ با موفقیت در گالری (Afrinova) ذخیره شد</string>
+    <string name="aparat_ad_saved_fail">خطا در ذخیره یا اشتراک‌گذاری بنر تبلیغاتی</string>
+    <string name="aparat_ad_preview_cd">نمایش تمام‌صفحه تبلیغ آپارات</string>
+    <string name="aparat_ad_bg_cd">پس‌زمینه تاریک تبلیغ استودیو آفرینوا</string>
+    <string name="aparat_ad_share_caption">آفرینوا (Afrinova) — استودیو حرفه‌ای و آفلاین تولید عکس، استوری، پوستر و ریلز برای بوتیک‌ها، مزون‌ها، سالن‌های زیبایی و سایر اصناف. شروع رایگان با تمام ابزارهای آفلاین + امکان طراحی نسخه اختصاصی برای صنف شما!</string>
 </resources>

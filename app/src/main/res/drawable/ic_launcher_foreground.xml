@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_afrinova_logo_1798063921364"
+        android:drawable="@drawable/img_afrinova_logo"
         android:gravity="center" />
 </layer-list>

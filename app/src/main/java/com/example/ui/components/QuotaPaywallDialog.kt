@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -47,8 +48,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.engine.CappedSubscriptionPlans
+import com.example.engine.PlusSubscriptionPlans
 import com.example.engine.QuotaFeature
 import com.example.engine.StarterCreditPacks
+import com.example.engine.SubscriptionTier
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.ChampagneGoldBright
 import com.example.ui.theme.ChampagneGoldDim
@@ -64,8 +67,10 @@ fun QuotaPaywallDialog(
     usedCounts: Map<QuotaFeature, Int>,
     onDismiss: () -> Unit,
 ) {
-    var selectedPlanIdx by remember { mutableIntStateOf(CappedSubscriptionPlans.lastIndex) }
-    val selectedPlan = CappedSubscriptionPlans[selectedPlanIdx.coerceIn(0, CappedSubscriptionPlans.lastIndex)]
+    var selectedTier by remember { mutableStateOf(SubscriptionTier.PRO) }
+    val activePlans = if (selectedTier == SubscriptionTier.PLUS) PlusSubscriptionPlans else CappedSubscriptionPlans
+    var selectedPlanIdx by remember(selectedTier) { mutableIntStateOf(activePlans.lastIndex) }
+    val selectedPlan = activePlans[selectedPlanIdx.coerceIn(0, activePlans.lastIndex)]
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -204,14 +209,55 @@ fun QuotaPaywallDialog(
                     fontWeight = FontWeight.Bold,
                 )
 
-                // Primary 3-column spotlight: 1 Month | 6 Months | 1 Year (NO horizontal scroll needed!)
-                val primaryIndices = listOf(0, 2, 4)
+                // Tier selector: Plus vs Pro
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    listOf(
+                        SubscriptionTier.PLUS to "پلاس (اقتصادی)",
+                        SubscriptionTier.PRO to "پرو (حرفه‌ای و جامع)",
+                    ).forEach { (tier, label) ->
+                        val isSelected = selectedTier == tier
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { selectedTier = tier },
+                            label = {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1,
+                                )
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = if (tier == SubscriptionTier.PRO) ChampagneGoldDim else PrivacyMint.copy(alpha = 0.22f),
+                                selectedLabelColor = if (tier == SubscriptionTier.PRO) ChampagneGoldBright else PrivacyMint,
+                                containerColor = Color(0xFF151519),
+                                labelColor = StoneMuted,
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isSelected,
+                                borderColor = HairlineBorder,
+                                selectedBorderColor = if (tier == SubscriptionTier.PRO) ChampagneGold else PrivacyMint,
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .testTag("tier_chip_${tier.name.lowercase()}"),
+                        )
+                    }
+                }
+
+                // Primary 3-column spotlight: 1 Month | 6 Months | 1 Year
+                val primaryIndices = if (selectedTier == SubscriptionTier.PLUS) listOf(0, 1, 2) else listOf(0, 2, 4)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     primaryIndices.forEach { idx ->
-                        val plan = CappedSubscriptionPlans[idx]
+                        val plan = activePlans[idx]
                         val isSelected = idx == selectedPlanIdx
                         val isGold = plan.isBestValue
                         Surface(
@@ -264,10 +310,10 @@ fun QuotaPaywallDialog(
                                     color = if (plan.discountPct > 0) PrivacyMint.copy(alpha = 0.16f) else Color(0xFF222228),
                                 ) {
                                     Text(
-                                        text = if (plan.discountPct > 0) {
-                                            stringResource(R.string.plan_discount_badge, plan.discountPct)
-                                        } else {
-                                            plan.monthlyUsd
+                                        text = when {
+                                            plan.bonusDays > 0 && plan.discountPct > 0 -> "-${plan.discountPct}% • +${plan.bonusDays}ر"
+                                            plan.discountPct > 0 -> stringResource(R.string.plan_discount_badge, plan.discountPct)
+                                            else -> plan.monthlyUsd
                                         },
                                         style = MaterialTheme.typography.labelSmall,
                                         color = if (plan.discountPct > 0) PrivacyMint else StoneMuted,
@@ -281,46 +327,48 @@ fun QuotaPaywallDialog(
                     }
                 }
 
-                // Secondary durations (3m & 9m) kept clean & subtle
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.plan_other_durations_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = StoneMuted,
-                    )
-                    listOf(1, 3).forEach { idx ->
-                        val plan = CappedSubscriptionPlans[idx]
-                        val isSelected = idx == selectedPlanIdx
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = { selectedPlanIdx = idx },
-                            label = {
-                                Text(
-                                    text = "${stringResource(plan.labelRes)} (-${plan.discountPct}%)",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                )
-                            },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = ChampagneGoldDim,
-                                selectedLabelColor = ChampagneGoldBright,
-                                containerColor = Color(0xFF151519),
-                                labelColor = StoneMuted,
-                            ),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isSelected,
-                                borderColor = HairlineBorder,
-                                selectedBorderColor = ChampagneGold,
-                            ),
-                            modifier = Modifier
-                                .height(48.dp)
-                                .testTag("plan_chip_${plan.id}"),
+                // Secondary durations (3m & 9m) shown only for Pro tier
+                if (selectedTier == SubscriptionTier.PRO) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.plan_other_durations_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = StoneMuted,
                         )
+                        listOf(1, 3).forEach { idx ->
+                            val plan = activePlans[idx]
+                            val isSelected = idx == selectedPlanIdx
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { selectedPlanIdx = idx },
+                                label = {
+                                    Text(
+                                        text = "${stringResource(plan.labelRes)} (-${plan.discountPct}%)",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = ChampagneGoldDim,
+                                    selectedLabelColor = ChampagneGoldBright,
+                                    containerColor = Color(0xFF151519),
+                                    labelColor = StoneMuted,
+                                ),
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = isSelected,
+                                    borderColor = HairlineBorder,
+                                    selectedBorderColor = ChampagneGold,
+                                ),
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag("plan_chip_${plan.id}"),
+                            )
+                        }
                     }
                 }
 
@@ -364,16 +412,21 @@ fun QuotaPaywallDialog(
                         }
 
                         Text(
-                            text = stringResource(
-                                R.string.plan_caps_line,
-                                selectedPlan.weddingLimit,
-                                selectedPlan.avatarLimit,
-                                selectedPlan.directorLimit,
-                                selectedPlan.offlineEachLimit,
-                            ),
+                            text = "آفلاین: عکس ${selectedPlan.photoLimit} | استوری ${selectedPlan.storyLimit} | ویدئو ${selectedPlan.videoLimit} | ریلز ${selectedPlan.reelLimit}\n" +
+                                "هوش مصنوعی: پس‌زمینه ${selectedPlan.aiBackgroundLimit} | آواتار ${selectedPlan.avatarLimit} | عروس ${selectedPlan.weddingLimit} | کارگردان ${selectedPlan.directorLimit}",
                             style = MaterialTheme.typography.bodySmall,
                             color = IvoryText,
                             fontWeight = FontWeight.Medium,
+                        )
+                        Text(
+                            text = if (selectedPlan.hasComprehensiveAssistant) {
+                                "دستیار هوش مصنوعی: نسخه جامع و حرفه‌ای (تقویم کمپین، چندزبانه و مشاوره فروش)"
+                            } else {
+                                "دستیار هوش مصنوعی: نسخه استاندارد (کپشن، هشتگ و معرفی محصول)"
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (selectedPlan.hasComprehensiveAssistant) ChampagneGoldBright else PrivacyMint,
+                            fontWeight = FontWeight.SemiBold,
                         )
                         HorizontalDivider(color = ChampagneGold.copy(alpha = 0.25f))
                         Text(
@@ -403,16 +456,38 @@ fun QuotaPaywallDialog(
                                 fontWeight = FontWeight.Bold,
                             )
                         }
+                        if (selectedPlan.bonusDays > 0) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = ChampagneGoldDim.copy(alpha = 0.65f),
+                                border = BorderStroke(0.7.dp, ChampagneGoldBright.copy(alpha = 0.55f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("plan_bonus_days_badge"),
+                            ) {
+                                Text(
+                                    text = "هدیه زمانی: +${selectedPlan.bonusDays} روز اشانتیون دسترسی آفلاین (بدون افزایش سقف مصرف هوش مصنوعی)",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = ChampagneGoldBright,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
                         if (selectedPlan.months == 12) {
+                            val savingsToman = if (selectedPlan.tier == SubscriptionTier.PLUS) "۲,۲۹۰,۰۰۰" else "۵,۳۹۰,۰۰۰"
+                            val savingsUsd = if (selectedPlan.tier == SubscriptionTier.PLUS) "$34.89" else "$69.89"
                             Text(
-                                text = stringResource(R.string.plan_annual_savings_line),
+                                text = stringResource(R.string.plan_annual_savings_line, savingsToman, savingsUsd),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = ChampagneGoldBright,
                                 fontWeight = FontWeight.Bold,
                             )
                         } else if (selectedPlan.months == 6) {
+                            val savingsToman = if (selectedPlan.tier == SubscriptionTier.PLUS) "۶۵۰,۰۰۰" else "۱,۷۵۰,۰۰۰"
+                            val savingsUsd = if (selectedPlan.tier == SubscriptionTier.PLUS) "$9.95" else "$19.95"
                             Text(
-                                text = stringResource(R.string.plan_six_month_savings_line),
+                                text = stringResource(R.string.plan_six_month_savings_line, savingsToman, savingsUsd),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = ChampagneGoldBright,
                                 fontWeight = FontWeight.SemiBold,
