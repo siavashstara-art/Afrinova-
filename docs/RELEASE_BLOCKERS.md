@@ -7,11 +7,13 @@
 
 ## 1. Fixed in Code (2026-12-28)
 
-1. **Cloud Consent & Offline Privacy Gate (P0):** `EditorViewModel.applyAiBackgroundReplacement()` and `VideoViewModel.replaceFrameBackground()` now enforce `EngineSelector.select(FeatureId.AI_BACKGROUND_REPLACE, ...)`, blocking calls in `FULL_OFFLINE` mode, without explicit `allowCloudImageUpload` consent, or without network connectivity. Both also check `UsageQuotaManager.requireOrPrompt(...)` and only call `recordSuccess(...)` after `AiImageResult.Success`. Covered by `PrivacyConsentGateTest` (4 tests).
-2. **Google Play Target SDK (P1):** Upgraded `compileSdk` and `targetSdk` from `35` to `36` in `app/build.gradle.kts` and updated `.github/workflows/android-release.yml` to `platforms;android-36`.
-3. **CI Automated Test Gate (P1):** Added `./gradlew :app:testDebugUnitTest --stacktrace` to `.github/workflows/android-release.yml` prior to APK/AAB packaging.
-4. **MediaCodec Drain Timeout Guards (P2):** Added overall wall-clock deadlines (`30s` EOS / `5s` active frame) and max retry limits throwing `TimeoutException` inside `VideoProcessor.kt` and `ReelExporter.kt`.
-5. **Real Offline QR Generation (Feature):** Implemented `QrCodeGenerator.kt` (`com.google.zxing:core:3.5.3`) in `MagicLookbookDialog.kt` and `BusinessGrowthKitDialog.kt` with gallery PNG saving and native share. Covered by `QrCodeGeneratorTest` (5 round-trip decoding tests).
+1. **Cloud Consent & Offline Privacy Gate + Service Defense-in-Depth (P0):** `EditorViewModel.applyAiBackgroundReplacement()` and `VideoViewModel.replaceFrameBackground()` enforce `EngineSelector.select(FeatureId.AI_BACKGROUND_REPLACE, ...)`, blocking calls in `FULL_OFFLINE` mode, without explicit `allowCloudImageUpload` consent, or without network connectivity. `AiImageStudioService` also accepts and enforces a dynamic `privacyGuard` right before every model call in the fallback chain (protecting against mid-flight consent revocation). Covered by `PrivacyConsentGateTest` (6 tests).
+2. **Dedicated AI Background Quota (Bug Fix):** Added `QuotaFeature.AI_BACKGROUND` (`quota_used_ai_bg`, 2 free uses, not Pro-only) so background replacements no longer exhaust `PHOTO` save quota or stay permanently locked behind Pro-only `VIDEO`.
+3. **Google Play Target SDK (P1):** Upgraded `compileSdk` and `targetSdk` from `35` to `36` in `app/build.gradle.kts` and updated `.github/workflows/android-release.yml` to `platforms;android-36`.
+4. **CI Automated Test Gate (P1):** Added `./gradlew :app:testDebugUnitTest --stacktrace` to `.github/workflows/android-release.yml` prior to APK/AAB packaging.
+5. **MediaCodec Drain Timeout & Safe Resource Cleanup (P2):** Added overall wall-clock deadlines (`30s` EOS / `5s` active frame) and aligned retry limits (`3000` / `500` polls) in **all three** paths: `VideoProcessor.drainEncoder`, `ReelExporter.drainVideo`, and `ReelExporter.exportBeforeAfterMp4`. Independent `runCatching` cleanup now releases `inputSurface`, `encoder.stop()`, `encoder.release()`, and `muxer.release()`.
+6. **Real Offline QR Generation + Android 7–9 Save Fix (Feature/Bug):** Implemented `QrCodeGenerator.kt` (`com.google.zxing:core:3.5.3`) in `MagicLookbookDialog.kt` and `BusinessGrowthKitDialog.kt` with `SecurityException`-safe gallery saving and API 24–28 app-specific fallback. Covered by `QrCodeGeneratorTest` (5 round-trip decoding tests).
+7. **Archived Stale Docs:** Added explicit superseded notices to `FINAL_RELEASE_READINESS_AUDIT.md`, `VERIFIED_FEATURE_MATRIX.md`, and `NODE24_MIGRATION_REPORT.md`.
 
 ---
 

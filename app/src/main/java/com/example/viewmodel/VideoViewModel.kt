@@ -257,7 +257,7 @@ class VideoViewModel(application: Application) : AndroidViewModel(application) {
                 return
             }
         }
-        if (!UsageQuotaManager.requireOrPrompt(app, QuotaFeature.VIDEO)) {
+        if (!UsageQuotaManager.requireOrPrompt(app, QuotaFeature.AI_BACKGROUND)) {
             return
         }
 
@@ -274,10 +274,24 @@ class VideoViewModel(application: Application) : AndroidViewModel(application) {
             val result = aiService.replaceBackground(
                 subjectBitmap = ImageProcessor.copyBitmap(raw),
                 backgroundPrompt = prompt,
+                privacyGuard = {
+                    when (val recheck = EngineSelector.select(
+                        featureId = FeatureId.AI_BACKGROUND_REPLACE,
+                        privacyMode = PrivacyModeStore.getMode(app),
+                        isNetworkAvailable = NetworkStatusHelper.isNetworkAvailable(app),
+                        consent = PrivacyModeStore.getConsent(app),
+                        requiresImageUpload = true,
+                    )) {
+                        is SelectionDecision.Blocked -> recheck.messageFa
+                        is SelectionDecision.UseEngine -> if (recheck.engine != EngineKind.CLOUD_ONLINE) {
+                            recheck.fallbackNote ?: "تعویض پس‌زمینه ابری در حالت فعلی مجاز نیست."
+                        } else null
+                    }
+                },
             )
             when (result) {
                 is AiImageResult.Success -> {
-                    UsageQuotaManager.recordSuccess(app, QuotaFeature.VIDEO)
+                    UsageQuotaManager.recordSuccess(app, QuotaFeature.AI_BACKGROUND)
                     val fitted = if (result.bitmap.width == raw.width && result.bitmap.height == raw.height) {
                         result.bitmap
                     } else {

@@ -21,6 +21,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import android.view.Surface
 import androidx.core.content.res.ResourcesCompat
 import com.example.R
 import java.io.File
@@ -61,6 +62,7 @@ object ReelExporter {
         val tempVideoFile = File(context.cacheDir, "pixelpoosh_reel_${System.currentTimeMillis()}.mp4")
         val tempMixedAudio = File(context.cacheDir, "pixelpoosh_mix_${System.currentTimeMillis()}.m4a")
         var encoder: MediaCodec? = null
+        var encoderInputSurface: Surface? = null
         var muxer: MediaMuxer? = null
         var audioExtractor: MediaExtractor? = null
 
@@ -149,6 +151,7 @@ object ReelExporter {
             encoder = codec
             codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             val inputSurface = codec.createInputSurface()
+            encoderInputSurface = inputSurface
             codec.start()
 
             val outputMuxer = MediaMuxer(tempVideoFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
@@ -164,7 +167,7 @@ object ReelExporter {
                 if (endOfStream) codec.signalEndOfInputStream()
                 val deadlineNs = System.nanoTime() + (if (endOfStream) 30_000_000_000L else 5_000_000_000L)
                 var emptyPolls = 0
-                val maxEmptyPolls = if (endOfStream) 300 else 50
+                val maxEmptyPolls = if (endOfStream) 3000 else 500
                 while (true) {
                     if (System.nanoTime() > deadlineNs) {
                         throw TimeoutException("MediaCodec drainVideo timed out (endOfStream=$endOfStream)")
@@ -294,9 +297,11 @@ object ReelExporter {
             Log.e(TAG, "Failed to export promotional reel MP4", e)
             null
         } finally {
-            try { audioExtractor?.release() } catch (_: Exception) {}
-            try { encoder?.stop(); encoder?.release() } catch (_: Exception) {}
-            try { muxer?.release() } catch (_: Exception) {}
+            runCatching { audioExtractor?.release() }
+            runCatching { encoderInputSurface?.release() }
+            runCatching { encoder?.stop() }
+            runCatching { encoder?.release() }
+            runCatching { muxer?.release() }
             if (tempVideoFile.exists()) tempVideoFile.delete()
             if (tempMixedAudio.exists()) tempMixedAudio.delete()
         }
@@ -315,6 +320,7 @@ object ReelExporter {
     ): Uri? {
         val tempFile = File(context.cacheDir, "pixelpoosh_ba_${System.currentTimeMillis()}.mp4")
         var encoder: MediaCodec? = null
+        var baInputSurface: Surface? = null
         var muxer: MediaMuxer? = null
 
         return try {
@@ -335,6 +341,7 @@ object ReelExporter {
             encoder = codec
             codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             val inputSurface = codec.createInputSurface()
+            baInputSurface = inputSurface
             codec.start()
 
             val outMuxer = MediaMuxer(tempFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
@@ -346,10 +353,22 @@ object ReelExporter {
 
             fun drain(eos: Boolean) {
                 if (eos) codec.signalEndOfInputStream()
+                val deadlineNs = System.nanoTime() + (if (eos) 30_000_000_000L else 5_000_000_000L)
+                var emptyPolls = 0
+                val maxEmptyPolls = if (eos) 3000 else 500
                 while (true) {
+                    if (System.nanoTime() > deadlineNs) {
+                        throw TimeoutException("MediaCodec before/after drain timed out (eos=$eos)")
+                    }
                     val idx = codec.dequeueOutputBuffer(info, 10_000L)
                     when {
-                        idx == MediaCodec.INFO_TRY_AGAIN_LATER -> if (!eos) break
+                        idx == MediaCodec.INFO_TRY_AGAIN_LATER -> {
+                            if (!eos) break
+                            emptyPolls++
+                            if (emptyPolls >= maxEmptyPolls) {
+                                throw TimeoutException("MediaCodec before/after encoder did not emit EOS within retry limit")
+                            }
+                        }
                         idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                             if (!started) {
                                 trackIdx = outMuxer.addTrack(codec.outputFormat)
@@ -455,8 +474,10 @@ object ReelExporter {
             Log.e(TAG, "Before/After MP4 export failed", e)
             null
         } finally {
-            try { encoder?.stop(); encoder?.release() } catch (_: Exception) {}
-            try { muxer?.release() } catch (_: Exception) {}
+            runCatching { baInputSurface?.release() }
+            runCatching { encoder?.stop() }
+            runCatching { encoder?.release() }
+            runCatching { muxer?.release() }
             if (tempFile.exists()) tempFile.delete()
         }
     }

@@ -30,6 +30,7 @@ enum class QuotaFeature(
     DIRECTOR("quota_used_director", 2, R.string.home_card_director_title),
     VOICE_TTS("quota_used_voice_tts", 2, R.string.voice_studio_title),
     WEDDING("quota_used_wedding", 1, R.string.home_card_wedding_title),
+    AI_BACKGROUND("quota_used_ai_bg", 2, R.string.label_bg_presets),
 }
 
 /**

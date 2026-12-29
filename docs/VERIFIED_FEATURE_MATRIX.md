@@ -1,3 +1,5 @@
+> **ARCHIVED / SUPERSEDED (2026-12-28):** This matrix reflects an older snapshot (API 35, Kotlin 2.1.0). See `docs/PRODUCT_CAPABILITY_INVENTORY.md` and `docs/RELEASE_BLOCKERS.md` for current status.
+
 # AFRINOVA | Verified Feature Matrix
 
 **Repository:** `https://github.com/siavashstara-art/Afrinova-Mission`  

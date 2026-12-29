@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import android.view.Surface
 import com.example.model.VideoCoverStyle
 import com.example.model.VideoFaceMask
 import java.io.File
@@ -128,6 +129,7 @@ object VideoProcessor {
     ): Uri? {
         val retriever = MediaMetadataRetriever()
         var encoder: MediaCodec? = null
+        var encoderInputSurface: Surface? = null
         var muxer: MediaMuxer? = null
         var audioExtractor: MediaExtractor? = null
         val tempFile = File(context.cacheDir, "pixelpoosh_video_${System.currentTimeMillis()}.mp4")
@@ -232,6 +234,7 @@ object VideoProcessor {
             encoder = codec
             codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             val inputSurface = codec.createInputSurface()
+            encoderInputSurface = inputSurface
             codec.start()
 
             val outputMuxer = MediaMuxer(tempFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
@@ -246,7 +249,7 @@ object VideoProcessor {
                 if (endOfStream) codec.signalEndOfInputStream()
                 val deadlineNs = System.nanoTime() + (if (endOfStream) 30_000_000_000L else 5_000_000_000L)
                 var emptyPolls = 0
-                val maxEmptyPolls = if (endOfStream) 300 else 50
+                val maxEmptyPolls = if (endOfStream) 3000 else 500
                 while (true) {
                     if (System.nanoTime() > deadlineNs) {
                         throw TimeoutException("MediaCodec drainEncoder timed out (endOfStream=$endOfStream)")
@@ -381,10 +384,12 @@ object VideoProcessor {
             Log.e(TAG, "Video export failed", e)
             null
         } finally {
-            try { retriever.release() } catch (_: Exception) {}
-            try { audioExtractor?.release() } catch (_: Exception) {}
-            try { encoder?.stop(); encoder?.release() } catch (_: Exception) {}
-            try { muxer?.release() } catch (_: Exception) {}
+            runCatching { retriever.release() }
+            runCatching { audioExtractor?.release() }
+            runCatching { encoderInputSurface?.release() }
+            runCatching { encoder?.stop() }
+            runCatching { encoder?.release() }
+            runCatching { muxer?.release() }
             if (tempFile.exists()) tempFile.delete()
             if (tempAudioFile.exists()) tempAudioFile.delete()
         }

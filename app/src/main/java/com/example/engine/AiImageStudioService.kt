@@ -79,6 +79,7 @@ class AiImageStudioService {
     suspend fun replaceBackground(
         subjectBitmap: Bitmap,
         backgroundPrompt: String,
+        privacyGuard: (() -> String?)? = null,
     ): AiImageResult {
         val instruction = """
             Replace ONLY the background behind the main person(s) in this photograph with the following scene:
@@ -87,7 +88,7 @@ class AiImageStudioService {
             Blend lighting, shadows, depth of field, and color temperature naturally so the composite looks like a single real editorial photograph with no visible cutout edges, text, or watermarks.
         """.trimIndent()
 
-        return runImageGeneration { model ->
+        return runImageGeneration(privacyGuard = privacyGuard) { model ->
             model.generateContent(
                 content {
                     image(subjectBitmap)
@@ -103,6 +104,7 @@ class AiImageStudioService {
         scenePrompt: String,
         moodPrompt: String,
         customDetails: String,
+        privacyGuard: (() -> String?)? = null,
     ): AiImageResult {
         val extra = if (customDetails.isNotBlank()) "Additional details: $customDetails." else ""
         val instruction = """
@@ -115,7 +117,7 @@ class AiImageStudioService {
             Ensure cohesive camera perspective, matching realistic lighting, natural shadows, crisp skin textures, and cinematic wedding photography depth of field. No text, borders, or watermarks.
         """.trimIndent()
 
-        return runImageGeneration { model ->
+        return runImageGeneration(privacyGuard = privacyGuard) { model ->
             model.generateContent(
                 content {
                     image(brideBitmap)
@@ -137,6 +139,7 @@ class AiImageStudioService {
         facePrivacyNote: String,
         beautyStylingPrompt: String = "",
         usesCatalogMannequin: Boolean = false,
+        privacyGuard: (() -> String?)? = null,
     ): AiImageResult {
         val garmentInstruction = if (garmentBitmap != null) {
             if (usesCatalogMannequin) {
@@ -193,7 +196,7 @@ class AiImageStudioService {
             """.trimIndent()
         }
 
-        return runImageGeneration { model ->
+        return runImageGeneration(privacyGuard = privacyGuard) { model ->
             model.generateContent(
                 content {
                     if (garmentBitmap != null) {
@@ -214,11 +217,16 @@ class AiImageStudioService {
     }
 
     private suspend fun runImageGeneration(
+        privacyGuard: (() -> String?)? = null,
         request: suspend (GenerativeModel) -> com.google.firebase.ai.type.GenerateContentResponse,
     ): AiImageResult {
         var lastError: AiImageResult.Error? = null
 
         for ((modelName, provider) in modelChain) {
+            val blockedReason = privacyGuard?.invoke()
+            if (blockedReason != null) {
+                return AiImageResult.Error(blockedReason)
+            }
             val (model, timeoutMs) = provider()
             try {
                 val response = withTimeout(timeoutMs) {

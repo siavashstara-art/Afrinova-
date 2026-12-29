@@ -1,3 +1,5 @@
+> **ARCHIVED / SUPERSEDED (2026-12-28):** Node.js files (`package.json`, `package-lock.json`, `.nvmrc`, `.node-version`) were subsequently removed because this is a pure native Android/Kotlin project on JDK 21 and Android API 36.
+
 # AFRINOVA | Node.js 24 Migration & CI Stabilization Report
 
 **Target Repository:** `https://github.com/siavashstara-art/Afrinova-Mission`  

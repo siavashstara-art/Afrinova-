@@ -87,23 +87,45 @@ object QrCodeGenerator {
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
         }
-        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues) ?: return false
-        return runCatching {
-            resolver.openOutputStream(uri)?.use { stream ->
-                if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
-                    throw IllegalStateException("PNG compression failed")
-                }
-            } ?: throw IllegalStateException("Unable to open output stream")
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val completedValues = ContentValues().apply {
-                    put(MediaStore.Images.Media.IS_PENDING, 0)
+        val mediaStoreSaved = runCatching {
+            val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
+                ?: return@runCatching false
+            try {
+                resolver.openOutputStream(uri)?.use { stream ->
+                    if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
+                        throw IllegalStateException("PNG compression failed")
+                    }
+                } ?: throw IllegalStateException("Unable to open output stream")
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val completedValues = ContentValues().apply {
+                        put(MediaStore.Images.Media.IS_PENDING, 0)
+                    }
+                    resolver.update(uri, completedValues, null, null)
                 }
-                resolver.update(uri, completedValues, null, null)
+                true
+            } catch (e: Exception) {
+                runCatching { resolver.delete(uri, null, null) }
+                throw e
             }
-            true
-        }.onFailure {
-            runCatching { resolver.delete(uri, null, null) }
         }.getOrDefault(false)
+
+        if (mediaStoreSaved) return true
+
+        // Safe fallback on Android 7–9 (API 24–28) where MediaStore write may throw SecurityException
+        // without runtime WRITE_EXTERNAL_STORAGE permission.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return runCatching {
+                val baseDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: context.filesDir
+                val dir = java.io.File(baseDir, "Afrinova").apply { mkdirs() }
+                val file = java.io.File(dir, displayName)
+                file.outputStream().use { stream ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                }
+            }.getOrDefault(false)
+        }
+
+        return false
     }
 }

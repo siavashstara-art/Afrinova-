@@ -1,10 +1,12 @@
+> **ARCHIVED / SUPERSEDED (2026-12-28):** This historical report reflects an older snapshot (API 35, Kotlin 2.1.0, Node.js 24 migration era) and is **no longer current**. For the accurate, evidence-based release status, toolchain versions (API 36, Kotlin 2.4.21, AGP 9.1.1, Gradle 9.3.1), and open blockers, see `docs/RELEASE_BLOCKERS.md` and `docs/PRODUCT_CAPABILITY_INVENTORY.md`.
+
 # AFRINOVA | Final Release Readiness Audit Report
 ## گزارش جامع ممیزی شورای راهبردی، فنی و تجاری
 
 **Repository:** `https://github.com/siavashstara-art/Afrinova-Mission`  
 **Execution Date:** 2026-12-27  
 **Runtime Architecture:** Node.js 24 CI • Android API 24-35 • Kotlin 2.1.0 • Jetpack Compose  
-**Overall Readiness Verdict:** **APPROVED FOR COMMERCIAL RELEASE & FIELD PILOT**  
+**Overall Readiness Verdict:** **SUPERSEDED — SEE `docs/RELEASE_BLOCKERS.md`**  
 
 ---
 
